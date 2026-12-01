@@ -1,0 +1,160 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+server_root=$(pwd -P)
+
+usage() {
+  cat <<'HELP'
+Использование: bash manage.sh <команда>
+
+  start               Запустить сервер в tmux
+  stop                Сохранить мир и остановить сервер
+  restart             Остановить и запустить сервер заново
+  status              Показать состояние запуска
+  console             Открыть консоль tmux (выход: Ctrl+B, затем D)
+  command <команда>   Выполнить одну команду в консоли Minecraft
+  logs                Следить за logs/latest.log (выход: Ctrl+C)
+  backup              Сделать резервную копию остановленного мира
+  help                Показать эту справку
+HELP
+}
+
+action=${1:-help}
+if [[ $action == help || $action == --help || $action == -h ]]; then
+  usage
+  exit 0
+fi
+shift
+
+case "$action" in
+  start|stop|restart|status|console|logs|backup)
+    if (( $# )); then usage >&2; exit 2; fi
+    ;;
+  command)
+    if [[ ! $* =~ [^[:space:]] || $* =~ [[:cntrl:]] ]]; then
+      printf 'Передайте одну строку команды Minecraft.\n' >&2
+      exit 2
+    fi
+    ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+if ! command -v tmux >/dev/null; then
+  printf 'Для управления сервером установите tmux.\n' >&2
+  exit 1
+fi
+
+# Each installation has its own tmux server, even when managed by the same OS user.
+server_key=$(printf '%s' "$server_root" | sha256sum)
+mux=(tmux -f /dev/null -L "cfa-${server_key:0:16}")
+session=minecraft
+pane=$session:0.0
+
+running() {
+  "${mux[@]}" has-session -t "=$session" 2>/dev/null
+}
+
+systemd_running() {
+  local details
+  command -v systemctl >/dev/null &&
+    details=$(systemctl show -p WorkingDirectory -p ActiveState create-fungal-apocalypse.service 2>/dev/null) &&
+    grep -Fxq "WorkingDirectory=$server_root" <<<"$details" &&
+    grep -Eq '^ActiveState=(active|activating|deactivating|reloading)$' <<<"$details"
+}
+
+if [[ $action == start || $action == stop || $action == restart || $action == command || $action == backup ]]; then
+  exec 9>.cfa-manager.lock
+  if ! flock --exclusive --nonblock 9; then
+    printf 'Уже выполняется другая команда управления сервером.\n' >&2
+    exit 1
+  fi
+  if systemd_running; then
+    printf 'Сервером управляет systemd. Для перехода на tmux: sudo systemctl disable --now create-fungal-apocalypse.service\n' >&2
+    exit 1
+  fi
+fi
+
+start_server() {
+  if running; then
+    printf 'Сервер уже запущен через tmux.\n'
+    return
+  fi
+
+  local java_bin=${JAVA_BIN:-java}
+  local bundled_java=${HOME:-}/.local/opt/cfa-java17/bin/java
+  if [[ -z ${JAVA_BIN:-} && -x $bundled_java ]]; then
+    java_bin=$bundled_java
+  fi
+  JAVA_BIN="$java_bin" bash start.sh --check
+  if ! grep -Eq '^[[:space:]]*eula[[:space:]]*=[[:space:]]*true[[:space:]]*$' eula.txt 2>/dev/null; then
+    printf 'Прочитайте Minecraft EULA и подтвердите её в eula.txt перед запуском.\n' >&2
+    return 1
+  fi
+  if ! flock --exclusive --nonblock .cfa-runtime.lock true; then
+    printf 'Сервер уже запущен другим способом или создаётся резервная копия.\n' >&2
+    return 1
+  fi
+
+  "${mux[@]}" new-session -d -s "$session" -c "$server_root" \
+    -e "JAVA_BIN=$java_bin" -- bash "$server_root/start.sh" 9>&-
+  printf 'Запуск начат. Сообщение Done появится в журналах после загрузки мира.\n'
+}
+
+send_command() {
+  printf '%s' "$1" | "${mux[@]}" load-buffer -b cfa-command - \; \
+    paste-buffer -d -b cfa-command -t "$pane" \; send-keys -t "$pane" Enter
+}
+
+stop_server() {
+  if ! running; then
+    printf 'Сервер tmux выключен.\n'
+    return
+  fi
+
+  local timeout=${CFA_STOP_TIMEOUT:-180}
+  if [[ ! $timeout =~ ^[1-9][0-9]{0,3}$ ]]; then
+    printf 'CFA_STOP_TIMEOUT должен быть числом от 1 до 9999 секунд.\n' >&2
+    return 2
+  fi
+  send_command stop
+  local deadline=$((SECONDS + timeout))
+  while running; do
+    if (( SECONDS >= deadline )); then
+      printf 'Сервер всё ещё останавливается. Проверьте консоль или журнал.\n' >&2
+      return 1
+    fi
+    sleep 1
+  done
+  printf 'Сервер остановлен.\n'
+}
+
+case "$action" in
+  start) start_server ;;
+  stop) stop_server ;;
+  restart) stop_server; start_server ;;
+  status)
+    if running; then
+      printf 'Сервер запущен через tmux. Готовность к входу показана в журналах.\n'
+    elif systemd_running; then
+      printf 'Сервером управляет служба systemd.\n'
+    else
+      printf 'Сессия сервера tmux отсутствует.\n'
+      exit 1
+    fi
+    ;;
+  console) exec env -u TMUX "${mux[@]}" attach-session -t "=$session" ;;
+  command)
+    if ! running; then printf 'Сервер tmux выключен.\n' >&2; exit 1; fi
+    send_command "$*"
+    ;;
+  logs) exec tail -n 100 -F -- logs/latest.log ;;
+  backup)
+    if running; then printf 'Остановите сервер перед резервным копированием.\n' >&2; exit 1; fi
+    world=world
+    if [[ -z ${WORLD_DIR:-} && -f server.properties ]]; then
+      world=$(sed -n 's/^level-name=//p' server.properties | tail -n 1)
+      world=${world%$'\r'}
+    fi
+    WORLD_DIR=${WORLD_DIR:-${world:-world}} bash backup.sh
+    ;;
+esac

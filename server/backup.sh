@@ -2,6 +2,12 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 
+exec 8>.cfa-runtime.lock
+if ! flock --exclusive --nonblock 8; then
+  printf 'Сначала остановите сервер или дождитесь окончания резервного копирования.\n' >&2
+  exit 1
+fi
+
 server_root=$(pwd -P)
 world=${WORLD_DIR:-world}
 if [[ ! -d $world || -L $world || $world == */* || $world == . || $world == .. ]]; then

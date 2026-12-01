@@ -16,4 +16,9 @@ if [[ ! -f $forge_args ]]; then
   exit 1
 fi
 
-exec "$java_bin" @user_jvm_args.txt "@$forge_args" nogui "$@"
+if [[ ${1:-} == --check ]]; then
+  exit 0
+fi
+
+exec flock --exclusive --nonblock --no-fork --conflict-exit-code 75 .cfa-runtime.lock \
+  "$java_bin" @user_jvm_args.txt "@$forge_args" nogui "$@"

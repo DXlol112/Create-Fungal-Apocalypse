@@ -164,7 +164,8 @@ def build(lock, output, cache):
             manifest["files"] = [row for row in manifest["files"] if row["projectID"] != entry["project_id"]]
 
     for item in (ROOT / "server").iterdir():
-        (server / item.name).write_text(item.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+        if item.is_file() and not item.name.startswith("."):
+            (server / item.name).write_text(item.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     (server / "forge-version.txt").write_text(f"{lock['forge']}\n", encoding="ascii", newline="\n")
     write_json(client / "manifest.json", manifest)
     write_json(output / "medical-changes.json", medical_report)
