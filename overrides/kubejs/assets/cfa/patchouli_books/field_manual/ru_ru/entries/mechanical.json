@@ -1,0 +1,12 @@
+{
+  "name": "Механическая эпоха",
+  "icon": "create:mechanical_drill",
+  "category": "cfa:progression",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Сделайте железный молот, затем соберите привод и подключите механический бур. Проверьте запас мощности линии."
+    }
+  ]
+}

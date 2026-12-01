@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "underground_bunkers:underground_bunker",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 734441625,
+    "spacing": 25,
+    "separation": 20,
+    "frequency": 0.5,
+    "frequency_reduction_method": "default"
+  }
+}

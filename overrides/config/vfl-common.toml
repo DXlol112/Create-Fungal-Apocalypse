@@ -1,0 +1,14 @@
+flicker = true
+mild_flicker = true
+flicker_range = 12
+flicker_multipliers = ["entity:spore:sieger:1.25", "entity:spore:howitzer:1.25", "entity:spore:nuclea:1.5"]
+drain_range = 12
+drain_multipliers = ["entity:spore:sieger:1.25", "entity:spore:howitzer:1.25", "entity:spore:nuclea:1.5"]
+battery_life_seconds = 1200
+ultra_battery_life_seconds = 2700
+energy_per_charge_tick = 10
+entity_lights = true
+entity_lights_drain = true
+uv_hurts_undead = false
+enderman_light_aggro = false
+flee_from_light = []

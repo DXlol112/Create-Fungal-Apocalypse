@@ -1,0 +1,19 @@
+{
+  filename: "cfa_start"
+  id: "CFAD0100000003E9"
+  order_index: 21
+  icon: "minecraft:stone_pickaxe"
+  title: "{cfa.quest.start.chapter}"
+  quests: [
+    {
+      id: "CFAD010000000001"
+      icon: "minecraft:stone_pickaxe"
+      title: "{cfa.quest.start.title}"
+      description: ["{cfa.quest.start.desc}"]
+      x: 0.0d
+      y: 0.0d
+      tasks: [{ id: "CFAD0100000007D1", type: "item", item: "minecraft:crafting_table" }]
+      rewards: [{ id: "CFAD010000000BB9", type: "xp", xp: 10 }]
+    }
+  ]
+}

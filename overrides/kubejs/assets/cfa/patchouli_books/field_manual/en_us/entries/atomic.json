@@ -1,0 +1,12 @@
+{
+  "name": "Atomic Age",
+  "icon": "mekanismgenerators:fusion_reactor_controller",
+  "category": "cfa:progression",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Set up reactor supplies and backup power. Verify a safe shutdown during an outage."
+    }
+  ]
+}

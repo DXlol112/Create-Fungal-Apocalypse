@@ -1,0 +1,20 @@
+{
+  filename: "cfa_ground"
+  id: "CFAD0100000003F1"
+  order_index: 29
+  icon: "trackwork:suspension_track"
+  title: "{cfa.quest.ground.chapter}"
+  quests: [
+    {
+      id: "CFAD010000000009"
+      icon: "trackwork:suspension_track"
+      title: "{cfa.quest.ground.title}"
+      description: ["{cfa.quest.ground.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000008"]
+      tasks: [{ id: "CFAD0100000007D9", type: "item", item: "trackwork:suspension_track" }]
+      rewards: [{ id: "CFAD010000000BC1", type: "xp", xp: 20 }]
+    }
+  ]
+}

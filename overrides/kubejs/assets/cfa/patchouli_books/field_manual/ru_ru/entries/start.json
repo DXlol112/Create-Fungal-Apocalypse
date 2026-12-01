@@ -1,0 +1,12 @@
+{
+  "name": "Начало заражения",
+  "icon": "minecraft:stone_pickaxe",
+  "category": "cfa:progression",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Поставьте верстак, добудьте первые материалы и постройте собственное убежище. В JEI посмотрите, как изготовить факелы и бинты."
+    }
+  ]
+}

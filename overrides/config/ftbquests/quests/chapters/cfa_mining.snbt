@@ -1,0 +1,20 @@
+{
+  filename: "cfa_mining"
+  id: "CFAD0100000003EB"
+  order_index: 23
+  icon: "createoreexcavation:drilling_machine"
+  title: "{cfa.quest.mining.chapter}"
+  quests: [
+    {
+      id: "CFAD010000000003"
+      icon: "createoreexcavation:drilling_machine"
+      title: "{cfa.quest.mining.title}"
+      description: ["{cfa.quest.mining.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000002"]
+      tasks: [{ id: "CFAD0100000007D3", type: "item", item: "createoreexcavation:drilling_machine" }]
+      rewards: [{ id: "CFAD010000000BBB", type: "xp", xp: 10 }]
+    }
+  ]
+}

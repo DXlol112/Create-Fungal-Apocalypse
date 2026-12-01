@@ -1,0 +1,12 @@
+{
+  "name": "Mechanical Age",
+  "icon": "create:mechanical_drill",
+  "category": "cfa:progression",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Craft an iron hammer, then assemble a drive and a mechanical drill. Check the stress margin."
+    }
+  ]
+}

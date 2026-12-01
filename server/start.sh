@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+
+java_bin=${JAVA_BIN:-java}
+if ! java_version=$("$java_bin" -version 2>&1) || ! grep -Eq 'version "17([.+"]|$)' <<<"$java_version"; then
+  printf 'Для запуска укажите Java 17 в JAVA_BIN.\n' >&2
+  exit 1
+fi
+
+forge_version=$(<forge-version.txt)
+forge_version=${forge_version%$'\r'}
+forge_args="libraries/net/minecraftforge/forge/1.20.1-${forge_version}/unix_args.txt"
+if [[ ! -f $forge_args ]]; then
+  printf 'Установите Forge %s в эту папку через installer.jar --installServer.\n' "$forge_version" >&2
+  exit 1
+fi
+
+exec "$java_bin" @user_jvm_args.txt "@$forge_args" nogui "$@"

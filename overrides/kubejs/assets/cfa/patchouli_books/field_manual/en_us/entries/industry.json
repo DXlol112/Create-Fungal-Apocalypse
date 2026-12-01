@@ -1,0 +1,12 @@
+{
+  "name": "Industrial Revolution",
+  "icon": "immersiveengineering:component_steel",
+  "category": "cfa:progression",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Build a steel supply, a power network and multiblock machines. Connect extraction, sorting and processing."
+    }
+  ]
+}

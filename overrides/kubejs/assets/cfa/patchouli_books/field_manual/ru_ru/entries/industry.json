@@ -1,0 +1,12 @@
+{
+  "name": "Промышленная революция",
+  "icon": "immersiveengineering:component_steel",
+  "category": "cfa:progression",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Освойте сталь, проводку и многоблочные машины. Сведите добычу, сортировку и переработку в общую линию."
+    }
+  ]
+}

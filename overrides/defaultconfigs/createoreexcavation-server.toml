@@ -1,0 +1,7 @@
+importantInfo = true
+finiteAmountBase = 1000
+defaultInfinite = false
+maxExtractorsPerVein = 2
+veinFinderNear = 1
+veinFinderFar = 25
+veinFinderCd = 100

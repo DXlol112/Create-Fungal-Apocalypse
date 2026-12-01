@@ -1,0 +1,12 @@
+{
+  "name": "Свет во тьме",
+  "icon": "minecraft:lantern",
+  "category": "cfa:progression",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Осветите вход и рабочие места. Для экспедиции подготовьте переносной свет и запас энергии, если в профиле доступны фонари Vulcan."
+    }
+  ]
+}

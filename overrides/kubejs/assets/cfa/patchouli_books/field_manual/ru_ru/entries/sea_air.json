@@ -1,0 +1,12 @@
+{
+  "name": "Освоение воздуха и моря",
+  "icon": "vs_eureka:oak_ship_helm",
+  "category": "cfa:progression",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Проверьте плавучесть простого судна, затем соберите небольшой аппарат Clockwork и отработайте посадку с грузом."
+    }
+  ]
+}

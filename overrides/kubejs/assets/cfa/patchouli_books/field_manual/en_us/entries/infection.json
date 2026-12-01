@@ -1,0 +1,12 @@
+{
+  "name": "War on the Infection",
+  "icon": "minecraft:compass",
+  "category": "cfa:progression",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lead an expedition to an infection hotspot, document the route and findings, then return to base."
+    }
+  ]
+}

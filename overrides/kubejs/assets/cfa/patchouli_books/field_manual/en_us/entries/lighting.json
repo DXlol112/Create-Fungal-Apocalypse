@@ -1,0 +1,12 @@
+{
+  "name": "Light in the Dark",
+  "icon": "minecraft:lantern",
+  "category": "cfa:progression",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Light the entrance and workstations. Prepare portable lighting and spare power if your profile has Vulcan flashlights."
+    }
+  ]
+}

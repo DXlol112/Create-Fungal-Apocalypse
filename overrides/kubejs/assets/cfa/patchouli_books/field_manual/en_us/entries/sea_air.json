@@ -1,0 +1,12 @@
+{
+  "name": "Air and Sea",
+  "icon": "vs_eureka:oak_ship_helm",
+  "category": "cfa:progression",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Test a small ship, build a basic Clockwork aircraft and practice landing with cargo."
+    }
+  ]
+}

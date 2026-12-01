@@ -1,0 +1,20 @@
+{
+  filename: "cfa_final"
+  id: "CFAD0100000003F6"
+  order_index: 34
+  icon: "ae2:controller"
+  title: "{cfa.quest.final.chapter}"
+  quests: [
+    {
+      id: "CFAD01000000000E"
+      icon: "ae2:controller"
+      title: "{cfa.quest.final.title}"
+      description: ["{cfa.quest.final.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD01000000000D"]
+      tasks: [{ id: "CFAD0100000007DE", type: "checkmark", title: "{cfa.quest.final.title}" }]
+      rewards: [{ id: "CFAD010000000BC6", type: "xp", xp: 20 }]
+    }
+  ]
+}

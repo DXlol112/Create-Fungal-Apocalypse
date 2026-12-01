@@ -1,0 +1,12 @@
+{
+  "name": "Automated Mining",
+  "icon": "createoreexcavation:drilling_machine",
+  "category": "cfa:progression",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Sift gravel, extrude building blocks and use a sample drill to find a vein. Use a quarry for a specific area."
+    }
+  ]
+}

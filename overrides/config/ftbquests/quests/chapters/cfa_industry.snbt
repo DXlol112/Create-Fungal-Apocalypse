@@ -1,0 +1,20 @@
+{
+  filename: "cfa_industry"
+  id: "CFAD0100000003EC"
+  order_index: 24
+  icon: "immersiveengineering:component_steel"
+  title: "{cfa.quest.industry.chapter}"
+  quests: [
+    {
+      id: "CFAD010000000004"
+      icon: "immersiveengineering:component_steel"
+      title: "{cfa.quest.industry.title}"
+      description: ["{cfa.quest.industry.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000003"]
+      tasks: [{ id: "CFAD0100000007D4", type: "item", item: "immersiveengineering:component_steel" }]
+      rewards: [{ id: "CFAD010000000BBC", type: "xp", xp: 10 }]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Наземная техника",
+  "icon": "trackwork:suspension_track",
+  "category": "cfa:progression",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Соберите лёгкое шасси и испытайте движение, остановку и погрузку на безопасном маршруте."
+    }
+  ]
+}

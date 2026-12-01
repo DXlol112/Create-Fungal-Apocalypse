@@ -1,0 +1,20 @@
+{
+  filename: "cfa_sea_air"
+  id: "CFAD0100000003F2"
+  order_index: 30
+  icon: "vs_eureka:oak_ship_helm"
+  title: "{cfa.quest.sea_air.chapter}"
+  quests: [
+    {
+      id: "CFAD01000000000A"
+      icon: "vs_eureka:oak_ship_helm"
+      title: "{cfa.quest.sea_air.title}"
+      description: ["{cfa.quest.sea_air.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000009"]
+      tasks: [{ id: "CFAD0100000007DA", type: "item", item: "vs_eureka:oak_ship_helm" }]
+      rewards: [{ id: "CFAD010000000BC2", type: "xp", xp: 20 }]
+    }
+  ]
+}

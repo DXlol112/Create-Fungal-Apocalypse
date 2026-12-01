@@ -1,0 +1,20 @@
+{
+  filename: "cfa_digital"
+  id: "CFAD0100000003F3"
+  order_index: 31
+  icon: "mekanism:digital_miner"
+  title: "{cfa.quest.digital.chapter}"
+  quests: [
+    {
+      id: "CFAD01000000000B"
+      icon: "mekanism:digital_miner"
+      title: "{cfa.quest.digital.title}"
+      description: ["{cfa.quest.digital.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD01000000000A"]
+      tasks: [{ id: "CFAD0100000007DB", type: "item", item: "mekanism:digital_miner" }]
+      rewards: [{ id: "CFAD010000000BC3", type: "xp", xp: 20 }]
+    }
+  ]
+}

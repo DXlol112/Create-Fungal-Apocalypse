@@ -1,0 +1,12 @@
+{
+  "name": "The Outbreak",
+  "icon": "minecraft:stone_pickaxe",
+  "category": "cfa:progression",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Craft a workbench, gather materials and build a shelter. Use JEI to find the torch and bandage recipes."
+    }
+  ]
+}

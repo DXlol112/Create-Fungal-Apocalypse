@@ -1,0 +1,2121 @@
+{
+  "version": "0.1.0-alpha",
+  "minecraft": "1.20.1",
+  "forge": "47.4.28",
+  "java": 17,
+  "base": {
+    "client": {
+      "filename": "The Fungal Infection-2.1.0.zip",
+      "file_id": 7797046,
+      "source": "https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797046",
+      "url": "https://mediafilez.forgecdn.net/files/7797/46/The%20Fungal%20Infection-2.1.0.zip",
+      "sha256": "f78ac787c3e58e6a4669a1c013505d5b9ca3ce4e12eaa8f41badb4b44c982cc4"
+    },
+    "server": {
+      "filename": "The_Fungal_Infection_Server_Pack_v2.1.0.zip",
+      "file_id": 7797168,
+      "source": "https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797168",
+      "url": "https://mediafilez.forgecdn.net/files/7797/168/The_Fungal_Infection_Server_Pack_v2.1.0.zip",
+      "sha256": "ffc4132662af5da1f2a8bf75322bbb9bb2f17d66800947facb9e7c1184bc16bf"
+    }
+  },
+  "removed": [
+    {
+      "project_id": 388172,
+      "filename": "geckolib-forge-1.20.1-4.7.4.jar",
+      "reason": "Fracture Point требует GeckoLib 4.8+."
+    },
+    {
+      "project_id": 959388,
+      "filename": "GeckoLibOculusCompat-Forge-1.0.1.jar",
+      "reason": "GeckoLib 4.8.4 останавливает запуск с этим модом."
+    },
+    {
+      "project_id": 852669,
+      "filename": "MindfulDarkness-v8.0.3-1.20.1-Forge.jar",
+      "reason": "Заменён Vulcan’s Darkness."
+    },
+    {
+      "project_id": 1028108,
+      "filename": "tacz-1.20.1-1.1.7-hotfix2.jar",
+      "reason": "Обновление TaCZ для пары 1.1.8 + LRTactical 0.4.3."
+    }
+  ],
+  "additions": [
+    {
+      "group": "infection",
+      "project": "Spore: Infestation Expansion",
+      "platform": "curseforge",
+      "project_id": 1418940,
+      "file_id": 7875788,
+      "filename": "sporeinfest-1.0.6.jar",
+      "version": "1.0.0",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/spore-infestation-expansion/files/7875788",
+      "url": "https://mediafilez.forgecdn.net/files/7875/788/sporeinfest-1.0.6.jar",
+      "downloads": 392,
+      "project_downloads": 307148,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": true,
+      "sha256": "2112556de2edec0f2e2af8284c38bdd91484177eb040a1d8ceea83907138e47d",
+      "license": "MIT",
+      "loader_range": "[46,)",
+      "mod_ids": [
+        "sporeinfest"
+      ],
+      "dependencies": [
+        {
+          "owner": "sporeinfest",
+          "id": "forge",
+          "range": "[46,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "sporeinfest",
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "virustotal": {
+        "result": "no-detections",
+        "detections": 0,
+        "engines": 66,
+        "analysis_date": "2026-04-21"
+      },
+      "enabled": true,
+      "note": "Опечатка в таблице добычи серого порошка исправлена датапаком.",
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "mining",
+      "project": "Simple Hammers",
+      "platform": "curseforge",
+      "project_id": 1054768,
+      "file_id": 5728873,
+      "filename": "simple_hammers-0.0.3.jar",
+      "version": "0.0.3",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/simple-hammers/files/5728873",
+      "url": "https://mediafilez.forgecdn.net/files/5728/873/simple_hammers-0.0.3.jar",
+      "downloads": 12379,
+      "project_downloads": 65734,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "ff689352d5d5769d679a1bdf6a013025d6c751a33c19f5588cc9d21a1e84327f",
+      "license": "All Rights Reserved",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "simple_hammers"
+      ],
+      "dependencies": [
+        {
+          "owner": "simple_hammers",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "simple_hammers",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "mining",
+      "project": "Create Sifting",
+      "platform": "curseforge",
+      "project_id": 661938,
+      "file_id": 6657399,
+      "filename": "createsifter-1.20.1-1.8.6-6.0.6.jar",
+      "version": "1.20.1-1.8.6-6.0.6",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-sifting/files/6657399",
+      "url": "https://mediafilez.forgecdn.net/files/6657/399/createsifter-1.20.1-1.8.6-6.0.6.jar",
+      "downloads": 796302,
+      "project_downloads": 9164380,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "fc0340ed6b3b76713fc9a7205b364855400439717859d77ad3487631eec5af1a",
+      "license": "LGPL3",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "createsifter"
+      ],
+      "dependencies": [
+        {
+          "owner": "createsifter",
+          "id": "forge",
+          "range": "[47.1.3,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createsifter",
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createsifter",
+          "id": "create",
+          "range": "[6.0.6,6.1.0)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "mining",
+      "project": "Create Mechanical Extruder",
+      "platform": "curseforge",
+      "project_id": 686100,
+      "file_id": 6944732,
+      "filename": "create_mecanical_extruder-1.20.1-1.6.11-6.0.6.jar",
+      "version": "1.20.1-1.6.10-6.0.6",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-mechanical-extruder/files/6944732",
+      "url": "https://mediafilez.forgecdn.net/files/6944/732/create_mecanical_extruder-1.20.1-1.6.11-6.0.6.jar",
+      "downloads": 2721411,
+      "project_downloads": 8617749,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "5e7e84a46c136e6f9b742e68b77407ce59257e4658017eaf8702aad6d43893e4",
+      "license": "LGPL3",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "create_mechanical_extruder"
+      ],
+      "dependencies": [
+        {
+          "owner": "create_mechanical_extruder",
+          "id": "forge",
+          "range": "[47.1.3,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "create_mechanical_extruder",
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "create_mechanical_extruder",
+          "id": "create",
+          "range": "[6.0.6,6.1.0)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "mining",
+      "project": "Create Ore Excavation",
+      "platform": "curseforge",
+      "project_id": 649832,
+      "file_id": 7152704,
+      "filename": "createoreexcavation-1.20-1.6.5.jar",
+      "version": "createoreexcavation-1.20-1.6.5",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-ore-excavation/files/7152704",
+      "url": "https://mediafilez.forgecdn.net/files/7152/704/createoreexcavation-1.20-1.6.5.jar",
+      "downloads": 1533797,
+      "project_downloads": 18403884,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "fcd8f81ad8e8e56cdd0fe5bc75cd946003fa3edc188a8c23ec36979d2722b27b",
+      "license": "MIT License",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "createoreexcavation"
+      ],
+      "dependencies": [
+        {
+          "owner": "createoreexcavation",
+          "id": "forge",
+          "range": "[47.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createoreexcavation",
+          "id": "create",
+          "range": "[6.0.2,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createoreexcavation",
+          "id": "minecraft",
+          "range": "[1.20,1.20.1]",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "Mekanism",
+      "platform": "curseforge",
+      "project_id": 268560,
+      "file_id": 6552911,
+      "filename": "Mekanism-1.20.1-10.4.16.80.jar",
+      "version": "10.4.16",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/mekanism/files/6552911",
+      "url": "https://mediafilez.forgecdn.net/files/6552/911/Mekanism-1.20.1-10.4.16.80.jar",
+      "downloads": 12436919,
+      "project_downloads": 180847006,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "3b0d191fa4a45e662f9725991d76a30192f30186abb2ba694b873b5f7b9358d2",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "mekanism"
+      ],
+      "dependencies": [
+        {
+          "owner": "mekanism",
+          "id": "minecraft",
+          "range": "[1.20.1]",
+          "side": "BOTH"
+        },
+        {
+          "owner": "mekanism",
+          "id": "forge",
+          "range": "[47.1.1,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "Mekanism Generators",
+      "platform": "curseforge",
+      "project_id": 268566,
+      "file_id": 6552914,
+      "filename": "MekanismGenerators-1.20.1-10.4.16.80.jar",
+      "version": "10.4.16",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/mekanism-generators/files/6552914",
+      "url": "https://mediafilez.forgecdn.net/files/6552/914/MekanismGenerators-1.20.1-10.4.16.80.jar",
+      "downloads": 10796777,
+      "project_downloads": 160205877,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "be2d5b8553f8638cfabf491002f95cef6acef210f627addb391f5af713502512",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "mekanismgenerators"
+      ],
+      "dependencies": [
+        {
+          "owner": "mekanismgenerators",
+          "id": "mekanism",
+          "range": "[10.4.16]",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "Mekanism Tools",
+      "platform": "curseforge",
+      "project_id": 268567,
+      "file_id": 6552915,
+      "filename": "MekanismTools-1.20.1-10.4.16.80.jar",
+      "version": "10.4.16",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/mekanism-tools/files/6552915",
+      "url": "https://mediafilez.forgecdn.net/files/6552/915/MekanismTools-1.20.1-10.4.16.80.jar",
+      "downloads": 8037147,
+      "project_downloads": 123371187,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "29089222fd52d272d767d7d2f62b9e6b401b3280a212be096eaedb0fc48aacfb",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "mekanismtools"
+      ],
+      "dependencies": [
+        {
+          "owner": "mekanismtools",
+          "id": "mekanism",
+          "range": "[10.4.16]",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "Immersive Petroleum",
+      "platform": "curseforge",
+      "project_id": 268250,
+      "file_id": 8499079,
+      "filename": "ImmersivePetroleum-1.20.1-4.3.1-36b.jar",
+      "version": "4.3.0-36",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/immersive-petroleum/files/8499079",
+      "url": "https://mediafilez.forgecdn.net/files/8499/79/ImmersivePetroleum-1.20.1-4.3.1-36b.jar",
+      "downloads": 26364,
+      "project_downloads": 58235299,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "cec000b892ae56452c54471a6411ee8f7afcec9b37eb7a3fb0319cf015983173",
+      "license": "All rights reserved",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "immersivepetroleum"
+      ],
+      "dependencies": [
+        {
+          "owner": "immersivepetroleum",
+          "id": "immersiveengineering",
+          "range": "[1.20.1-10.1.0-171,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "immersivepetroleum",
+          "id": "forge",
+          "range": "[47.4.6,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "immersivepetroleum",
+          "id": "minecraft",
+          "range": "[1.20.1]",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "Applied Energistics 2",
+      "platform": "curseforge",
+      "project_id": 223794,
+      "file_id": 9357405,
+      "filename": "appliedenergistics2-forge-15.4.12.jar",
+      "version": "15.4.12",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2/files/9357405",
+      "url": "https://mediafilez.forgecdn.net/files/9357/405/appliedenergistics2-forge-15.4.12.jar",
+      "downloads": 223398,
+      "project_downloads": 233204077,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d",
+      "license": "See GitHub repository for details",
+      "loader_range": "[44,)",
+      "mod_ids": [
+        "ae2"
+      ],
+      "dependencies": [
+        {
+          "owner": "ae2",
+          "id": "forge",
+          "range": "[47.1.3,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "ae2",
+          "id": "minecraft",
+          "range": "[1.20.1,1.20.2)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "ae2",
+          "id": "guideme",
+          "range": "[20.1.7,20.2.0)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "MEGA Cells",
+      "platform": "curseforge",
+      "project_id": 622112,
+      "file_id": 6175008,
+      "filename": "megacells-forge-2.4.6-1.20.1.jar",
+      "version": "2.4.6-1.20.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/mega-cells/files/6175008",
+      "url": "https://mediafilez.forgecdn.net/files/6175/8/megacells-forge-2.4.6-1.20.1.jar",
+      "downloads": 6006846,
+      "project_downloads": 59909095,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "19f59cc793950a3fa80dc1b29ef3bdad587344cd5efe25c5e010f4db1ea4a79c",
+      "license": "LGPLv3.0",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "megacells"
+      ],
+      "dependencies": [
+        {
+          "owner": "megacells",
+          "id": "ae2",
+          "range": "[15.1.0,16)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "megacells",
+          "id": "cloth_config",
+          "range": "*",
+          "side": "BOTH"
+        },
+        {
+          "owner": "megacells",
+          "id": "minecraft",
+          "range": "[1.20.1]",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "PneumaticCraft: Repressurized",
+      "platform": "curseforge",
+      "project_id": 281849,
+      "file_id": 6142963,
+      "filename": "pneumaticcraft-repressurized-6.0.20+mc1.20.1.jar",
+      "version": "6.0.20+mc1.20.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/pneumaticcraft-repressurized/files/6142963",
+      "url": "https://mediafilez.forgecdn.net/files/6142/963/pneumaticcraft-repressurized-6.0.20%2Bmc1.20.1.jar",
+      "downloads": 2508197,
+      "project_downloads": 82379646,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "ea01b5727d0f4c7243ea2da46af0580eebc09c631a61cf47d830da09518f0169",
+      "license": "GNU GPLv3",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "pneumaticcraft"
+      ],
+      "dependencies": [
+        {
+          "owner": "pneumaticcraft",
+          "id": "forge",
+          "range": "[47.1.0,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "pneumaticcraft",
+          "id": "minecraft",
+          "range": "[1.20.1,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "Sophisticated Storage",
+      "platform": "curseforge",
+      "project_id": 619320,
+      "file_id": 7603098,
+      "filename": "sophisticatedstorage-1.20.1-1.4.25.1488.jar",
+      "version": "1.4.25.1488",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage/files/7603098",
+      "url": "https://mediafilez.forgecdn.net/files/7603/98/sophisticatedstorage-1.20.1-1.4.25.1488.jar",
+      "downloads": 1426491,
+      "project_downloads": 98829171,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "06a796152d724dba6f7aeabc00bf2697c048256b6b32f83e31e415450979a85a",
+      "license": "All Rights Reserved",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "sophisticatedstorage"
+      ],
+      "dependencies": [
+        {
+          "owner": "sophisticatedstorage",
+          "id": "forge",
+          "range": "[47.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "sophisticatedstorage",
+          "id": "sophisticatedcore",
+          "range": "[1.3.0.+,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": false,
+      "note": "В профиль пока не включён после ошибок конверсии сундуков Quark и достижений Chipped.",
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "industry",
+      "project": "Create: New Age",
+      "platform": "curseforge",
+      "project_id": 905861,
+      "file_id": 8215201,
+      "filename": "create-new-age-1.2.0+forge-mc1.20.1.jar",
+      "version": "1.2.0+mc1.20.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-new-age/files/8215201",
+      "url": "https://mediafilez.forgecdn.net/files/8215/201/create-new-age-1.2.0%2Bforge-mc1.20.1.jar",
+      "downloads": 871094,
+      "project_downloads": 28345252,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "4020388be67c4f13e2fcf28f630f5cb66e04421f0373deea6732423604f2d80e",
+      "license": "BSD-3-Clause",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "create_new_age"
+      ],
+      "dependencies": [
+        {
+          "owner": "create_new_age",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "create_new_age",
+          "id": "minecraft",
+          "range": "[1.20.1]",
+          "side": "BOTH"
+        },
+        {
+          "owner": "create_new_age",
+          "id": "esl",
+          "range": "[1.1.3]",
+          "side": "BOTH"
+        },
+        {
+          "owner": "create_new_age",
+          "id": "create",
+          "range": "[6.0.8,6.1.0)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "note": "ESL 1.1.3 встроен в файл.",
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "Create: Metallurgy",
+      "platform": "curseforge",
+      "project_id": 1007404,
+      "file_id": 7890813,
+      "filename": "createmetallurgy-1.0.1-1.20.1.jar",
+      "version": "createmetallurgy-1.0.1-1.20.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-metallurgy/files/7890813",
+      "url": "https://mediafilez.forgecdn.net/files/7890/813/createmetallurgy-1.0.1-1.20.1.jar",
+      "downloads": 19724,
+      "project_downloads": 4031177,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "1f0507f5c42e3c19a4d331be86eada7ba5264d39922969769ed9b11d09100258",
+      "license": "The MIT License (MIT)",
+      "loader_range": "[43,)",
+      "mod_ids": [
+        "createmetallurgy"
+      ],
+      "dependencies": [
+        {
+          "owner": "createmetallurgy",
+          "id": "forge",
+          "range": "[47.0.0,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createmetallurgy",
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createmetallurgy",
+          "id": "create",
+          "range": "[6.0.8,6.1.0)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "Create: Connected",
+      "platform": "curseforge",
+      "project_id": 947914,
+      "file_id": 8290615,
+      "filename": "create_connected-1.2.3-mc1.20.1-all.jar",
+      "version": "1.2.3-mc1.20.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-connected/files/8290615",
+      "url": "https://mediafilez.forgecdn.net/files/8290/615/create_connected-1.2.3-mc1.20.1-all.jar",
+      "downloads": 836906,
+      "project_downloads": 24184453,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "5f584f118f2bda3dfeed8b8fc9198ea143c6988e2f6f04eb63f42c0da8b50e63",
+      "license": "GNU Affero General Public License v3.0",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "create_connected"
+      ],
+      "dependencies": [
+        {
+          "owner": "create_connected",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "create_connected",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "create_connected",
+          "id": "create",
+          "range": "[6.0.8,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "tactics",
+      "project": "[TaCZ] Timeless and Classics Zero Guns",
+      "platform": "curseforge",
+      "project_id": 1028108,
+      "file_id": 9037989,
+      "filename": "tacz-1.20.1-1.1.8-hotfix2.jar",
+      "version": "tacz-1.20.1-1.1.8-hotfix2",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero/files/9037989",
+      "url": "https://mediafilez.forgecdn.net/files/9037/989/tacz-1.20.1-1.1.8-hotfix2.jar",
+      "downloads": 958527,
+      "project_downloads": 41274494,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "2cbb89f44333d2eb4e825d86d789ff119b272ff75184390b55bafd4f0e7f10c2",
+      "license": "GPL3 / CC BY-NC-ND 4.0",
+      "loader_range": "[46,)",
+      "mod_ids": [
+        "tacz"
+      ],
+      "dependencies": [
+        {
+          "owner": "tacz",
+          "id": "forge",
+          "range": "[46,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "tacz",
+          "id": "minecraft",
+          "range": "[1.20,1.20.2)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": "tacz-1.20.1-1.1.7-hotfix2.jar",
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "tactics",
+      "project": "[TACZ] LesRaisins Tactical Equipements",
+      "platform": "curseforge",
+      "project_id": 1273094,
+      "file_id": 8652673,
+      "filename": "lrtactical-1.20.1-0.4.3.jar",
+      "version": "0.4.3",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/tacz-lesraisins-tactical-equipements/files/8652673",
+      "url": "https://mediafilez.forgecdn.net/files/8652/673/lrtactical-1.20.1-0.4.3.jar",
+      "downloads": 1174721,
+      "project_downloads": 8335170,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "930372cab33e1f563f597c74f9155b5ed25e6f2b0ff7e12dfc86255e1020ef2d",
+      "license": "GNU GPL 3.0",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "lrtactical"
+      ],
+      "dependencies": [
+        {
+          "owner": "lrtactical",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "lrtactical",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "lrtactical",
+          "id": "tacz",
+          "range": "[1.1.5,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "tactics",
+      "project": "Fracture Point (Tactical Military Armory)",
+      "platform": "curseforge",
+      "project_id": 1207137,
+      "file_id": 8673148,
+      "filename": "fracturepoint-1.20.1-3.0.0-PT2-all.jar",
+      "version": "3.0.0-PT2",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/fracture-point/files/8673148",
+      "url": "https://mediafilez.forgecdn.net/files/8673/148/fracturepoint-1.20.1-3.0.0-PT2-all.jar",
+      "downloads": 142583,
+      "project_downloads": 1068828,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "0ec243efe680c4fb5303fb91620ecf68bf7232752f52af525641e07aec1b01f9",
+      "license": "ARR",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "fracturepoint"
+      ],
+      "dependencies": [
+        {
+          "owner": "fracturepoint",
+          "id": "forge",
+          "range": "[47.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "fracturepoint",
+          "id": "minecraft",
+          "range": "[1.20.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "fracturepoint",
+          "id": "geckolib",
+          "range": "[4.8,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "tactics",
+      "project": "GeckoLib",
+      "platform": "curseforge",
+      "project_id": 388172,
+      "file_id": 8285794,
+      "filename": "geckolib-forge-1.20.1-4.8.4.jar",
+      "version": "4.8.4",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/geckolib/files/8285794",
+      "url": "https://mediafilez.forgecdn.net/files/8285/794/geckolib-forge-1.20.1-4.8.4.jar",
+      "downloads": 19419369,
+      "project_downloads": 437722121,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "c04abba4fd354dd8c0e8a732f1f05f4dca893d2e1d962b2ab128bbd411478747",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "geckolib"
+      ],
+      "dependencies": [
+        {
+          "owner": "geckolib",
+          "id": "forge",
+          "range": "[47.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "geckolib",
+          "id": "minecraft",
+          "range": "[1.20.1,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": "geckolib-forge-1.20.1-4.7.4.jar",
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "GuideME",
+      "platform": "curseforge",
+      "project_id": 1173950,
+      "file_id": 7127447,
+      "filename": "guideme-20.1.14.jar",
+      "version": "20.1.14",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/guideme/files/7127447",
+      "url": "https://mediafilez.forgecdn.net/files/7127/447/guideme-20.1.14.jar",
+      "downloads": 5543943,
+      "project_downloads": 42556353,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "a0ba5a0288dab6e413f1456de8dd162f9479146ee681569837f6d6b17930a0e2",
+      "license": "See GitHub repository for details",
+      "loader_range": "*",
+      "mod_ids": [
+        "guideme"
+      ],
+      "dependencies": [
+        {
+          "owner": "guideme",
+          "id": "forge",
+          "range": "[47.1.0,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "guideme",
+          "id": "minecraft",
+          "range": "[1.20.1]",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "Botarium",
+      "platform": "curseforge",
+      "project_id": 704113,
+      "file_id": 5486070,
+      "filename": "botarium-forge-1.20.1-2.3.4.jar",
+      "version": "2.3.4",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/botarium/files/5486070",
+      "url": "https://mediafilez.forgecdn.net/files/5486/70/botarium-forge-1.20.1-2.3.4.jar",
+      "downloads": 28600340,
+      "project_downloads": 58784858,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "470810a364ff4ad4d4fcd4e55798263938fc893970eacecc58e8b741a392b1cf",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "botarium"
+      ],
+      "dependencies": [
+        {
+          "owner": "botarium",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "botarium",
+          "id": "minecraft",
+          "range": "[1.20,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": false,
+      "note": "Выбранная версия New Age встраивает ESL, внешний Botarium для неё не нужен.",
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "multiplayer",
+      "project": "Chunky (Forge/NeoForge)",
+      "platform": "curseforge",
+      "project_id": 485681,
+      "file_id": 5320028,
+      "filename": "Chunky-1.3.146.jar",
+      "version": "1.3.146",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/chunky-pregenerator-forge/files/5320028",
+      "url": "https://mediafilez.forgecdn.net/files/5320/28/Chunky-1.3.146.jar",
+      "downloads": 23921233,
+      "project_downloads": 43227872,
+      "side": "server",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "996a3c9b53e6c0e0850fb9e78d3546d2c37a1b789ddaf529b17e4fe62ab23141",
+      "license": "GNU GPLv3",
+      "loader_range": "[38,)",
+      "mod_ids": [
+        "chunky"
+      ],
+      "dependencies": [
+        {
+          "owner": "chunky",
+          "id": "forge",
+          "range": "[46,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "chunky",
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "lighting",
+      "project": "Vulcan's Darkness",
+      "platform": "curseforge",
+      "project_id": 1721895,
+      "file_id": 9453874,
+      "filename": "vd_forge_1.20.1_1.1.0_2.0.jar",
+      "version": "1.1.0-2.0",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/vulcans-darkness/files/9453874",
+      "url": "https://mediafilez.forgecdn.net/files/9453/874/vd_forge_1.20.1_1.1.0_2.0.jar",
+      "downloads": 11,
+      "project_downloads": 696,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": true,
+      "sha256": "a31dff954dfbc4f3bd8e3fc2191e756af60a1b1223f0ea3876c557df0b9c4a1a",
+      "license": "All Rights Reserved",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "vd"
+      ],
+      "dependencies": [
+        {
+          "owner": "vd",
+          "id": "forge",
+          "range": "[47.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vd",
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "virustotal": {
+        "result": "no-detections",
+        "detections": 0,
+        "engines": 64,
+        "analysis_date": "2026-12-01"
+      },
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "lighting",
+      "project": "Vulcan's Flashlights",
+      "platform": "curseforge",
+      "project_id": 928956,
+      "file_id": 9429652,
+      "filename": "vfl_forge_1.20.1_3.1.1.jar",
+      "version": "3.1.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/vulcans-flashlights/files/9429652",
+      "url": "https://mediafilez.forgecdn.net/files/9429/652/vfl_forge_1.20.1_3.1.1.jar",
+      "downloads": 47,
+      "project_downloads": 417659,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": true,
+      "sha256": "94d7d778a2139b5ada6c22989e01fe66cb03c1c07596f6453c6acc8406fbdfd5",
+      "license": "All Rights Reserved",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "vfl"
+      ],
+      "dependencies": [
+        {
+          "owner": "vfl",
+          "id": "forge",
+          "range": "[47.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vfl",
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "virustotal": {
+        "result": "report-unavailable"
+      },
+      "enabled": false,
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "reference",
+      "project": "JEI++(JEI Plus)",
+      "platform": "curseforge",
+      "project_id": 1645653,
+      "file_id": 9491311,
+      "filename": "jei_plus_plus-1.0.9-1.20.1.jar",
+      "version": "1.0.9-1.20.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/jei-plus-plus/files/9491311",
+      "url": "https://mediafilez.forgecdn.net/files/9491/311/jei_plus_plus-1.0.9-1.20.1.jar",
+      "downloads": 0,
+      "project_downloads": 153172,
+      "side": "client",
+      "target": "mods",
+      "virus_check_required": true,
+      "sha256": "edb35c7ac69aec2bb10ea89706e51f5bfde58ed1b98c7ca4b6a26a330298c830",
+      "license": "ARR",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "jei_plus_plus"
+      ],
+      "dependencies": [
+        {
+          "owner": "jei_plus_plus",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "jei_plus_plus",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "virustotal": {
+        "result": "no-detections",
+        "detections": 0,
+        "engines": null,
+        "analysis_date": "2026-12-01"
+      },
+      "enabled": true,
+      "note": "Клиентская установка. Серверный крафт шаблонов AE2 выключен.",
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "reference",
+      "project": "Just Enough Professions (JEP)",
+      "platform": "curseforge",
+      "project_id": 417645,
+      "file_id": 4587024,
+      "filename": "JustEnoughProfessions-forge-1.20.1-3.0.1.jar",
+      "version": "JustEnoughProfessions-forge-1.20.1-3.0.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/just-enough-professions-jep/files/4587024",
+      "url": "https://mediafilez.forgecdn.net/files/4587/24/JustEnoughProfessions-forge-1.20.1-3.0.1.jar",
+      "downloads": 40921900,
+      "project_downloads": 114137149,
+      "side": "client",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "13e2012375d16663192cf67f5e4139335e5dcbeaf2adf7e8a4816b013802f96a",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "justenoughprofessions"
+      ],
+      "dependencies": [
+        {
+          "owner": "justenoughprofessions",
+          "id": "jei",
+          "range": "[15.0.0.12,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "justenoughprofessions",
+          "id": "forge",
+          "range": "[47.0.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "justenoughprofessions",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": "JustEnoughProfessions-forge-1.20.1-3.0.1.jar",
+      "enabled": false,
+      "note": "Уже присутствует в исходном manifest.json.",
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "reference",
+      "project": "Just Enough Effect Descriptions (JEED)",
+      "platform": "curseforge",
+      "project_id": 532286,
+      "file_id": 6172935,
+      "filename": "jeed-1.20-2.2.5.jar",
+      "version": "1.20-2.2.5",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/just-enough-effect-descriptions-jeed/files/6172935",
+      "url": "https://mediafilez.forgecdn.net/files/6172/935/jeed-1.20-2.2.5.jar",
+      "downloads": 8872973,
+      "project_downloads": 34963391,
+      "side": "client",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "841dee59c98c1b490073866a47dbd77f13125d425a8c6a8e850cf8c43e699a83",
+      "license": "ARR",
+      "loader_range": "[40,)",
+      "mod_ids": [
+        "jeed"
+      ],
+      "dependencies": [
+        {
+          "owner": "jeed",
+          "id": "forge",
+          "range": "[40,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "jeed",
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "progression",
+      "project": "KubeJS",
+      "platform": "curseforge",
+      "project_id": 238086,
+      "file_id": 8020595,
+      "filename": "kubejs-forge-2001.6.5-build.26.jar",
+      "version": "2001.6.5-build.26",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/kubejs/files/8020595",
+      "url": "https://mediafilez.forgecdn.net/files/8020/595/kubejs-forge-2001.6.5-build.26.jar",
+      "downloads": 5751449,
+      "project_downloads": 175371393,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb",
+      "license": "GNU LGPLv3",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "kubejs"
+      ],
+      "dependencies": [
+        {
+          "owner": "kubejs",
+          "id": "forge",
+          "range": "[47.1.0,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "kubejs",
+          "id": "rhino",
+          "range": "[2001.2.2-build.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "kubejs",
+          "id": "architectury",
+          "range": "[9.1.12,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "progression",
+      "project": "Rhino",
+      "platform": "curseforge",
+      "project_id": 416294,
+      "file_id": 6186971,
+      "filename": "rhino-forge-2001.2.3-build.10.jar",
+      "version": "2001.2.3-build.10",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/rhino/files/6186971",
+      "url": "https://mediafilez.forgecdn.net/files/6186/971/rhino-forge-2001.2.3-build.10.jar",
+      "downloads": 41752799,
+      "project_downloads": 182741646,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "fed2211429301bf043864183cab9ab8e92d4cc4dbb9e488ce6c75217c54584a6",
+      "license": "MPL-2.0",
+      "loader_range": "[38,)",
+      "mod_ids": [
+        "rhino"
+      ],
+      "dependencies": [],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "progression",
+      "project": "LootJS: KubeJS Addon",
+      "platform": "curseforge",
+      "project_id": 570630,
+      "file_id": 7551186,
+      "filename": "lootjs-forge-1.20.1-2.13.1.jar",
+      "version": "1.20.1-2.13.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/lootjs/files/7551186",
+      "url": "https://mediafilez.forgecdn.net/files/7551/186/lootjs-forge-1.20.1-2.13.1.jar",
+      "downloads": 6119978,
+      "project_downloads": 47759293,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "c1672330605a691b8a91b3a4d252f2d3a280f252874f1fc5fdd7cad07d13b719",
+      "license": "GNU Lesser General Public License v3.0",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "lootjs"
+      ],
+      "dependencies": [
+        {
+          "owner": "lootjs",
+          "id": "forge",
+          "range": "[47.1.0,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "lootjs",
+          "id": "minecraft",
+          "range": "[1.20.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "lootjs",
+          "id": "kubejs",
+          "range": "[2001.6.4-build.120,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "multiplayer",
+      "project": "FTB Chunks (NeoForge)",
+      "platform": "curseforge",
+      "project_id": 314906,
+      "file_id": 8216874,
+      "filename": "ftb-chunks-forge-2001.3.8.jar",
+      "version": "2001.3.8",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ftb-chunks/files/8216874",
+      "url": "https://mediafilez.forgecdn.net/files/8216/874/ftb-chunks-forge-2001.3.8.jar",
+      "downloads": 2292125,
+      "project_downloads": 137152802,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "783f7aa42089b6f72500801284796f7cc8eb641ecddcf76f65bf586c017efb02",
+      "license": "All Rights Reserved",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "ftbchunks"
+      ],
+      "dependencies": [
+        {
+          "owner": "ftbchunks",
+          "id": "forge",
+          "range": "[47.1.47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "ftbchunks",
+          "id": "minecraft",
+          "range": "[1.20.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "ftbchunks",
+          "id": "architectury",
+          "range": "[9.1.12,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "ftbchunks",
+          "id": "ftblibrary",
+          "range": "[2001.2.9,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "ftbchunks",
+          "id": "ftbteams",
+          "range": "[2001.3.1,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "multiplayer",
+      "project": "Lootr (Forge & NeoForge)",
+      "platform": "curseforge",
+      "project_id": 361276,
+      "file_id": 7263076,
+      "filename": "lootr-forge-1.20-0.7.35.94.jar",
+      "version": "0.7.35.94",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/lootr/files/7263076",
+      "url": "https://mediafilez.forgecdn.net/files/7263/76/lootr-forge-1.20-0.7.35.94.jar",
+      "downloads": 24051956,
+      "project_downloads": 176761137,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "01200ee5889e6bcc3c5fa8f32b7b49a4bd58e653699eeb655c6f2dd314e3ce51",
+      "license": "https://github.com/noobanidus/Lootr/blob/1.16/LICENSE",
+      "loader_range": "[44,)",
+      "mod_ids": [
+        "lootr"
+      ],
+      "dependencies": [
+        {
+          "owner": "Lootr",
+          "id": "forge",
+          "range": "[44.0.40,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "Lootr",
+          "id": "minecraft",
+          "range": "[1.19.3,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "survival",
+      "project": "Farmer's Delight",
+      "platform": "curseforge",
+      "project_id": 398521,
+      "file_id": 7801523,
+      "filename": "FarmersDelight-1.20.1-1.2.11.jar",
+      "version": "1.20.1-1.2.11",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/7801523",
+      "url": "https://mediafilez.forgecdn.net/files/7801/523/FarmersDelight-1.20.1-1.2.11.jar",
+      "downloads": 2934942,
+      "project_downloads": 247405840,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "9a2db05541f07e15a81d514f4f47627f1c738d0464c1885765aa460117909318",
+      "license": "MIT License",
+      "loader_range": "[46,)",
+      "mod_ids": [
+        "farmersdelight"
+      ],
+      "dependencies": [
+        {
+          "owner": "farmersdelight",
+          "id": "forge",
+          "range": "[47.1.0,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "farmersdelight",
+          "id": "minecraft",
+          "range": "[1.20,1.20.1]",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "experiment",
+      "project": "COD Equipment [TACZ-LRtactical]",
+      "platform": "curseforge",
+      "project_id": 1784304,
+      "file_id": 9616762,
+      "filename": "codequipmentLRTactical-1.2.0.jar",
+      "version": "1.28.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/cod-equipment-tacz-lrtactical/files/9616762",
+      "url": "https://mediafilez.forgecdn.net/files/9616/762/codequipmentLRTactical-1.2.0.jar",
+      "downloads": 278,
+      "project_downloads": 4033,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": true,
+      "sha256": "b76f976cfeac7c2033a48c9209db05fd351a5bbbd2d0989ec3783b8d547b9471",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "codequipment"
+      ],
+      "dependencies": [
+        {
+          "owner": "codequipment",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "codequipment",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "codequipment",
+          "id": "lrtactical",
+          "range": "[0.4.0,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "virustotal": {
+        "result": "no-detections",
+        "detections": 0,
+        "engines": 57,
+        "analysis_date": "2026-11-23"
+      },
+      "enabled": false,
+      "compatibility": "experiment"
+    },
+    {
+      "group": "tactics",
+      "project": "[TACZ + LRTactical] BgyAg's Consumables",
+      "platform": "curseforge",
+      "project_id": 1820614,
+      "file_id": 9763211,
+      "filename": "bgy_ag_v1.0.0.zip",
+      "version": "bgy_ag_v1.0.0",
+      "source": "https://www.curseforge.com/minecraft/customization/tacz-lrtactical-bgyags-consumables/files/9763211",
+      "url": "https://mediafilez.forgecdn.net/files/9763/211/bgy_ag_v1.0.0.zip",
+      "downloads": 350,
+      "project_downloads": 505,
+      "side": "both",
+      "target": "tacz",
+      "virus_check_required": true,
+      "sha256": "5924d11ad408a7b7fd72b8b005a23aa74a2014b7ca1ccf5b4463420ead27f5d8",
+      "members": 438,
+      "base_file": null,
+      "virustotal": {
+        "result": "no-detections",
+        "detections": 0,
+        "engines": 63,
+        "analysis_date": "2026-11-26"
+      },
+      "enabled": true,
+      "note": "Проверен оригинальный ZIP. При сборке формируется локальный полный пак с изменениями data/.",
+      "compatibility": "server-loaded-in-integration-test",
+      "license": "bgy_ag Simple License"
+    },
+    {
+      "group": "experiment",
+      "project": "[TaCZ]Suffuse GunSmoke",
+      "platform": "curseforge",
+      "project_id": 1061140,
+      "file_id": 8178418,
+      "filename": "Suffuse-GunSmoke-Pack1.0.8-hotfix.zip",
+      "version": "Suffuse-GunSmoke-Pack1.0.8-hotfix",
+      "source": "https://www.curseforge.com/minecraft/customization/suffuse-gunsmoke/files/8178418",
+      "url": "https://mediafilez.forgecdn.net/files/8178/418/Suffuse-GunSmoke-Pack1.0.8-hotfix.zip",
+      "downloads": 0,
+      "project_downloads": 591362,
+      "side": "both",
+      "target": "tacz",
+      "virus_check_required": true,
+      "sha256": "16d5ac1f5feaa1ee266463c3834e3b2cb598c3a674250b77c9e41e9d42a317c3",
+      "members": 2138,
+      "base_file": null,
+      "virustotal": {
+        "result": "no-detections",
+        "detections": 0,
+        "engines": 64,
+        "analysis_date": "2026-09-16"
+      },
+      "enabled": false,
+      "compatibility": "experiment",
+      "license": "сведения автора на CurseForge"
+    },
+    {
+      "group": "mining",
+      "project": "Create: Quarry",
+      "platform": "modrinth",
+      "project_id": "gLTAirKi",
+      "file_id": "SzxnltyQ",
+      "filename": "create_quarry-1.20.1-1.1.0.jar",
+      "version": "1.1.0",
+      "source": "https://modrinth.com/mod/create-quarry/version/SzxnltyQ",
+      "url": "https://cdn.modrinth.com/data/gLTAirKi/versions/SzxnltyQ/create_quarry-1.20.1-1.1.0.jar",
+      "downloads": 129,
+      "project_downloads": 2267,
+      "published_dependencies": [],
+      "license": "All Rights Reserved",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": true,
+      "sha256": "1451ca8da4dcd993ee0b51991cfded62183fba467e08917c81cfab8b8414122f",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "create_quarry"
+      ],
+      "dependencies": [
+        {
+          "owner": "create_quarry",
+          "id": "forge",
+          "range": "[47.4.28,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "create_quarry",
+          "id": "minecraft",
+          "range": "[1.20.1,1.20.2)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "create_quarry",
+          "id": "create",
+          "range": "[6.0.8,6.1.0)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "create_quarry",
+          "id": "geckolib",
+          "range": "[4.4.9,5.0.0)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "virustotal": {
+        "result": "report-unavailable"
+      },
+      "enabled": false,
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "transport",
+      "project": "Valkyrien Skies",
+      "platform": "modrinth",
+      "project_id": "V5ujR2yw",
+      "file_id": "pOkdwuUh",
+      "filename": "valkyrienskies-120-2.4.11.jar",
+      "version": "1.20.1-forge-2.4.11",
+      "source": "https://modrinth.com/mod/valkyrien-skies/version/pOkdwuUh",
+      "url": "https://cdn.modrinth.com/data/V5ujR2yw/versions/pOkdwuUh/valkyrienskies-120-2.4.11.jar",
+      "downloads": 533601,
+      "project_downloads": 6291411,
+      "published_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "embedded"
+        },
+        {
+          "version_id": null,
+          "project_id": "ordsPcFz",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "license": "Apache-2.0",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "f99f24de62015451a047f90484cf9d25970cac350105b581c22b2d5247ebfd53",
+      "loader_range": "[40,)",
+      "mod_ids": [
+        "valkyrienskies"
+      ],
+      "dependencies": [
+        {
+          "owner": "valkyrienskies",
+          "id": "forge",
+          "range": "[47.2.0,),[47.1.21,47.1.47]",
+          "side": "BOTH"
+        },
+        {
+          "owner": "valkyrienskies",
+          "id": "minecraft",
+          "range": "[1.20.1]",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "transport",
+      "project": "Clockwork",
+      "platform": "modrinth",
+      "project_id": "84USeAvk",
+      "file_id": "fYK8BigB",
+      "filename": "clockwork-0.5.6.jar",
+      "version": "1.20.1-forge-0.5.6",
+      "source": "https://modrinth.com/mod/create-clockwork/version/fYK8BigB",
+      "url": "https://cdn.modrinth.com/data/84USeAvk/versions/fYK8BigB/clockwork-0.5.6.jar",
+      "downloads": 94930,
+      "project_downloads": 2231883,
+      "published_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "V5ujR2yw",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "license": "Apache-2.0",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "a7a7f946eb9edbe63d281a47b710c8958cd4b6b8dbbb73165fcc73d53fa07093",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "vs_clockwork"
+      ],
+      "dependencies": [
+        {
+          "owner": "vs_clockwork",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vs_clockwork",
+          "id": "minecraft",
+          "range": "1.20.1",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vs_clockwork",
+          "id": "valkyrienskies",
+          "range": "[2.4.6,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vs_clockwork",
+          "id": "kelvin",
+          "range": "[0.4.0,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vs_clockwork",
+          "id": "create",
+          "range": "[6.0.7,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vs_clockwork",
+          "id": "architectury",
+          "range": "[9.1.12,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "transport",
+      "project": "Trackwork",
+      "platform": "modrinth",
+      "project_id": "FXDpZRJG",
+      "file_id": "i5GpwEF8",
+      "filename": "trackwork-1.20.1-1.2.3.jar",
+      "version": "1.20.1-1.2.3",
+      "source": "https://modrinth.com/mod/trackwork/version/i5GpwEF8",
+      "url": "https://cdn.modrinth.com/data/FXDpZRJG/versions/i5GpwEF8/trackwork-1.20.1-1.2.3.jar",
+      "downloads": 185081,
+      "project_downloads": 695325,
+      "published_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "V5ujR2yw",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "license": "MIT License",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "4025cf76f1dd0152edb3954676ac9997ace75b744cd325baee9eba77bc1a944d",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "trackwork"
+      ],
+      "dependencies": [
+        {
+          "owner": "trackwork",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "trackwork",
+          "id": "minecraft",
+          "range": "1.20.1",
+          "side": "BOTH"
+        },
+        {
+          "owner": "trackwork",
+          "id": "valkyrienskies",
+          "range": "[2.4,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "trackwork",
+          "id": "create",
+          "range": "[6.0.0,6.1.0)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "transport",
+      "project": "Eureka! Ships! for Valkyrien Skies (Forge/Fabric)",
+      "platform": "modrinth",
+      "project_id": "EO8aSHxh",
+      "file_id": "w2tkVjFR",
+      "filename": "eureka-1201-1.6.3.jar",
+      "version": "1.20.1-forge-1.6.3",
+      "source": "https://modrinth.com/mod/eureka/version/w2tkVjFR",
+      "url": "https://cdn.modrinth.com/data/EO8aSHxh/versions/w2tkVjFR/eureka-1201-1.6.3.jar",
+      "downloads": 165614,
+      "project_downloads": 2891891,
+      "published_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "V5ujR2yw",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "license": "Apache-2.0",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "1d59778581a533d2bb7702a3d403fb37eaddb94aa786ebf3f4ab889dded82c55",
+      "loader_range": "[3.12.0,)",
+      "mod_ids": [
+        "vs_eureka"
+      ],
+      "dependencies": [
+        {
+          "owner": "vs_eureka",
+          "id": "forge",
+          "range": "[47.0.18,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vs_eureka",
+          "id": "minecraft",
+          "range": "[1.20.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vs_eureka",
+          "id": "valkyrienskies",
+          "range": "[2.4.10,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "transport",
+      "project": "Valkyrien Skies: Tournament Reforged",
+      "platform": "modrinth",
+      "project_id": "VW7RrrFu",
+      "file_id": "9UaEkxMW",
+      "filename": "vs-tournament-reforged-1.0.3.jar",
+      "version": "1.0.3",
+      "source": "https://modrinth.com/mod/vs-tournament-reforged/version/9UaEkxMW",
+      "url": "https://cdn.modrinth.com/data/VW7RrrFu/versions/9UaEkxMW/vs-tournament-reforged-1.0.3.jar",
+      "downloads": 9084,
+      "project_downloads": 12999,
+      "published_dependencies": [],
+      "license": "Apache 2.0",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": true,
+      "sha256": "17360398b7a39c4a4b1cb708a7a5484cc46cb2b063d76353a2b397660a74ad69",
+      "loader_range": "[40,)",
+      "mod_ids": [
+        "vs_tournament"
+      ],
+      "dependencies": [
+        {
+          "owner": "vs_tournament",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vs_tournament",
+          "id": "kotlinforforge",
+          "range": "[4,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vs_tournament",
+          "id": "minecraft",
+          "range": "[1.20.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vs_tournament",
+          "id": "valkyrienskies",
+          "range": "[2.4.9,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "virustotal": {
+        "result": "no-detections",
+        "detections": 0,
+        "engines": 51,
+        "analysis_date": "2026-09-10"
+      },
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "transport",
+      "project": "Create Big Cannons",
+      "platform": "modrinth",
+      "project_id": "GWp4jCJj",
+      "file_id": "ZRgu5o3x",
+      "filename": "createbigcannons-5.11.4-mc.1.20.1-forge.jar",
+      "version": "5.11.4",
+      "source": "https://modrinth.com/mod/create-big-cannons/version/ZRgu5o3x",
+      "url": "https://cdn.modrinth.com/data/GWp4jCJj/versions/ZRgu5o3x/createbigcannons-5.11.4-mc.1.20.1-forge.jar",
+      "downloads": 331616,
+      "project_downloads": 8407789,
+      "published_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "B3pb093D",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "license": "MIT and CC BY-NC-SA (see github for details)",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "11845f0d79a9014977f667a57b14d0527928bee8b66bc6b50bedcc29ee81878a",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "createbigcannons"
+      ],
+      "dependencies": [
+        {
+          "owner": "createbigcannons",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createbigcannons",
+          "id": "minecraft",
+          "range": "[1.20.1]",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createbigcannons",
+          "id": "create",
+          "range": "[6.0.7,6.1.0)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createbigcannons",
+          "id": "ritchiesprojectilelib",
+          "range": "[2.1.1,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "industry",
+      "project": "Create Crafts & Additions",
+      "platform": "modrinth",
+      "project_id": "kU1G12Nn",
+      "file_id": "9LgyB6Yb",
+      "filename": "createaddition-1.20.1-1.3.3.jar",
+      "version": "forge-1.20.1-1.3.3",
+      "source": "https://modrinth.com/mod/createaddition/version/9LgyB6Yb",
+      "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/9LgyB6Yb/createaddition-1.20.1-1.3.3.jar",
+      "downloads": 1953610,
+      "project_downloads": 11681247,
+      "published_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "gu7yAYhd",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "license": "MIT License, Copyright 2022 MRH0",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "9bf3ae15d86ec95d128542caf10e4b5498e49ca02f725b9302d6daecd5eae1db",
+      "loader_range": "[40,)",
+      "mod_ids": [
+        "createaddition"
+      ],
+      "dependencies": [
+        {
+          "owner": "createaddition",
+          "id": "forge",
+          "range": "[40,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createaddition",
+          "id": "create",
+          "range": "[6.0.3,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createaddition",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "transport",
+      "project": "Ritchie's Projectile Library",
+      "platform": "modrinth",
+      "project_id": "B3pb093D",
+      "file_id": "PdGBsNte",
+      "filename": "ritchiesprojectilelib-2.1.1+mc.1.20.1-forge.jar",
+      "version": "2.1.1",
+      "source": "https://modrinth.com/mod/rpl/version/PdGBsNte",
+      "url": "https://cdn.modrinth.com/data/B3pb093D/versions/PdGBsNte/ritchiesprojectilelib-2.1.1%2Bmc.1.20.1-forge.jar",
+      "downloads": 658677,
+      "project_downloads": 4074273,
+      "published_dependencies": [],
+      "license": "MIT License",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "5531ec454792f98993fa29d55f8810444ba3e9ef8f04331c5811b84ec8d0c3dc",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "ritchiesprojectilelib"
+      ],
+      "dependencies": [
+        {
+          "owner": "ritchiesprojectilelib",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "ritchiesprojectilelib",
+          "id": "minecraft",
+          "range": "1.20.1",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    }
+  ]
+}

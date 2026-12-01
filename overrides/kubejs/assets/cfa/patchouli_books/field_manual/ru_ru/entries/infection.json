@@ -1,0 +1,12 @@
+{
+  "name": "Война с инфекцией",
+  "icon": "minecraft:compass",
+  "category": "cfa:progression",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Проведите командную экспедицию к очагу заражения. Отметьте маршрут, соберите наблюдения и вернитесь к базе."
+    }
+  ]
+}

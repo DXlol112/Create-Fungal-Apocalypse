@@ -1,0 +1,20 @@
+{
+  "bandage": {"output": 2, "stats": {"cooldown": 80, "cooldown_category": "cfa:field_medicine"}},
+  "hemostat": {"ingredients": {"minecraft:paper": 3}, "output": 1, "stats": {"cooldown": 90, "cooldown_category": "cfa:field_medicine"}},
+  "suture_kit": {"ingredients": {"create:iron_sheet": 1}, "output": 1, "stats": {"cooldown": 180, "cooldown_category": "cfa:field_medicine"}},
+  "aspirin": {"stats": {"max_durability": 2, "cooldown": 120}},
+  "compressed_biscuit": {"stats": {"food": 4, "stack_size": 12}},
+  "hamburger": {"stats": {"heal": 0, "food": 7}},
+  "stewed_meat": {"stats": {"heal": 0, "food": 8}},
+  "mre": {"ingredients": {"create:iron_sheet": 1}, "output": 1, "stats": {"heal": 0, "food": 7, "max_durability": 2}},
+  "menu": {"ingredients": {"create:iron_sheet": 1}, "output": 1, "stats": {"heal": 0, "food": 8, "max_durability": 2}},
+  "cola": {"stats": {"heal": 0, "saturation": 0.3, "remove_effects": [], "effects": []}},
+  "soda": {"stats": {"heal": 0, "saturation": 0.3, "remove_effects": [], "effects": []}},
+  "energy_drink": {"stats": {"saturation": 0.4, "cooldown": 300, "effects": [{"id": "minecraft:speed", "duration": 160, "amplifier": 0, "chance": 1.0}]}},
+  "healing_needle": {"ingredients": {"immersiveengineering:component_iron": 1}, "output": 1, "stats": {"use_duration": 50, "cooldown": 400, "cooldown_category": "cfa:injectors", "effects": [{"id": "minecraft:regeneration", "duration": 180, "amplifier": 0, "chance": 1.0}]}},
+  "healing_injection_pen": {"ingredients": {"immersiveengineering:component_iron": 1}, "output": 1, "stats": {"stack_size": 1, "heal": 2, "use_duration": 40, "cooldown": 320, "cooldown_category": "cfa:injectors", "effects": []}},
+  "strong_healing_needle": {"ingredients": {"immersiveengineering:component_steel": 1, "mekanism:alloy_infused": 1}, "output": 1, "stats": {"use_duration": 60, "cooldown": 600, "cooldown_category": "cfa:injectors", "effects": [{"id": "minecraft:regeneration", "duration": 220, "amplifier": 1, "chance": 1.0}, {"id": "minecraft:hunger", "duration": 100, "amplifier": 0, "chance": 1.0}]}},
+  "antibiotic_needle": {"ingredients": {"immersiveengineering:component_iron": 1}, "output": 1, "stats": {"use_duration": 50, "cooldown": 400, "cooldown_category": "cfa:injectors", "effects": [{"id": "minecraft:regeneration", "duration": 120, "amplifier": 0, "chance": 1.0}]}},
+  "attack_needle": {"ingredients": {"mekanism:alloy_reinforced": 1}, "output": 1, "stats": {"cooldown": 600, "cooldown_category": "cfa:stimulants", "effects": [{"id": "minecraft:strength", "duration": 200, "amplifier": 0, "chance": 1.0}]}},
+  "e1000_needle": {"ingredients": {"mekanism:alloy_atomic": 1, "immersiveengineering:component_steel": 1}, "output": 1, "stats": {"use_duration": 70, "cooldown": 900, "cooldown_category": "cfa:stimulants", "effects": [{"id": "minecraft:resistance", "duration": 240, "amplifier": 0, "chance": 1.0}, {"id": "minecraft:hunger", "duration": 240, "amplifier": 1, "chance": 1.0}]}}
+}

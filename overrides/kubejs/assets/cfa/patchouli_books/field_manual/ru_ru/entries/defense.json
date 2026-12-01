@@ -1,0 +1,12 @@
+{
+  "name": "Военная промышленность",
+  "icon": "createbigcannons:cannon_drill",
+  "category": "cfa:progression",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Выделите цех игровых боеприпасов и подготовьте место для испытания орудий за пределами базы."
+    }
+  ]
+}

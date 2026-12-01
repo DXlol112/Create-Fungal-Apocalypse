@@ -1,0 +1,12 @@
+{
+  "name": "Ground Vehicles",
+  "icon": "trackwork:suspension_track",
+  "category": "cfa:progression",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Assemble a light chassis and test movement, stopping and loading on a safe route."
+    }
+  ]
+}

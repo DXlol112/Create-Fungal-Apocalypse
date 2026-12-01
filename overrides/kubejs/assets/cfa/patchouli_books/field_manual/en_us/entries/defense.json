@@ -1,0 +1,12 @@
+{
+  "name": "Defense Industry",
+  "icon": "createbigcannons:cannon_drill",
+  "category": "cfa:progression",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Set up an ammunition line and prepare a range away from the base to test game equipment."
+    }
+  ]
+}

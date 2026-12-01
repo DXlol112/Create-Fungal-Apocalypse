@@ -1,0 +1,2 @@
+default_relief = 15
+light_relief = ["minecraft:torch=15", "minecraft:wall_torch=15", "minecraft:lantern=25", "minecraft:soul_lantern=20", "minecraft:redstone_lamp=30", "minecraft:glowstone=35", "minecraft:sea_lantern=35", "minecraft:lava=40", "#minecraft:campfires=30"]

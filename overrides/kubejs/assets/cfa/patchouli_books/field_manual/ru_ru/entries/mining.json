@@ -1,0 +1,12 @@
+{
+  "name": "Автоматическая добыча",
+  "icon": "createoreexcavation:drilling_machine",
+  "category": "cfa:progression",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Просеивайте гравий, производите строительные блоки экструдером и найдите жилу пробным буром. Карьер используйте для конкретной территории."
+    }
+  ]
+}

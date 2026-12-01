@@ -1,0 +1,12 @@
+{
+  "name": "Tactical Equipment",
+  "icon": "fracturepoint:steel_plate",
+  "category": "cfa:progression",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Assemble a Fracture Point kit and learn to replace used plates. Compare loadouts for base work and expeditions."
+    }
+  ]
+}

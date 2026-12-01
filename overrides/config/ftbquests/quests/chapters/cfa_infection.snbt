@@ -1,0 +1,20 @@
+{
+  filename: "cfa_infection"
+  id: "CFAD0100000003F5"
+  order_index: 33
+  icon: "minecraft:compass"
+  title: "{cfa.quest.infection.chapter}"
+  quests: [
+    {
+      id: "CFAD01000000000D"
+      icon: "minecraft:compass"
+      title: "{cfa.quest.infection.title}"
+      description: ["{cfa.quest.infection.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD01000000000C"]
+      tasks: [{ id: "CFAD0100000007DD", type: "checkmark", title: "{cfa.quest.infection.title}" }]
+      rewards: [{ id: "CFAD010000000BC5", type: "xp", xp: 20 }]
+    }
+  ]
+}

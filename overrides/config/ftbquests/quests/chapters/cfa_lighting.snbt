@@ -1,0 +1,20 @@
+{
+  filename: "cfa_lighting"
+  id: "CFAD0100000003ED"
+  order_index: 25
+  icon: "minecraft:lantern"
+  title: "{cfa.quest.lighting.chapter}"
+  quests: [
+    {
+      id: "CFAD010000000005"
+      icon: "minecraft:lantern"
+      title: "{cfa.quest.lighting.title}"
+      description: ["{cfa.quest.lighting.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000004"]
+      tasks: [{ id: "CFAD0100000007D5", type: "item", item: "minecraft:lantern" }]
+      rewards: [{ id: "CFAD010000000BBD", type: "xp", xp: 20 }]
+    }
+  ]
+}

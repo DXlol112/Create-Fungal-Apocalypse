@@ -1,0 +1,12 @@
+{
+  "name": "Тактическое снаряжение",
+  "icon": "fracturepoint:steel_plate",
+  "category": "cfa:progression",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Соберите комплект Fracture Point и проверьте, как заменять израсходованные пластины. Сравните снаряжение для базы и вылазок."
+    }
+  ]
+}

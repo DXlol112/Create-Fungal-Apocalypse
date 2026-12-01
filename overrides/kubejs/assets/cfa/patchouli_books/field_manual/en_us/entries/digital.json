@@ -1,0 +1,12 @@
+{
+  "name": "High Technology",
+  "icon": "mekanism:digital_miner",
+  "category": "cfa:progression",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Power the Digital Miner, set filters and migrate storage to AE2."
+    }
+  ]
+}

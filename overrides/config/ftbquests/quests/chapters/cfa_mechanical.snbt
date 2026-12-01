@@ -1,0 +1,20 @@
+{
+  filename: "cfa_mechanical"
+  id: "CFAD0100000003EA"
+  order_index: 22
+  icon: "create:mechanical_drill"
+  title: "{cfa.quest.mechanical.chapter}"
+  quests: [
+    {
+      id: "CFAD010000000002"
+      icon: "create:mechanical_drill"
+      title: "{cfa.quest.mechanical.title}"
+      description: ["{cfa.quest.mechanical.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000001"]
+      tasks: [{ id: "CFAD0100000007D2", type: "item", item: "create:mechanical_drill" }]
+      rewards: [{ id: "CFAD010000000BBA", type: "xp", xp: 10 }]
+    }
+  ]
+}

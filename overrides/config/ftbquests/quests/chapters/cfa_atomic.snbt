@@ -1,0 +1,20 @@
+{
+  filename: "cfa_atomic"
+  id: "CFAD0100000003F4"
+  order_index: 32
+  icon: "mekanismgenerators:fusion_reactor_controller"
+  title: "{cfa.quest.atomic.chapter}"
+  quests: [
+    {
+      id: "CFAD01000000000C"
+      icon: "mekanismgenerators:fusion_reactor_controller"
+      title: "{cfa.quest.atomic.title}"
+      description: ["{cfa.quest.atomic.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD01000000000B"]
+      tasks: [{ id: "CFAD0100000007DC", type: "item", item: "mekanismgenerators:fusion_reactor_controller" }]
+      rewards: [{ id: "CFAD010000000BC4", type: "xp", xp: 20 }]
+    }
+  ]
+}

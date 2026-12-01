@@ -1,0 +1,24 @@
+strength = 85
+darkest_percent = 2.0
+flashlight_percent = 80
+max_affected_light = 10
+moon_phase = true
+weather = true
+vanilla_vignette = false
+dimensions = ["minecraft:the_nether=40", "minecraft:the_end=60"]
+
+[moon_phase_darkness]
+full_moon = 0
+waning_gibbous = 15
+third_quarter = 40
+waning_crescent = 70
+new_moon = 100
+waxing_crescent = 70
+first_quarter = 40
+waxing_gibbous = 15
+
+[weather_darkness]
+rain_day = 12
+rain_night = 35
+thunder_day = 42
+thunder_night = 90

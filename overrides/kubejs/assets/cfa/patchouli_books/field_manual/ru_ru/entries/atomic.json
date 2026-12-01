@@ -1,0 +1,12 @@
+{
+  "name": "Атомная эпоха",
+  "icon": "mekanismgenerators:fusion_reactor_controller",
+  "category": "cfa:progression",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Организуйте снабжение реактора и резервный источник энергии. Проверьте безопасную остановку при обесточивании базы."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  filename: "cfa_defense"
+  id: "CFAD0100000003F0"
+  order_index: 28
+  icon: "createbigcannons:cannon_drill"
+  title: "{cfa.quest.defense.chapter}"
+  quests: [
+    {
+      id: "CFAD010000000008"
+      icon: "createbigcannons:cannon_drill"
+      title: "{cfa.quest.defense.title}"
+      description: ["{cfa.quest.defense.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000007"]
+      tasks: [{ id: "CFAD0100000007D8", type: "item", item: "createbigcannons:cannon_drill" }]
+      rewards: [{ id: "CFAD010000000BC0", type: "xp", xp: 20 }]
+    }
+  ]
+}

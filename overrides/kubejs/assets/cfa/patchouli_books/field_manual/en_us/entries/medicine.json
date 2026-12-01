@@ -1,0 +1,12 @@
+{
+  "name": "Medical and Field Supplies",
+  "icon": "lrtactical:smith_table",
+  "category": "cfa:progression",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Build a tactical workbench. Stock food, bandages and medical kits and assign a teammate to carry reserves."
+    }
+  ]
+}

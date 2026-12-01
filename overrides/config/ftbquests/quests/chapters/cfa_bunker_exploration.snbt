@@ -1,0 +1,75 @@
+{
+  filename: "cfa_bunker_exploration"
+  id: "CFAD0100000003F7"
+  order_index: 35
+  icon: "minecraft:iron_door"
+  title: "{cfa.quest.bunkers.chapter}"
+  quests: [
+    {
+      id: "CFAD010000000065"
+      icon: "minecraft:oak_door"
+      title: "{cfa.quest.bunkers.shelter.title}"
+      description: ["{cfa.quest.bunkers.shelter.desc}"]
+      x: 0.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000001"]
+      tasks: [{ id: "CFAD010000000835", type: "checkmark", title: "{cfa.quest.bunkers.shelter.title}" }]
+      rewards: [{ id: "CFAD010000000C1D", type: "xp", xp: 20 }]
+    }
+    {
+      id: "CFAD010000000066"
+      icon: "minecraft:iron_door"
+      title: "{cfa.quest.bunkers.find.title}"
+      description: ["{cfa.quest.bunkers.find.desc}"]
+      x: 2.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000065"]
+      tasks: [{ id: "CFAD010000000836", type: "structure", structure: "underground_bunkers:underground_bunker" }]
+      rewards: [{ id: "CFAD010000000C1E", type: "xp", xp: 20 }]
+    }
+    {
+      id: "CFAD010000000067"
+      icon: "minecraft:map"
+      title: "{cfa.quest.bunkers.explore.title}"
+      description: ["{cfa.quest.bunkers.explore.desc}"]
+      x: 4.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000066"]
+      tasks: [{ id: "CFAD010000000837", type: "checkmark", title: "{cfa.quest.bunkers.explore.title}" }]
+      rewards: [{ id: "CFAD010000000C1F", type: "xp", xp: 20 }]
+    }
+    {
+      id: "CFAD010000000068"
+      icon: "minecraft:stone_bricks"
+      title: "{cfa.quest.bunkers.repair.title}"
+      description: ["{cfa.quest.bunkers.repair.desc}"]
+      x: 6.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000067"]
+      tasks: [{ id: "CFAD010000000838", type: "checkmark", title: "{cfa.quest.bunkers.repair.title}" }]
+      rewards: [{ id: "CFAD010000000C20", type: "xp", xp: 20 }]
+    }
+    {
+      id: "CFAD010000000069"
+      icon: "minecraft:redstone_lamp"
+      title: "{cfa.quest.bunkers.power.title}"
+      description: ["{cfa.quest.bunkers.power.desc}"]
+      x: 8.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000068"]
+      tasks: [{ id: "CFAD010000000839", type: "checkmark", title: "{cfa.quest.bunkers.power.title}" }]
+      rewards: [{ id: "CFAD010000000C21", type: "xp", xp: 20 }]
+    }
+    {
+      id: "CFAD01000000006A"
+      icon: "minecraft:obsidian"
+      title: "{cfa.quest.bunkers.own.title}"
+      description: ["{cfa.quest.bunkers.own.desc}"]
+      x: 10.0d
+      y: 0.0d
+      dependencies: ["CFAD010000000069"]
+      tasks: [{ id: "CFAD01000000083A", type: "checkmark", title: "{cfa.quest.bunkers.own.title}" }]
+      rewards: [{ id: "CFAD010000000C22", type: "xp", xp: 20 }]
+    }
+  ]
+}

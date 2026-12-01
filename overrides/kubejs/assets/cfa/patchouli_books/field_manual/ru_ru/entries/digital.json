@@ -1,0 +1,12 @@
+{
+  "name": "Высокие технологии",
+  "icon": "mekanism:digital_miner",
+  "category": "cfa:progression",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Подведите стабильное питание к Digital Miner, подключите фильтры и перенесите склад в сеть AE2."
+    }
+  ]
+}
