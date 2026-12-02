@@ -1,0 +1,24 @@
+# Repository Guidelines
+
+## Project Structure
+
+- `tools/` contains the Python pack builder and bunker placement sampler. `pack/` holds the upstream mod inventory, pinned downloads and SHA-256 hashes, and BgyAg balance data. `manifest.json` tracks the upstream CurseForge client manifest.
+- `overrides/` contains the files shipped with the pack. Edit KubeJS recipes in `overrides/kubejs/server_scripts/`, localization and Patchouli pages in `overrides/kubejs/assets/cfa/`, and FTB Quests chapters and Paxi datapacks in `overrides/config/`.
+- `server/` contains Bash launch, management, and backup scripts plus server defaults. `docs/` records gameplay, mod compatibility, and integration checks. Keep generated `dist/` output and `.cache/` downloads out of Git.
+
+## Build and Run
+
+- Run `python tools/build.py --output dist/dev` from the root with Python 3.11+. It verifies pinned SHA-256 hashes and produces client and dedicated server ZIPs. Use a fresh output directory for each build.
+- Import `Create-Fungal-Apocalypse-client.zip` into Prism Launcher and select Java 17. For a dedicated server, unpack the server ZIP and follow the Forge 47.4.28 installation steps in [README.md](README.md). Run `bash manage.sh start` in the prepared server directory with `tmux` and `flock` available.
+
+## Style and Naming
+
+Use four spaces and `snake_case` in Python. Use two spaces in KubeJS, JSON, SNBT, and Bash, and keep `server/*.sh` on LF line endings. Follow existing `cfa_*.snbt` chapter names, preserve quest IDs, and update matching `en_us` and `ru_ru` entries together.
+
+## Testing
+
+Use the manual checks in [docs/TESTING.md](docs/TESTING.md). Check each edited shell script individually with `bash -n`, for example `bash -n server/manage.sh`. Smoke-test gameplay changes in a fresh world and inspect `logs/latest.log` for Forge startup, recipe errors, and enabled datapacks as relevant. For bunker changes, run `python tools/bunker_sample.py 620305 1526387` and confirm placement in-game.
+
+## Commits and Pull Requests
+
+Keep commit subjects short and scoped, as in `update/docs` and `release: alpha 0.1`. In PRs, explain the change, identify affected client or server behavior, and summarize the checks run. Link related issues when available and attach screenshots for visible changes or log excerpts for runtime fixes.
