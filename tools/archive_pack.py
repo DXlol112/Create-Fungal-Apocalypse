@@ -1,0 +1,55 @@
+"""Stream ZIP64 archives with byte-based progress, then verify and publish them."""
+import hashlib
+import logging
+from pathlib import Path
+import sys
+import time
+import zipfile
+
+
+def archive(root, dest, required, settings):
+    files = sorted(p for p in root.rglob("*") if p.is_file())
+    total = sum(p.stat().st_size for p in files)
+    size = 0
+    milestone = 10
+    start = last = time.monotonic()
+    cadence = settings["logging"]["progress_refresh_seconds" if sys.stdout.isatty()
+                                  else "non_interactive_log_interval_seconds"]
+    part = dest.with_suffix(".zip.part")
+    level = settings["archive"]["compression_level"]
+    if not 0 <= level <= 9 or cadence <= 0:
+        raise ValueError("Недопустимый уровень сжатия или интервал журнала")
+    logging.info("%s: 0%%, %d файлов, %d байт", dest.name, len(files), total)
+    try:
+        with zipfile.ZipFile(part, "x", zipfile.ZIP_DEFLATED, compresslevel=level) as out:
+            for index, file in enumerate(files, 1):
+                name = file.relative_to(root).as_posix()
+                info = zipfile.ZipInfo(name)
+                info.compress_type = (zipfile.ZIP_STORED if file.suffix.lower() in {".jar", ".zip", ".png", ".jpg"}
+                                      or level == 0 else zipfile.ZIP_DEFLATED)
+                info._compresslevel = level
+                info.external_attr = (0o100755 if file.suffix == ".sh" else 0o100644) << 16
+                with file.open("rb") as src, out.open(info, "w", force_zip64=True) as dst:
+                    while chunk := src.read(1024 * 1024):
+                        dst.write(chunk)
+                        size += len(chunk)
+                        now = time.monotonic()
+                        percent = 100 * size / total
+                        if now - last >= cadence or percent >= milestone:
+                            speed = size / max(now - start, .001)
+                            logging.info("%s: %.1f%% (%d/%d), %d/%d, %.1f MiB/s, ETA %.1fs, %s", dest.name,
+                                         min(99.9, percent), size, total, index, len(files), speed / 2**20,
+                                         (total - size) / speed, name)
+                            milestone = 10 * (int(percent) // 10 + 1)
+                            last = now
+        with zipfile.ZipFile(part) as check:
+            if required - set(check.namelist()) or check.testzip() is not None:
+                raise ValueError(f"Ошибка проверки {dest.name}")
+        with part.open("rb") as stream:
+            checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+        part.replace(dest)
+        logging.info("%s: 100%%, CRC OK, %d байт, %.1f с, SHA-256 %s",
+                     dest.name, dest.stat().st_size, time.monotonic() - start, checksum)
+        return checksum
+    finally:
+        part.unlink(missing_ok=True)

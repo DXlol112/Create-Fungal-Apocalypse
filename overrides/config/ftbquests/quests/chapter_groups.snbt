@@ -1,0 +1,20 @@
+{
+  "chapter_groups": [
+    {
+      "id": "0CFA010000000001",
+      "title": "{cfa.group.main}"
+    },
+    {
+      "id": "0CFA010000000002",
+      "title": "{cfa.group.side}"
+    },
+    {
+      "id": "293A24E038372106",
+      "title": "{cfa.archive.d6b9f192f630}"
+    },
+    {
+      "id": "2CAC297F84835B88",
+      "title": "{cfa.archive.e0285bc1f98e}"
+    }
+  ]
+}

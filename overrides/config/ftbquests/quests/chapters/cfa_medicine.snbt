@@ -1,20 +1,362 @@
 {
-  filename: "cfa_medicine"
-  id: "CFAD0100000003EF"
-  order_index: 27
-  icon: "lrtactical:smith_table"
-  title: "{cfa.quest.medicine.chapter}"
-  quests: [
-    {
-      id: "CFAD010000000007"
-      icon: "lrtactical:smith_table"
-      title: "{cfa.quest.medicine.title}"
-      description: ["{cfa.quest.medicine.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000006"]
-      tasks: [{ id: "CFAD0100000007D7", type: "item", item: "lrtactical:smith_table" }]
-      rewards: [{ id: "CFAD010000000BBF", type: "xp", xp: 20 }]
+  "filename": "cfa_medicine",
+  "id": "4FAD0100000003EF",
+  "order_index": 2,
+  "icon": {
+    "id": "tacz:workbench_b",
+    "Count": 1,
+    "tag": {
+      "BlockId": "lrtactical:smith_table"
     }
-  ]
+  },
+  "title": "{cfa.quest.medicine.chapter}",
+  "quests": [
+    {
+      "id": "3CE6BB1BE3A78D87",
+      "icon": "minecraft:paper",
+      "description": [
+        "{cfa.quest.medicine.note.3ce6bb1be3a78d87}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C7E04FBB9115A4A",
+          "item": "minecraft:paper"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3CEEAE7EE3BD7571",
+      "icon": "minecraft:leather",
+      "description": [
+        "{cfa.quest.medicine.note.3ceeae7ee3bd7571}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CDD0623E3D1FCAF",
+          "item": "minecraft:leather"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CE6BB1BE3A78D87"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C6A32BC4ABD500E",
+      "icon": "minecraft:glistering_melon_slice",
+      "description": [
+        "{cfa.quest.medicine.note.3c6a32bc4abd500e}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C43AF563A2B312A",
+          "item": "minecraft:glistering_melon_slice"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CEEAE7EE3BD7571"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3C1E379EB05E0FE8",
+      "icon": "minecraft:golden_carrot",
+      "description": [
+        "{cfa.quest.medicine.note.3c1e379eb05e0fe8}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CFF71EB6A7E145A",
+          "item": "minecraft:golden_carrot"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C6A32BC4ABD500E"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "3C5307514ED2E84B",
+      "icon": {
+        "id": "lrtactical:consumable",
+        "Count": 1,
+        "tag": {
+          "ConsumableId": "lrtactical:ai2"
+        }
+      },
+      "description": [
+        "{cfa.quest.medicine.note.3c5307514ed2e84b}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C9C7DDF8AE9D732",
+          "item": {
+            "id": "lrtactical:consumable",
+            "Count": 1,
+            "tag": {
+              "ConsumableId": "lrtactical:ai2"
+            }
+          },
+          "match_nbt": true,
+          "weak_nbt_match": true
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C1E379EB05E0FE8"
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "4FAD010000000007",
+      "icon": {
+        "id": "tacz:workbench_b",
+        "Count": 1,
+        "tag": {
+          "BlockId": "lrtactical:smith_table"
+        }
+      },
+      "title": "{cfa.quest.medicine.title}",
+      "description": [
+        "{cfa.quest.medicine.desc}"
+      ],
+      "x": 8,
+      "y": 2,
+      "dependencies": [
+        "3C5307514ED2E84B"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "4FAD0100000007D7",
+          "item": {
+            "id": "tacz:workbench_b",
+            "Count": 1,
+            "tag": {
+              "BlockId": "lrtactical:smith_table"
+            }
+          },
+          "match_nbt": true,
+          "weak_nbt_match": true
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BBF",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3C29587DAA939035",
+      "icon": "minecraft:milk_bucket",
+      "description": [
+        "{cfa.quest.medicine.note.3c29587daa939035}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CCA0483C6D3E108",
+          "item": "minecraft:milk_bucket"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CE6BB1BE3A78D87"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C304827E8074DD0",
+      "icon": "minecraft:brewing_stand",
+      "description": [
+        "{cfa.quest.medicine.note.3c304827e8074dd0}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C6D53D425C561E4",
+          "item": "minecraft:brewing_stand"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CE6BB1BE3A78D87"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3C8CE9D1B19F26A9",
+      "icon": {
+        "id": "lrtactical:consumable",
+        "Count": 1,
+        "tag": {
+          "ConsumableId": "lrtactical:carfak"
+        }
+      },
+      "description": [
+        "{cfa.quest.medicine.note.3c8ce9d1b19f26a9}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA610113D2FA575",
+          "item": {
+            "id": "lrtactical:consumable",
+            "Count": 1,
+            "tag": {
+              "ConsumableId": "lrtactical:carfak"
+            }
+          },
+          "match_nbt": true,
+          "weak_nbt_match": true
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CE6BB1BE3A78D87"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3C5308526D3D821A",
+      "icon": "farmersdelight:cooking_pot",
+      "description": [
+        "{cfa.quest.medicine.note.3c5308526d3d821a}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C586426413BF036",
+          "item": "farmersdelight:cooking_pot"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CE6BB1BE3A78D87"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3C8698878AD62479",
+      "icon": "minecraft:cauldron",
+      "description": [
+        "{cfa.quest.medicine.note.3c8698878ad62479}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CC3DB51A5015A49",
+          "item": "minecraft:cauldron"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CE6BB1BE3A78D87"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C71EE976D08437C",
+      "icon": "minecraft:honey_bottle",
+      "description": [
+        "{cfa.quest.medicine.note.3c71ee976d08437c}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CDCB3626BF51F1A",
+          "item": "minecraft:honey_bottle"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CE6BB1BE3A78D87"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3C73C269C742B43E",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.medicine.brief}",
+      "description": [
+        "{cfa.quest.medicine.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3CCE75B89D7A5BA0",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3C8F0AB7F9737900",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.medicine.guide.title}",
+      "description": [
+        "{cfa.quest.medicine.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C0E7FC099C38431",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": -3,
+      "y": 2
+    }
+  ],
+  "group": "0CFA010000000002",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

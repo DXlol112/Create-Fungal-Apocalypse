@@ -17,8 +17,12 @@ if [[ ! -f $forge_args ]]; then
 fi
 
 if [[ ${1:-} == --check ]]; then
+  python3 tools/validate_mods.py --side server --instance .
+  python3 tools/validate_quests.py --instance .
   exit 0
 fi
 
+python3 tools/validate_mods.py --side server --instance .
+python3 tools/validate_quests.py --instance .
 exec flock --exclusive --nonblock --no-fork --conflict-exit-code 75 .cfa-runtime.lock \
   "$java_bin" @user_jvm_args.txt "@$forge_args" nogui "$@"

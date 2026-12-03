@@ -1,20 +1,314 @@
 {
-  filename: "cfa_defense"
-  id: "CFAD0100000003F0"
-  order_index: 28
-  icon: "createbigcannons:cannon_drill"
-  title: "{cfa.quest.defense.chapter}"
-  quests: [
+  "filename": "cfa_defense",
+  "id": "4FAD0100000003F0",
+  "order_index": 0,
+  "icon": "createbigcannons:cannon_drill",
+  "title": "{cfa.quest.defense.chapter}",
+  "quests": [
     {
-      id: "CFAD010000000008"
-      icon: "createbigcannons:cannon_drill"
-      title: "{cfa.quest.defense.title}"
-      description: ["{cfa.quest.defense.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000007"]
-      tasks: [{ id: "CFAD0100000007D8", type: "item", item: "createbigcannons:cannon_drill" }]
-      rewards: [{ id: "CFAD010000000BC0", type: "xp", xp: 20 }]
+      "id": "3C4A2A7E1ACFFA9C",
+      "icon": "create:mechanical_press",
+      "description": [
+        "{cfa.quest.defense.note.3c4a2a7e1acffa9c}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C6AC35FFF28DFB7",
+          "item": "create:mechanical_press"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CDEB5CBF2C9270C"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3C01F0736DF6B0D7",
+      "icon": "createbigcannons:cast_iron_ingot",
+      "description": [
+        "{cfa.quest.defense.note.3c01f0736df6b0d7}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA022D1285043BC",
+          "item": "createbigcannons:cast_iron_ingot"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C4A2A7E1ACFFA9C"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C66EC3443DC2F93",
+      "icon": "createbigcannons:small_cast_mould",
+      "description": [
+        "{cfa.quest.defense.note.3c66ec3443dc2f93}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C3F922D92C3F38C",
+          "item": "createbigcannons:small_cast_mould"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C01F0736DF6B0D7"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3C364F94A2CDFB1F",
+      "icon": "createbigcannons:cannon_mount",
+      "description": [
+        "{cfa.quest.defense.note.3c364f94a2cdfb1f}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C76403884781DFC",
+          "item": "createbigcannons:cannon_mount"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C66EC3443DC2F93"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "4FAD010000000008",
+      "icon": "createbigcannons:cannon_drill",
+      "title": "{cfa.quest.defense.title}",
+      "description": [
+        "{cfa.quest.defense.desc}"
+      ],
+      "x": 8,
+      "y": 0,
+      "dependencies": [
+        "3C364F94A2CDFB1F"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD0100000007D8",
+          "type": "item",
+          "item": "createbigcannons:cannon_drill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BC0",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3CD149452AB5C338",
+      "icon": "createbigcannons:large_cast_mould",
+      "description": [
+        "{cfa.quest.defense.note.3cd149452ab5c338}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C08F5D031D90321",
+          "item": "createbigcannons:large_cast_mould"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C4A2A7E1ACFFA9C"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C79EBCC2C394C3D",
+      "icon": "create:mechanical_bearing",
+      "description": [
+        "{cfa.quest.defense.note.3c79ebcc2c394c3d}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C9CB64194B58AB8",
+          "item": "create:mechanical_bearing"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C4A2A7E1ACFFA9C"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3CDAF5D4CCB0DF44",
+      "icon": "create:brass_funnel",
+      "description": [
+        "{cfa.quest.defense.note.3cdaf5d4ccb0df44}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C88480596F3E827",
+          "item": "create:brass_funnel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C4A2A7E1ACFFA9C"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3CE1548CE03C2069",
+      "icon": "minecraft:lever",
+      "description": [
+        "{cfa.quest.defense.note.3ce1548ce03c2069}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5395F47D40A32D",
+          "item": "minecraft:lever"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C4A2A7E1ACFFA9C"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3CA9A4626777E9FB",
+      "icon": "createbigcannons:medium_cast_mould",
+      "description": [
+        "{cfa.quest.defense.note.3ca9a4626777e9fb}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CDD3322E7F22748",
+          "item": "createbigcannons:medium_cast_mould"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C4A2A7E1ACFFA9C"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C9FEA4425729237",
+      "icon": "create:display_board",
+      "description": [
+        "{cfa.quest.defense.note.3c9fea4425729237}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CF8DFBDBC4DE7A8",
+          "item": "create:display_board"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C4A2A7E1ACFFA9C"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3C13D17CA4D62AB3",
+      "icon": "create:depot",
+      "description": [
+        "{cfa.quest.defense.note.3c13d17ca4d62ab3}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CBC828C3D8D521A",
+          "item": "create:depot"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C4A2A7E1ACFFA9C"
+      ],
+      "x": 2,
+      "y": -5
+    },
+    {
+      "id": "3CDC574FBA8752ED",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.defense.brief}",
+      "description": [
+        "{cfa.quest.defense.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3CCC67A32114F9BE",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CDEB5CBF2C9270C"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3CDF9B04B494BBE9",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.defense.guide.title}",
+      "description": [
+        "{cfa.quest.defense.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C2DD9688D9FF54D",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CDEB5CBF2C9270C"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000002",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

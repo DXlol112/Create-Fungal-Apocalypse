@@ -1,6 +1,6 @@
 {
   "name": "Medical and Field Supplies",
-  "icon": "lrtactical:smith_table",
+  "icon": "tacz:workbench_b{BlockId:'lrtactical:smith_table'}",
   "category": "cfa:progression",
   "sortnum": 6,
   "pages": [

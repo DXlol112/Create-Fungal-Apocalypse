@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-alpha",
+  "version": "0.2.0-alpha",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "java": 17,
@@ -39,6 +39,21 @@
       "project_id": 1028108,
       "filename": "tacz-1.20.1-1.1.7-hotfix2.jar",
       "reason": "Обновление TaCZ для пары 1.1.8 + LRTactical 0.4.3."
+    },
+    {
+      "project_id": 585546,
+      "filename": "BHMenu-Forge-1.20.1-2.4.3.jar",
+      "reason": "Рекламный баннер в списке серверов."
+    },
+    {
+      "project_id": 1130667,
+      "filename": "FancyHotbar-Fabric-1.0.0.jar",
+      "reason": "Возврат обычного хотбара."
+    },
+    {
+      "project_id": 416089,
+      "filename": "voicechat-forge-1.20.1-2.6.12.jar",
+      "reason": "Удаление голосового чата."
     }
   ],
   "additions": [
@@ -1091,9 +1106,13 @@
       ],
       "base_file": null,
       "virustotal": {
-        "result": "report-unavailable"
+        "result": "no-detections",
+        "detections": 0,
+        "engines": 64,
+        "analysis_date": "2026-12-02",
+        "source": "https://www.virustotal.com/gui/file/94d7d778a2139b5ada6c22989e01fe66cb03c1c07596f6453c6acc8406fbdfd5/detection"
       },
-      "enabled": false,
+      "enabled": true,
       "compatibility": "metadata-only"
     },
     {
@@ -1589,13 +1608,13 @@
     {
       "group": "mining",
       "project": "Create: Quarry",
-      "platform": "modrinth",
-      "project_id": "gLTAirKi",
-      "file_id": "SzxnltyQ",
+      "platform": "curseforge",
+      "project_id": 1600514,
+      "file_id": 9307053,
       "filename": "create_quarry-1.20.1-1.1.0.jar",
       "version": "1.1.0",
-      "source": "https://modrinth.com/mod/create-quarry/version/SzxnltyQ",
-      "url": "https://cdn.modrinth.com/data/gLTAirKi/versions/SzxnltyQ/create_quarry-1.20.1-1.1.0.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-quarry/files/9307053",
+      "url": "https://mediafilez.forgecdn.net/files/9307/53/create_quarry-1.20.1-1.1.0.jar",
       "downloads": 129,
       "project_downloads": 2267,
       "published_dependencies": [],
@@ -1636,9 +1655,13 @@
       ],
       "base_file": null,
       "virustotal": {
-        "result": "report-unavailable"
+        "result": "no-detections",
+        "detections": 0,
+        "engines": 64,
+        "analysis_date": "2026-12-02",
+        "source": "https://www.virustotal.com/gui/file/1451ca8da4dcd993ee0b51991cfded62183fba467e08917c81cfab8b8414122f/detection"
       },
-      "enabled": false,
+      "enabled": true,
       "compatibility": "metadata-only"
     },
     {

@@ -1,20 +1,363 @@
 {
-  filename: "cfa_final"
-  id: "CFAD0100000003F6"
-  order_index: 34
-  icon: "ae2:controller"
-  title: "{cfa.quest.final.chapter}"
-  quests: [
+  "filename": "cfa_final",
+  "id": "4FAD0100000003F6",
+  "order_index": 7,
+  "icon": "ae2:controller",
+  "title": "{cfa.quest.final.chapter}",
+  "quests": [
     {
-      id: "CFAD01000000000E"
-      icon: "ae2:controller"
-      title: "{cfa.quest.final.title}"
-      description: ["{cfa.quest.final.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD01000000000D"]
-      tasks: [{ id: "CFAD0100000007DE", type: "checkmark", title: "{cfa.quest.final.title}" }]
-      rewards: [{ id: "CFAD010000000BC6", type: "xp", xp: 20 }]
+      "id": "3CEB54816ED2AB6B",
+      "icon": "create:precision_mechanism",
+      "description": [
+        "{cfa.quest.final.note.3ceb54816ed2ab6b}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C67E10135D45563",
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C7AF4C7C8F15DB4"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3C688CDF8CE65726",
+      "icon": "ae2:controller",
+      "description": [
+        "{cfa.quest.final.note.3c688cdf8ce65726}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C664CF4C4E0AC74",
+          "item": "ae2:controller"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CEB54816ED2AB6B"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C67B7FEF02A3C38",
+      "icon": "minecraft:golden_carrot",
+      "description": [
+        "{cfa.quest.final.note.3c67b7fef02a3c38}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C6D41FA3819A3F5",
+          "item": "minecraft:golden_carrot"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C688CDF8CE65726"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3CABDAAFEC1B75B1",
+      "icon": "minecraft:shulker_box",
+      "description": [
+        "{cfa.quest.final.note.3cabdaafec1b75b1}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CDDBAC47DFF7380",
+          "item": "minecraft:shulker_box"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C67B7FEF02A3C38"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "3C61178D8C5CA6DF",
+      "icon": "mekanism:advanced_energy_cube",
+      "description": [
+        "{cfa.quest.final.note.3c61178d8c5ca6df}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C398D38FDBCF852",
+          "item": "mekanism:advanced_energy_cube"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CABDAAFEC1B75B1"
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "3C7B81D173381B2E",
+      "icon": "minecraft:beacon",
+      "description": [
+        "{cfa.quest.final.note.3c7b81d173381b2e}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CC53CBBA44677DB",
+          "item": "minecraft:beacon"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C61178D8C5CA6DF"
+      ],
+      "x": 8,
+      "y": 2
+    },
+    {
+      "id": "4FAD01000000000E",
+      "icon": "ae2:controller",
+      "title": "{cfa.quest.final.title}",
+      "description": [
+        "{cfa.quest.final.desc}"
+      ],
+      "x": 6,
+      "y": 2,
+      "dependencies": [
+        "3C7B81D173381B2E"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "4FAD0100000007DE",
+          "item": "ae2:crafting_terminal"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BC6",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3CA9241EC8C2E989",
+      "icon": "minecraft:recovery_compass",
+      "description": [
+        "{cfa.quest.final.note.3ca9241ec8c2e989}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB3434AB52CC179",
+          "item": "minecraft:recovery_compass"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CEB54816ED2AB6B"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C5FA01E4F51A4FC",
+      "icon": "minecraft:ender_chest",
+      "description": [
+        "{cfa.quest.final.note.3c5fa01e4f51a4fc}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C0AA4AE55429E5D",
+          "item": "minecraft:ender_chest"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CEB54816ED2AB6B"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3C149A5267AA8584",
+      "icon": "minecraft:name_tag",
+      "description": [
+        "{cfa.quest.final.note.3c149a5267aa8584}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CBEEF094D167365",
+          "item": "minecraft:name_tag"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CEB54816ED2AB6B"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3CD82436FBBD82F6",
+      "icon": "minecraft:map",
+      "description": [
+        "{cfa.quest.final.note.3cd82436fbbd82f6}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C0CF5A25D0BE0FF",
+          "item": "minecraft:map"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CEB54816ED2AB6B"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3C09AF2D668293B3",
+      "icon": "create:stockpile_switch",
+      "description": [
+        "{cfa.quest.final.note.3c09af2d668293b3}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB5871B9FE20716",
+          "item": "create:stockpile_switch"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CEB54816ED2AB6B"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C31A9844BF48DD3",
+      "icon": "ae2:wireless_terminal",
+      "description": [
+        "{cfa.quest.final.note.3c31a9844bf48dd3}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CBD03560F48602C",
+          "item": "ae2:wireless_terminal"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CEB54816ED2AB6B"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3C5D96202319D2B6",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.final.brief}",
+      "description": [
+        "{cfa.quest.final.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C761D7B82F37DD8",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C7AF4C7C8F15DB4"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3CC5B830EFF1D621",
+      "icon": "minecraft:nether_star",
+      "title": "{cfa.quest.final.finish}",
+      "description": [
+        "{cfa.quest.final.handoff}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C18287CF1B39512",
+          "item": "minecraft:nether_star"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.final}",
+      "shape": "hexagon",
+      "dependencies": [
+        "3CEB54816ED2AB6B",
+        "3C688CDF8CE65726",
+        "3C67B7FEF02A3C38",
+        "3CABDAAFEC1B75B1",
+        "3C61178D8C5CA6DF",
+        "3C7B81D173381B2E",
+        "4FAD01000000000E"
+      ],
+      "x": 11,
+      "y": 2
+    },
+    {
+      "id": "3CC726C74D268152",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.final.guide.title}",
+      "description": [
+        "{cfa.quest.final.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C232E489384E1DE",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C7AF4C7C8F15DB4"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000001",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

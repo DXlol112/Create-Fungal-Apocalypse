@@ -1,5 +1,6 @@
 /dist/
 /.cache/
+/logs/build/
 __pycache__/
 .cfa-manager.lock
 .cfa-runtime.lock

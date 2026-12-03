@@ -1,75 +1,438 @@
 {
-  filename: "cfa_bunker_exploration"
-  id: "CFAD0100000003F7"
-  order_index: 35
-  icon: "minecraft:iron_door"
-  title: "{cfa.quest.bunkers.chapter}"
-  quests: [
+  "filename": "cfa_bunker_exploration",
+  "id": "4FAD0100000003F7",
+  "order_index": 1,
+  "icon": "minecraft:iron_door",
+  "title": "{cfa.quest.bunkers.chapter}",
+  "quests": [
     {
-      id: "CFAD010000000065"
-      icon: "minecraft:oak_door"
-      title: "{cfa.quest.bunkers.shelter.title}"
-      description: ["{cfa.quest.bunkers.shelter.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000001"]
-      tasks: [{ id: "CFAD010000000835", type: "checkmark", title: "{cfa.quest.bunkers.shelter.title}" }]
-      rewards: [{ id: "CFAD010000000C1D", type: "xp", xp: 20 }]
-    }
+      "id": "3C260843CE469E11",
+      "icon": "minecraft:torch",
+      "description": [
+        "{cfa.quest.bunker_exploration.note.3c260843ce469e11}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB4E1B7B300F17D",
+          "item": "minecraft:torch"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": 0,
+      "y": 0
+    },
     {
-      id: "CFAD010000000066"
-      icon: "minecraft:iron_door"
-      title: "{cfa.quest.bunkers.find.title}"
-      description: ["{cfa.quest.bunkers.find.desc}"]
-      x: 2.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000065"]
-      tasks: [{ id: "CFAD010000000836", type: "structure", structure: "underground_bunkers:underground_bunker" }]
-      rewards: [{ id: "CFAD010000000C1E", type: "xp", xp: 20 }]
-    }
+      "id": "3C230E56470AD1E7",
+      "icon": "minecraft:iron_door",
+      "description": [
+        "{cfa.quest.bunker_exploration.note.3c230e56470ad1e7}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CFAF5D78B48D176",
+          "item": "minecraft:iron_door"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C260843CE469E11"
+      ],
+      "x": 2,
+      "y": 0
+    },
     {
-      id: "CFAD010000000067"
-      icon: "minecraft:map"
-      title: "{cfa.quest.bunkers.explore.title}"
-      description: ["{cfa.quest.bunkers.explore.desc}"]
-      x: 4.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000066"]
-      tasks: [{ id: "CFAD010000000837", type: "checkmark", title: "{cfa.quest.bunkers.explore.title}" }]
-      rewards: [{ id: "CFAD010000000C1F", type: "xp", xp: 20 }]
-    }
+      "id": "3C3F51AA127EC49A",
+      "icon": "minecraft:stone_bricks",
+      "description": [
+        "{cfa.quest.bunker_exploration.note.3c3f51aa127ec49a}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C8826A412028A6D",
+          "item": "minecraft:stone_bricks"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C230E56470AD1E7"
+      ],
+      "x": 4,
+      "y": 0
+    },
     {
-      id: "CFAD010000000068"
-      icon: "minecraft:stone_bricks"
-      title: "{cfa.quest.bunkers.repair.title}"
-      description: ["{cfa.quest.bunkers.repair.desc}"]
-      x: 6.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000067"]
-      tasks: [{ id: "CFAD010000000838", type: "checkmark", title: "{cfa.quest.bunkers.repair.title}" }]
-      rewards: [{ id: "CFAD010000000C20", type: "xp", xp: 20 }]
-    }
+      "id": "3CF1648A77EEED73",
+      "icon": "minecraft:redstone_lamp",
+      "description": [
+        "{cfa.quest.bunker_exploration.note.3cf1648a77eeed73}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CE640C83C0B7491",
+          "item": "minecraft:redstone_lamp"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C3F51AA127EC49A"
+      ],
+      "x": 6,
+      "y": 0
+    },
     {
-      id: "CFAD010000000069"
-      icon: "minecraft:redstone_lamp"
-      title: "{cfa.quest.bunkers.power.title}"
-      description: ["{cfa.quest.bunkers.power.desc}"]
-      x: 8.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000068"]
-      tasks: [{ id: "CFAD010000000839", type: "checkmark", title: "{cfa.quest.bunkers.power.title}" }]
-      rewards: [{ id: "CFAD010000000C21", type: "xp", xp: 20 }]
-    }
+      "id": "4FAD010000000065",
+      "icon": "minecraft:oak_door",
+      "title": "{cfa.quest.bunkers.shelter.title}",
+      "description": [
+        "{cfa.quest.bunkers.shelter.desc}"
+      ],
+      "x": 8,
+      "y": 0,
+      "dependencies": [
+        "3CF1648A77EEED73"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "4FAD010000000835",
+          "item": "minecraft:oak_door"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000C1D",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
     {
-      id: "CFAD01000000006A"
-      icon: "minecraft:obsidian"
-      title: "{cfa.quest.bunkers.own.title}"
-      description: ["{cfa.quest.bunkers.own.desc}"]
-      x: 10.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000069"]
-      tasks: [{ id: "CFAD01000000083A", type: "checkmark", title: "{cfa.quest.bunkers.own.title}" }]
-      rewards: [{ id: "CFAD010000000C22", type: "xp", xp: 20 }]
+      "id": "4FAD010000000066",
+      "icon": "minecraft:iron_door",
+      "title": "{cfa.quest.bunkers.find.title}",
+      "description": [
+        "{cfa.quest.bunkers.find.desc}"
+      ],
+      "x": 8,
+      "y": 2,
+      "dependencies": [
+        "4FAD010000000065"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD010000000836",
+          "type": "structure",
+          "structure": "underground_bunkers:underground_bunker"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000C1E",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "4FAD010000000067",
+      "icon": "minecraft:map",
+      "title": "{cfa.quest.bunkers.explore.title}",
+      "description": [
+        "{cfa.quest.bunkers.explore.desc}"
+      ],
+      "x": 6,
+      "y": 2,
+      "dependencies": [
+        "4FAD010000000066"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "4FAD010000000837",
+          "item": "minecraft:map"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000C1F",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "4FAD010000000068",
+      "icon": "minecraft:stone_bricks",
+      "title": "{cfa.quest.bunkers.repair.title}",
+      "description": [
+        "{cfa.quest.bunkers.repair.desc}"
+      ],
+      "x": 4,
+      "y": 2,
+      "dependencies": [
+        "4FAD010000000067"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "4FAD010000000838",
+          "item": "minecraft:stone_bricks"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000C20",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "4FAD010000000069",
+      "icon": "minecraft:redstone_lamp",
+      "title": "{cfa.quest.bunkers.power.title}",
+      "description": [
+        "{cfa.quest.bunkers.power.desc}"
+      ],
+      "x": 2,
+      "y": 2,
+      "dependencies": [
+        "4FAD010000000068"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "4FAD010000000839",
+          "item": "minecraft:redstone_lamp"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000C21",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "4FAD01000000006A",
+      "icon": "minecraft:obsidian",
+      "title": "{cfa.quest.bunkers.own.title}",
+      "description": [
+        "{cfa.quest.bunkers.own.desc}"
+      ],
+      "x": 0,
+      "y": 2,
+      "dependencies": [
+        "4FAD010000000069"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "4FAD01000000083A",
+          "item": "minecraft:obsidian"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000C22",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3C2117BFC1AFBDD6",
+      "icon": "minecraft:barrel",
+      "description": [
+        "{cfa.quest.bunker_exploration.note.3c2117bfc1afbdd6}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C573513CC1FE202",
+          "item": "minecraft:barrel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C260843CE469E11"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C37E6BA8EE69758",
+      "icon": "minecraft:ladder",
+      "description": [
+        "{cfa.quest.bunker_exploration.note.3c37e6ba8ee69758}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5CCC32C0A0087B",
+          "item": "minecraft:ladder"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C260843CE469E11"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3C0EDA4BAF8E0735",
+      "icon": "minecraft:compass",
+      "description": [
+        "{cfa.quest.bunker_exploration.note.3c0eda4baf8e0735}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB42B4840DA68E2",
+          "item": "minecraft:compass"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C260843CE469E11"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3CBCDE4DA1BB5BA5",
+      "icon": "minecraft:oak_sign",
+      "description": [
+        "{cfa.quest.bunker_exploration.note.3cbcde4da1bb5ba5}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CFFC84130724181",
+          "item": "minecraft:oak_sign"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C260843CE469E11"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3CFCBC829347D9BE",
+      "icon": "minecraft:lantern",
+      "description": [
+        "{cfa.quest.bunker_exploration.note.3cfcbc829347d9be}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C41E8E2603D6ADF",
+          "item": "minecraft:lantern"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C260843CE469E11"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3CE1EDEBBE2D8B34",
+      "icon": "minecraft:iron_trapdoor",
+      "description": [
+        "{cfa.quest.bunker_exploration.note.3ce1edebbe2d8b34}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C137756F5EE3DD6",
+          "item": "minecraft:iron_trapdoor"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C260843CE469E11"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3C5EF9596D2B9E5F",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.bunker_exploration.brief}",
+      "description": [
+        "{cfa.quest.bunkers.find.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C1A635ADC76A2AA",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3CA1CCAA845F8F39",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.bunker_exploration.guide.title}",
+      "description": [
+        "{cfa.quest.bunker_exploration.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3CDA2FF3DB1A1CCF",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000002",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

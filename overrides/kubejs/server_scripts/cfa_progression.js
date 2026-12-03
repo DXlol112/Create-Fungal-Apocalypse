@@ -1,4 +1,7 @@
 ServerEvents.recipes(event => {
+  if (Platform.isLoaded('create_quarry')) {
+    event.replaceInput({ id: 'create_quarry:quarry' }, 'create:brass_casing', 'create:precision_mechanism');
+  }
   if (Platform.isLoaded('createsifter')) {
     event.custom({
       type: 'createsifter:sifting',

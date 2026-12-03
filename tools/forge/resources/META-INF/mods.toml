@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="See pack license"
+[[mods]]
+modId="cfa_validator"
+version="1.0.0"
+displayName="Create: Fungal Apocalypse"
+description="Pack integrity, physical key labels, inventory controls and graphics presets."
+[[dependencies.cfa_validator]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.28]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.cfa_validator]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.cfa_validator]]
+modId="oculus"
+mandatory=true
+versionRange="[1.8,)"
+ordering="NONE"
+side="CLIENT"

@@ -2,37 +2,14 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 
-exec 8>.cfa-runtime.lock
-if ! flock --exclusive --nonblock 8; then
-  printf 'Сначала остановите сервер или дождитесь окончания резервного копирования.\n' >&2
-  exit 1
+if [[ ${1:-} != --scheduler ]]; then
+  exec bash manage.sh backup "$@"
 fi
 
-server_root=$(pwd -P)
-world=${WORLD_DIR:-world}
-if [[ ! -d $world || -L $world || $world == */* || $world == . || $world == .. ]]; then
-  printf 'Укажите имя папки мира в WORLD_DIR. Остановите сервер перед резервным копированием.\n' >&2
-  exit 1
-fi
-
-backup_dir=${BACKUP_DIR:-"$server_root/backups"}
-mkdir -p -- "$backup_dir"
-backup_dir=$(cd -- "$backup_dir" && pwd -P)
-paths=("$world")
-for path in config defaultconfigs kubejs tacz server.properties whitelist.json ops.json banned-ips.json banned-players.json; do
-  [[ ! -e $path ]] || paths+=("$path")
-done
-for path in "${paths[@]}"; do
-  if [[ "$backup_dir/" == "$server_root/$path/"* ]]; then
-    printf 'Папка резервных копий находится внутри архивируемого каталога %s.\n' "$path" >&2
-    exit 1
+last=$SECONDS
+while tmux -L "$CFA_TMUX_SOCKET" has-session -t '=minecraft' 2>/dev/null; do
+  if interval=$(python3 backup.py interval) && (( SECONDS - last >= interval )); then
+    if bash manage.sh backup auto; then last=$SECONDS; fi
   fi
+  sleep 10
 done
-
-stamp=$(date -u +%Y%m%dT%H%M%SZ)
-partial=$(mktemp -- "$backup_dir/.cfa-$stamp-XXXXXXXX.tar.gz")
-filename=${partial##*/.}
-trap 'rm -f -- "$partial"' EXIT
-tar -czf "$partial" -- "${paths[@]}"
-mv -- "$partial" "$backup_dir/$filename"
-printf '%s\n' "$backup_dir/$filename"

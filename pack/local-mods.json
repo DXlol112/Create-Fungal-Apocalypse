@@ -1,0 +1,28 @@
+[
+  {
+    "filename": "cfa-validator-1.0.0.jar",
+    "mod_ids": [
+      "cfa_validator"
+    ],
+    "version": "1.0.0",
+    "sides": [
+      "client",
+      "server"
+    ],
+    "source": "tools/forge",
+    "sha256": "c15f5191efa0353a64da09fc5df016fe99e6dee6f108a871e07ec4c45c718a44"
+  },
+  {
+    "filename": "cfa-profile-1.0.0.jar",
+    "mod_ids": [
+      "cfa_profile"
+    ],
+    "version": "1.0.0",
+    "sides": [
+      "client",
+      "server"
+    ],
+    "source": "tools/forge",
+    "sha256": "204abf98457b3184c5e2fd261fb1371d87ebe43ed033bd3c4d99cbcc9e18daee"
+  }
+]

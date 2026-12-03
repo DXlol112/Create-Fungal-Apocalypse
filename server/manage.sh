@@ -14,7 +14,12 @@ usage() {
   console             Открыть консоль tmux (выход: Ctrl+B, затем D)
   command <команда>   Выполнить одну команду в консоли Minecraft
   logs                Следить за logs/latest.log (выход: Ctrl+C)
-  backup              Сделать резервную копию остановленного мира
+  validate            Проверить обязательные моды
+  validate-quests     Проверить книгу заданий
+  backup              Сделать проверенную резервную копию
+  backup list|status|enable|disable|reload|cleanup|logs
+  backup verify|restore <имя ZIP>
+  backup pre-update    Сделать копию перед обновлением
   help                Показать эту справку
 HELP
 }
@@ -27,9 +32,10 @@ fi
 shift
 
 case "$action" in
-  start|stop|restart|status|console|logs|backup)
+  start|stop|restart|status|console|logs|validate|validate-quests)
     if (( $# )); then usage >&2; exit 2; fi
     ;;
+  backup) ;;
   command)
     if [[ ! $* =~ [^[:space:]] || $* =~ [[:cntrl:]] ]]; then
       printf 'Передайте одну строку команды Minecraft.\n' >&2
@@ -37,6 +43,14 @@ case "$action" in
     fi
     ;;
   *) usage >&2; exit 2 ;;
+esac
+
+case "$action" in
+  validate) exec python3 tools/validate_mods.py --instance . --side server ;;
+  validate-quests)
+    args=()
+    [[ ! -f local/cfa-quest-registry.json ]] || args+=(--registry local/cfa-quest-registry.json)
+    exec python3 tools/validate_quests.py --instance . "${args[@]}" ;;
 esac
 
 if ! command -v tmux >/dev/null; then
@@ -49,6 +63,21 @@ server_key=$(printf '%s' "$server_root" | sha256sum)
 mux=(tmux -f /dev/null -L "cfa-${server_key:0:16}")
 session=minecraft
 pane=$session:0.0
+export CFA_TMUX_SOCKET="cfa-${server_key:0:16}"
+
+backup_worker() {
+  if running; then
+    CFA_ONLINE=1 python3 backup.py "$@"
+  else
+    CFA_ONLINE=0 flock --exclusive --nonblock .cfa-runtime.lock python3 backup.py "$@"
+  fi
+}
+
+start_scheduler() {
+  if ! "${mux[@]}" has-session -t '=backups' 2>/dev/null; then
+    "${mux[@]}" new-session -d -s backups -c "$server_root" -- bash "$server_root/backup.sh" --scheduler 9>&-
+  fi
+}
 
 running() {
   "${mux[@]}" has-session -t "=$session" 2>/dev/null
@@ -95,8 +124,12 @@ start_server() {
     return 1
   fi
 
+  if [[ -f $(sed -n 's/^level-name=//p' server.properties | tail -n 1)/level.dat ]]; then
+    backup_worker start
+  fi
   "${mux[@]}" new-session -d -s "$session" -c "$server_root" \
     -e "JAVA_BIN=$java_bin" -- bash "$server_root/start.sh" 9>&-
+  start_scheduler
   printf 'Запуск начат. Сообщение Done появится в журналах после загрузки мира.\n'
 }
 
@@ -126,13 +159,16 @@ stop_server() {
     sleep 1
   done
   printf 'Сервер остановлен.\n'
+  backup_worker "${1:-stop}"
 }
 
 case "$action" in
   start) start_server ;;
   stop) stop_server ;;
-  restart) stop_server; start_server ;;
+  restart) stop_server restart; start_server ;;
   status)
+    python3 backup.py status
+    if "${mux[@]}" has-session -t '=backups' 2>/dev/null; then printf 'Планировщик работает.\n'; fi
     if running; then
       printf 'Сервер запущен через tmux. Готовность к входу показана в журналах.\n'
     elif systemd_running; then
@@ -149,12 +185,8 @@ case "$action" in
     ;;
   logs) exec tail -n 100 -F -- logs/latest.log ;;
   backup)
-    if running; then printf 'Остановите сервер перед резервным копированием.\n' >&2; exit 1; fi
-    world=world
-    if [[ -z ${WORLD_DIR:-} && -f server.properties ]]; then
-      world=$(sed -n 's/^level-name=//p' server.properties | tail -n 1)
-      world=${world%$'\r'}
-    fi
-    WORLD_DIR=${WORLD_DIR:-${world:-world}} bash backup.sh
+    if [[ ${1:-} == logs ]]; then exec tail -n 100 -F -- logs/cfa-backup.log; fi
+    if [[ ${1:-} == auto ]] && ! running; then exit 0; fi
+    backup_worker "$@"
     ;;
 esac
