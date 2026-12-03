@@ -1,20 +1,516 @@
 {
-  filename: "cfa_mechanical"
-  id: "CFAD0100000003EA"
-  order_index: 22
-  icon: "create:mechanical_drill"
-  title: "{cfa.quest.mechanical.chapter}"
-  quests: [
+  "filename": "cfa_mechanical",
+  "id": "4FAD0100000003EA",
+  "order_index": 1,
+  "icon": "create:mechanical_drill",
+  "title": "{cfa.quest.mechanical.chapter}",
+  "quests": [
     {
-      id: "CFAD010000000002"
-      icon: "create:mechanical_drill"
-      title: "{cfa.quest.mechanical.title}"
-      description: ["{cfa.quest.mechanical.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000001"]
-      tasks: [{ id: "CFAD0100000007D2", type: "item", item: "create:mechanical_drill" }]
-      rewards: [{ id: "CFAD010000000BBA", type: "xp", xp: 10 }]
+      "id": "3C5CDD3CDAE494F5",
+      "icon": "create:andesite_alloy",
+      "description": [
+        "{cfa.quest.mechanical.note.3c5cdd3cdae494f5}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C6863B7A54E2AA3",
+          "item": "create:andesite_alloy"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3C8F3A190AD6C9E5",
+      "icon": "create:shaft",
+      "description": [
+        "{cfa.quest.mechanical.note.3c8f3a190ad6c9e5}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C060E54A336E774",
+          "item": "create:shaft"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C5CDD3CDAE494F5"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C82AD8B83E52D6D",
+      "icon": "create:water_wheel",
+      "description": [
+        "{cfa.quest.mechanical.note.3c82ad8b83e52d6d}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CC3E8056C6181EE",
+          "item": "create:water_wheel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C8F3A190AD6C9E5"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3CB157866A285727",
+      "icon": "create:cogwheel",
+      "description": [
+        "{cfa.quest.mechanical.note.3cb157866a285727}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C95667F0ED99310",
+          "item": "create:cogwheel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C82AD8B83E52D6D"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "3C716CF91EBBECE6",
+      "icon": "create:large_cogwheel",
+      "description": [
+        "{cfa.quest.mechanical.note.3c716cf91ebbece6}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C17304DBF1B57C7",
+          "item": "create:large_cogwheel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CB157866A285727"
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "3C7C2111F5B16840",
+      "icon": "create:andesite_casing",
+      "description": [
+        "{cfa.quest.mechanical.note.3c7c2111f5b16840}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C3DD03638897175",
+          "item": "create:andesite_casing"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C716CF91EBBECE6"
+      ],
+      "x": 8,
+      "y": 2
+    },
+    {
+      "id": "3CB6E7917E48C965",
+      "icon": "create:mechanical_press",
+      "description": [
+        "{cfa.quest.mechanical.note.3cb6e7917e48c965}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C9433D652A6FE40",
+          "item": "create:mechanical_press"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C7C2111F5B16840"
+      ],
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": "3C29024DBF13CF36",
+      "icon": "create:iron_sheet",
+      "description": [
+        "{cfa.quest.mechanical.note.3c29024dbf13cf36}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5E8C3BC071B7BE",
+          "item": "create:iron_sheet"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CB6E7917E48C965"
+      ],
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "3C15E70FD70C2608",
+      "icon": "create:mechanical_mixer",
+      "description": [
+        "{cfa.quest.mechanical.note.3c15e70fd70c2608}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C361DB321133E3F",
+          "item": "create:mechanical_mixer"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C29024DBF13CF36"
+      ],
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "3C0E5EC9B8DC88F6",
+      "icon": "create:brass_ingot",
+      "description": [
+        "{cfa.quest.mechanical.note.3c0e5ec9b8dc88f6}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CF0EDBCC61FEE0B",
+          "item": "create:brass_ingot"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C15E70FD70C2608"
+      ],
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "3CD26A65A085A4DB",
+      "icon": "create:depot",
+      "description": [
+        "{cfa.quest.mechanical.note.3cd26a65a085a4db}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C248A12600F3CAA",
+          "item": "create:depot"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C0E5EC9B8DC88F6"
+      ],
+      "x": 0,
+      "y": 4
+    },
+    {
+      "id": "3C6C1E8EFA3EE216",
+      "icon": "create:basin",
+      "description": [
+        "{cfa.quest.mechanical.note.3c6c1e8efa3ee216}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CD22DE8B5AA7ECE",
+          "item": "create:basin"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CD26A65A085A4DB"
+      ],
+      "x": 2,
+      "y": 4
+    },
+    {
+      "id": "4FAD010000000002",
+      "icon": "create:mechanical_drill",
+      "title": "{cfa.quest.mechanical.title}",
+      "description": [
+        "{cfa.quest.mechanical.desc}"
+      ],
+      "x": 4,
+      "y": 4,
+      "dependencies": [
+        "3C6C1E8EFA3EE216"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD0100000007D2",
+          "type": "item",
+          "item": "create:mechanical_drill"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BBA",
+          "type": "xp",
+          "xp": 10
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3CF29B9EF53A33A1",
+      "icon": "create:wrench",
+      "description": [
+        "{cfa.quest.mechanical.note.3cf29b9ef53a33a1}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CAAB351DFB647C3",
+          "item": "create:wrench"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C5CDD3CDAE494F5"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C2E820467F70FC2",
+      "icon": "create:gearbox",
+      "description": [
+        "{cfa.quest.mechanical.note.3c2e820467f70fc2}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C4029336AF780FA",
+          "item": "create:gearbox"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C5CDD3CDAE494F5"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3CB94469B5A2C6DF",
+      "icon": "create:clutch",
+      "description": [
+        "{cfa.quest.mechanical.note.3cb94469b5a2c6df}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C21BE4A3B4D33D9",
+          "item": "create:clutch"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C5CDD3CDAE494F5"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3C12B06D45F3C268",
+      "icon": "create:speedometer",
+      "description": [
+        "{cfa.quest.mechanical.note.3c12b06d45f3c268}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB9A66CE183332F",
+          "item": "create:speedometer"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C5CDD3CDAE494F5"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3CF152E3D8FCFAA4",
+      "icon": "create:stressometer",
+      "description": [
+        "{cfa.quest.mechanical.note.3cf152e3d8fcfaa4}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CCD79573C540BF2",
+          "item": "create:stressometer"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C5CDD3CDAE494F5"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C4CEEB29855070A",
+      "icon": "create:encased_fan",
+      "description": [
+        "{cfa.quest.mechanical.note.3c4ceeb29855070a}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5A9592A18CBCBC",
+          "item": "create:encased_fan"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C5CDD3CDAE494F5"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3CB2CF3E660C8BDE",
+      "icon": "create:mechanical_pump",
+      "description": [
+        "{cfa.quest.mechanical.note.3cb2cf3e660c8bde}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C68C9026E29EA34",
+          "item": "create:mechanical_pump"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C5CDD3CDAE494F5"
+      ],
+      "x": 2,
+      "y": -5
+    },
+    {
+      "id": "3C4136CF4A11815D",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.mechanical.brief}",
+      "description": [
+        "{cfa.quest.mechanical.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3CBB244C47BCB5E9",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3C2D738311953D13",
+      "icon": "create:mechanical_drill",
+      "title": "{cfa.quest.mechanical.finish}",
+      "description": [
+        "{cfa.quest.mechanical.handoff}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C199A9E63097F7E",
+          "item": "create:mechanical_drill"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.final}",
+      "shape": "hexagon",
+      "dependencies": [
+        "3C5CDD3CDAE494F5",
+        "3C8F3A190AD6C9E5",
+        "3C82AD8B83E52D6D",
+        "3CB157866A285727",
+        "3C716CF91EBBECE6",
+        "3C7C2111F5B16840",
+        "3CB6E7917E48C965",
+        "3C29024DBF13CF36",
+        "3C15E70FD70C2608",
+        "3C0E5EC9B8DC88F6",
+        "3CD26A65A085A4DB",
+        "3C6C1E8EFA3EE216",
+        "4FAD010000000002"
+      ],
+      "x": 11,
+      "y": 2
+    },
+    {
+      "id": "3C530DE59C14C69D",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.mechanical.guide.title}",
+      "description": [
+        "{cfa.quest.mechanical.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3CD17A18AC8C24ED",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000001",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

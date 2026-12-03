@@ -1,20 +1,428 @@
 {
-  filename: "cfa_mining"
-  id: "CFAD0100000003EB"
-  order_index: 23
-  icon: "createoreexcavation:drilling_machine"
-  title: "{cfa.quest.mining.chapter}"
-  quests: [
+  "filename": "cfa_mining",
+  "id": "4FAD0100000003EB",
+  "order_index": 2,
+  "icon": "createoreexcavation:drilling_machine",
+  "title": "{cfa.quest.mining.chapter}",
+  "quests": [
     {
-      id: "CFAD010000000003"
-      icon: "createoreexcavation:drilling_machine"
-      title: "{cfa.quest.mining.title}"
-      description: ["{cfa.quest.mining.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000002"]
-      tasks: [{ id: "CFAD0100000007D3", type: "item", item: "createoreexcavation:drilling_machine" }]
-      rewards: [{ id: "CFAD010000000BBB", type: "xp", xp: 10 }]
+      "id": "3CDBB72E5C7F6637",
+      "icon": "createsifter:string_mesh",
+      "description": [
+        "{cfa.quest.mining.note.3cdbb72e5c7f6637}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C64D379BC7768CD",
+          "item": "createsifter:string_mesh"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C2D738311953D13"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3C63BEAA3B0A3B2A",
+      "icon": "createsifter:sifter",
+      "description": [
+        "{cfa.quest.mining.note.3c63beaa3b0a3b2a}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C3E8A5001D0536F",
+          "item": "createsifter:sifter"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CDBB72E5C7F6637"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C8B1D637F04E8AD",
+      "icon": "createsifter:brass_mesh",
+      "description": [
+        "{cfa.quest.mining.note.3c8b1d637f04e8ad}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C89EC9AD6FB5A1D",
+          "item": "createsifter:brass_mesh"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C63BEAA3B0A3B2A"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3C99F53C8C36A709",
+      "icon": "create_mechanical_extruder:mechanical_extruder",
+      "description": [
+        "{cfa.quest.mining.note.3c99f53c8c36a709}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C8CC7CB2A0212FC",
+          "item": "create_mechanical_extruder:mechanical_extruder"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C8B1D637F04E8AD"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "3C6FC7F2F43CC2C2",
+      "icon": "createoreexcavation:sample_drill",
+      "description": [
+        "{cfa.quest.mining.note.3c6fc7f2f43cc2c2}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5C09335C25195C",
+          "item": "createoreexcavation:sample_drill"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C99F53C8C36A709"
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "3C0E3AD4F7522127",
+      "icon": "createoreexcavation:drill",
+      "description": [
+        "{cfa.quest.mining.note.3c0e3ad4f7522127}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C66652DA0BEC724",
+          "item": "createoreexcavation:drill"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C6FC7F2F43CC2C2"
+      ],
+      "x": 8,
+      "y": 2
+    },
+    {
+      "id": "3C0715BA343BEAE1",
+      "icon": "create_quarry:quarry_stake",
+      "description": [
+        "{cfa.quest.mining.note.3c0715ba343beae1}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C6D1786CCF77E52",
+          "item": "create_quarry:quarry_stake"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C0E3AD4F7522127"
+      ],
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": "3CA5509BEF45507F",
+      "icon": "create_quarry:quarry",
+      "description": [
+        "{cfa.quest.mining.note.3ca5509bef45507f}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C097A771B590E4C",
+          "item": "create_quarry:quarry"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C0715BA343BEAE1"
+      ],
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "4FAD010000000003",
+      "icon": "createoreexcavation:drilling_machine",
+      "title": "{cfa.quest.mining.title}",
+      "description": [
+        "{cfa.quest.mining.desc}"
+      ],
+      "x": 2,
+      "y": 2,
+      "dependencies": [
+        "3CA5509BEF45507F"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD0100000007D3",
+          "type": "item",
+          "item": "createoreexcavation:drilling_machine"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BBB",
+          "type": "xp",
+          "xp": 10
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3C3424EB37D35081",
+      "icon": "createsifter:advanced_brass_mesh",
+      "description": [
+        "{cfa.quest.mining.note.3c3424eb37d35081}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA5B99579EB614B",
+          "item": "createsifter:advanced_brass_mesh"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CDBB72E5C7F6637"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C2D7382A37E09CE",
+      "icon": "create:chute",
+      "description": [
+        "{cfa.quest.mining.note.3c2d7382a37e09ce}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5B35D784F4FAD8",
+          "item": "create:chute"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CDBB72E5C7F6637"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3CF660BC23A3FE43",
+      "icon": "create:brass_funnel",
+      "description": [
+        "{cfa.quest.mining.note.3cf660bc23a3fe43}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CC46870994ACE28",
+          "item": "create:brass_funnel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CDBB72E5C7F6637"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3CF76E776879C2D6",
+      "icon": "create:item_vault",
+      "description": [
+        "{cfa.quest.mining.note.3cf76e776879c2d6}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C063882D54BD037",
+          "item": "create:item_vault"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CDBB72E5C7F6637"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3CCA65E83B25E164",
+      "icon": "createoreexcavation:diamond_drill",
+      "description": [
+        "{cfa.quest.mining.note.3cca65e83b25e164}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C75C0850A75D92A",
+          "item": "createoreexcavation:diamond_drill"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CDBB72E5C7F6637"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3CC2968DB6F0BA93",
+      "icon": "create:portable_storage_interface",
+      "description": [
+        "{cfa.quest.mining.note.3cc2968db6f0ba93}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CDE8F28D99E15E9",
+          "item": "create:portable_storage_interface"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CDBB72E5C7F6637"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3CBDCB92ED2C5CDC",
+      "icon": "create:mechanical_drill",
+      "description": [
+        "{cfa.quest.mining.note.3cbdcb92ed2c5cdc}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CD6FA91B7FD953D",
+          "item": "create:mechanical_drill"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CDBB72E5C7F6637"
+      ],
+      "x": 2,
+      "y": -5
+    },
+    {
+      "id": "3C45DCF62AA3CEC1",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.mining.brief}",
+      "description": [
+        "{cfa.quest.mining.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3CD33A0A319331DB",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C2D738311953D13"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3C3DDACDAA0A77CD",
+      "icon": "create:precision_mechanism",
+      "title": "{cfa.quest.mining.finish}",
+      "description": [
+        "{cfa.quest.mining.handoff}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CBAC8266AD94E72",
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.final}",
+      "shape": "hexagon",
+      "dependencies": [
+        "3CDBB72E5C7F6637",
+        "3C63BEAA3B0A3B2A",
+        "3C8B1D637F04E8AD",
+        "3C99F53C8C36A709",
+        "3C6FC7F2F43CC2C2",
+        "3C0E3AD4F7522127",
+        "3C0715BA343BEAE1",
+        "3CA5509BEF45507F",
+        "4FAD010000000003"
+      ],
+      "x": 11,
+      "y": 2
+    },
+    {
+      "id": "3C1FB5A8D290674E",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.mining.guide.title}",
+      "description": [
+        "{cfa.quest.mining.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C4335EC8CF56235",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C2D738311953D13"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000001",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

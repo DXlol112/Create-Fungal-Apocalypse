@@ -1,20 +1,407 @@
 {
-  filename: "cfa_infection"
-  id: "CFAD0100000003F5"
-  order_index: 33
-  icon: "minecraft:compass"
-  title: "{cfa.quest.infection.chapter}"
-  quests: [
+  "filename": "cfa_infection",
+  "id": "4FAD0100000003F5",
+  "order_index": 6,
+  "icon": "minecraft:compass",
+  "title": "{cfa.quest.infection.chapter}",
+  "quests": [
     {
-      id: "CFAD01000000000D"
-      icon: "minecraft:compass"
-      title: "{cfa.quest.infection.title}"
-      description: ["{cfa.quest.infection.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD01000000000C"]
-      tasks: [{ id: "CFAD0100000007DD", type: "checkmark", title: "{cfa.quest.infection.title}" }]
-      rewards: [{ id: "CFAD010000000BC5", type: "xp", xp: 20 }]
+      "id": "3CF5F8E942223A11",
+      "icon": "minecraft:compass",
+      "description": [
+        "{cfa.quest.infection.note.3cf5f8e942223a11}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CE45140B27601C4",
+          "item": "minecraft:compass"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C77A62D30908730"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3C73ED7569DF0FA0",
+      "icon": "minecraft:spyglass",
+      "description": [
+        "{cfa.quest.infection.note.3c73ed7569df0fa0}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CF224705B018BA9",
+          "item": "minecraft:spyglass"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CF5F8E942223A11"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3CE2EFAC7E9FAFDC",
+      "icon": "minecraft:glass_bottle",
+      "description": [
+        "{cfa.quest.infection.note.3ce2efac7e9fafdc}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CDFFD61E9920C5B",
+          "item": "minecraft:glass_bottle"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C73ED7569DF0FA0"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3CDF10DD0FAED39C",
+      "icon": "minecraft:amethyst_shard",
+      "description": [
+        "{cfa.quest.infection.note.3cdf10dd0faed39c}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C10CAA2CD3B6235",
+          "item": "minecraft:amethyst_shard"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CE2EFAC7E9FAFDC"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "3C5794C9B50DC4B3",
+      "icon": "spore:compound",
+      "description": [
+        "{cfa.quest.infection.note.3c5794c9b50dc4b3}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C603A09EDEC1434",
+          "item": "spore:compound"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CDF10DD0FAED39C"
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "3C3FDAEE6CD5FB7D",
+      "icon": "spore:compound_plate",
+      "description": [
+        "{cfa.quest.infection.note.3c3fdaee6cd5fb7d}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C1BD5EFE4F68EB6",
+          "item": "spore:compound_plate"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C5794C9B50DC4B3"
+      ],
+      "x": 8,
+      "y": 2
+    },
+    {
+      "id": "3CB510745ACB70BF",
+      "icon": "spore:scanner",
+      "description": [
+        "{cfa.quest.infection.note.3cb510745acb70bf}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB0188D43DC08C8",
+          "item": "spore:scanner"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C3FDAEE6CD5FB7D"
+      ],
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": "3CE48D3D61E7B4A6",
+      "icon": "spore:cdu",
+      "description": [
+        "{cfa.quest.infection.note.3ce48d3d61e7b4a6}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CBBC95FF50D00F3",
+          "item": "spore:cdu"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CB510745ACB70BF"
+      ],
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "4FAD01000000000D",
+      "icon": "minecraft:compass",
+      "title": "{cfa.quest.infection.title}",
+      "description": [
+        "{cfa.quest.infection.desc}"
+      ],
+      "x": 2,
+      "y": 2,
+      "dependencies": [
+        "3CE48D3D61E7B4A6"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "4FAD0100000007DD",
+          "item": "spore:biomass"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BC5",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3CABDD98B5960DC6",
+      "icon": "minecraft:ice",
+      "description": [
+        "{cfa.quest.infection.note.3cabdd98b5960dc6}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CAA4FA2DD867C39",
+          "item": "minecraft:ice"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CF5F8E942223A11"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C15A8EF39BE6520",
+      "icon": "minecraft:ender_chest",
+      "description": [
+        "{cfa.quest.infection.note.3c15a8ef39be6520}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C6FEA78A648E503",
+          "item": "minecraft:ender_chest"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CF5F8E942223A11"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3CF3F6EF88AB47AA",
+      "icon": "minecraft:dragon_breath",
+      "description": [
+        "{cfa.quest.infection.note.3cf3f6ef88ab47aa}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CFB8E8494AB03F6",
+          "item": "minecraft:dragon_breath"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CF5F8E942223A11"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3CA5042AABFB09D3",
+      "icon": "spore:surgery_table",
+      "description": [
+        "{cfa.quest.infection.note.3ca5042aabfb09d3}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CF9E73070E0C3E8",
+          "item": "spore:surgery_table"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CF5F8E942223A11"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3C6510B5FC1BAC58",
+      "icon": "spore:biomass",
+      "description": [
+        "{cfa.quest.infection.note.3c6510b5fc1bac58}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C70F50444EE0C0E",
+          "item": "spore:biomass"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CF5F8E942223A11"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C7860E997F6A762",
+      "icon": "minecraft:snow_block",
+      "description": [
+        "{cfa.quest.infection.note.3c7860e997f6a762}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CD5F8490B3ED8F9",
+          "item": "minecraft:snow_block"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CF5F8E942223A11"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3CD0C3F366B4CF23",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.infection.brief}",
+      "description": [
+        "{cfa.quest.infection.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3CFCF2831C72CF5A",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C77A62D30908730"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3C7AF4C7C8F15DB4",
+      "icon": "spore:compound_plate",
+      "title": "{cfa.quest.infection.finish}",
+      "description": [
+        "{cfa.quest.infection.handoff}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CEA553C1AAA85D6",
+          "item": "spore:compound_plate"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.final}",
+      "shape": "hexagon",
+      "dependencies": [
+        "3CF5F8E942223A11",
+        "3C73ED7569DF0FA0",
+        "3CE2EFAC7E9FAFDC",
+        "3CDF10DD0FAED39C",
+        "3C5794C9B50DC4B3",
+        "3C3FDAEE6CD5FB7D",
+        "3CB510745ACB70BF",
+        "3CE48D3D61E7B4A6",
+        "4FAD01000000000D"
+      ],
+      "x": 11,
+      "y": 2
+    },
+    {
+      "id": "3CF32180935C05D7",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.infection.guide.title}",
+      "description": [
+        "{cfa.quest.infection.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C18C18508F9938B",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C77A62D30908730"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000001",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

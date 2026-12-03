@@ -4,11 +4,23 @@ import argparse
 import csv
 import hashlib
 import json
+import logging
+import sys
+import tomllib
+import time
+from datetime import datetime
 from pathlib import Path, PurePosixPath
 import shutil
 from tempfile import TemporaryDirectory
 import urllib.request
 import zipfile
+import upstream
+import registry_snapshot
+from publish_directory import publish
+from archive_pack import archive as write_archive
+from validate_mods import validate
+from validate_quests import check as check_quests
+from check_localization import check as check_localization
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,7 +57,8 @@ def unpack(file, target, roots, excluded):
     with zipfile.ZipFile(file) as archive:
         for member in archive.infolist():
             path = PurePosixPath(member.filename)
-            if member.is_dir() or path.parts[0] not in roots or path.name in excluded or path.name.endswith(".disabled"):
+            if (member.is_dir() or path.parts[0] not in roots or path.name in excluded
+                    or path.name.endswith(".disabled") or upstream.excluded(path.as_posix())):
                 continue
             if path.is_absolute() or ".." in path.parts or "\\" in member.filename or ":" in member.filename:
                 raise ValueError(f"Недопустимый путь в архиве {file.name}")
@@ -104,17 +117,18 @@ def pack_medical(source, target, report):
                     data = json.dumps(edits[entry.filename], ensure_ascii=False, indent=2).encode("utf-8")
                 else:
                     data = original.read(entry)
-                result.writestr(entry.filename, data)
-            result.writestr("CFA-CREDITS.txt", "Based on bgy_ag by 碧根果Ag\nhttps://space.bilibili.com/3546390680570138\n")
+                result.writestr(entry, data)
+            result.writestr(zipfile.ZipInfo("CFA-CREDITS.txt"), "Based on bgy_ag by 碧根果Ag\nhttps://space.bilibili.com/3546390680570138\n")
 
 
-def build(lock, output, cache):
+def build(lock, output, cache, settings):
     base = lock["base"]
     selected = [entry for entry in lock["additions"] if entry["enabled"]]
     if any(entry["virus_check_required"] and entry.get("virustotal", {}).get("result") != "no-detections"
            for entry in selected):
         raise ValueError("В профиле есть файл, для которого ещё нет результата VirusTotal")
 
+    logging.info("Проверка SHA-256 исходных пакетов и файлов профиля")
     client_zip = fetch(base["client"], cache)
     server_zip = fetch(base["server"], cache)
     with zipfile.ZipFile(client_zip) as archive:
@@ -134,16 +148,18 @@ def build(lock, output, cache):
     server = output / "server"
     client.mkdir(parents=True)
     server.mkdir()
+    logging.info("Распаковка и очистка исходных настроек")
     unpack(client_zip, client, {"overrides"}, removed_names)
     unpack(server_zip, server, {"config", "defaultconfigs", "mods", "schematics"}, removed_names)
     overrides = client / "overrides"
     for target in (overrides, server):
+        upstream.clean(target)
         shutil.copytree(ROOT / "overrides", target, dirs_exist_ok=True)
     menu = overrides / "config" / "fancymenu" / "options.txt"
     content = menu.read_text(encoding="utf-8")
     menu.write_text(content.replace("custom_window_title = 'The Fungal Infection'",
                                     "custom_window_title = 'Create: Fungal Apocalypse'"), encoding="utf-8")
-    (overrides / "options.txt").write_text("lang:ru_ru\n", encoding="utf-8")
+    shutil.copyfile(overrides / "config/yosby/options.txt", overrides / "options.txt")
 
     def install(entry, base_path):
         path = base_path / entry["target"] / entry["filename"]
@@ -156,6 +172,9 @@ def build(lock, output, cache):
     files = {entry["filename"]: fetch(entry, cache) for entry in selected}
     medical_report = {}
     for entry in selected:
+        logging.info("Установка %s (%s)", entry["filename"], entry["side"])
+        if "pneumaticcraft" in entry.get("mod_ids", []):
+            upstream.fix_pneumaticcraft_guide(files[entry["filename"]], overrides)
         if entry["side"] != "client":
             install(entry, server)
         if entry["side"] != "server" and entry["project_id"] not in curse_files:
@@ -177,8 +196,58 @@ def build(lock, output, cache):
     server_files = [item.name for item in (server / "mods").glob("*.jar")]
     for role, filenames in (("client", client_files), ("server", server_files)):
         (output / f"{role}-files.txt").write_text("\n".join(sorted(filenames, key=str.casefold)) + "\n", encoding="utf-8")
-    for instance, path in (("client", client), ("server", server)):
-        shutil.make_archive(str(output / f"Create-Fungal-Apocalypse-{instance}"), "zip", path)
+    expected = read_json(ROOT / "pack/local-mods.json")
+    base_metadata = read_json(ROOT / "pack/base-mod-metadata.json")
+    for pid, row in base_files.items():
+        if pid in removed_ids | curse_files.keys() or not row["filename"].endswith(".jar"):
+            continue
+        sides = ["client"]
+        if row["present_on_server"] == "yes":
+            sides.append("server")
+        expected.append(dict(**base_metadata[row["sha256"]], filename=row["filename"], sha256=row["sha256"], source=row["source"],
+                             name=row["project"], sides=sides, dependencies=row["required_jar_dependencies"]))
+    for row in selected:
+        if row["target"] == "mods":
+            sides = ["client", "server"] if row["side"] == "both" else [row["side"]]
+            expected.append({**{k: row[k] for k in ("filename", "sha256", "source", "mod_ids",
+                                                    "version", "dependencies")}, "sides": sides})
+    inventory = dict(mods=expected, excluded_hashes=[row["sha256"] for pid, row in base_files.items()
+                                                     if pid in removed_ids])
+    committed = read_json(ROOT / "manifest.json")
+    if ({(x["projectID"], x["fileID"], x["required"]) for x in committed["files"]} !=
+            {(x["projectID"], x["fileID"], x["required"]) for x in manifest["files"]} or
+            committed["version"] != manifest["version"] or committed["minecraft"] != manifest["minecraft"]):
+        raise ValueError("manifest.json расходится с закреплённым профилем")
+    snapshot = ROOT / "pack/quest-registry.json.gz"
+    registry = registry_snapshot.read(snapshot)
+    if registry["fingerprint"] != registry_snapshot.fingerprint(server):
+        raise ValueError("Изменились моды или рецепты. Обновите экспорт из запущенного тестового Forge.")
+    for target in (overrides, server):
+        folder = target / "config/cfa"
+        folder.mkdir(parents=True, exist_ok=True)
+        write_json(folder / "required-mods.json", inventory)
+        shutil.copyfile(snapshot, folder / snapshot.name)
+        shutil.copyfile(ROOT / "pack/quest-id-migration.json", folder / "quest-id-migration.json")
+        (target / "tools").mkdir(exist_ok=True)
+        for name in ("validate_mods.py", "validate_quests.py", "check_localization.py", "quest_snbt.py",
+                     "update_instance.py", "registry_snapshot.py", "publish_directory.py"):
+            shutil.copyfile(ROOT / "tools" / name, target / "tools" / name)
+        report = check_quests(target, registry)
+        report["localization_keys"] = check_localization(target)
+        write_json(target / "config/cfa/quest-validation.json", report)
+    logging.info("Проверка модов выделенного сервера")
+    errors = validate(server, "server", inventory)
+    if errors:
+        raise ValueError("\n".join(errors))
+    expected_client = {row["filename"] for row in expected if "client" in row["sides"]}
+    if expected_client != {n for n in client_files if n.endswith(".jar")}:
+        raise ValueError("Состав клиентского экспорта расходится с обязательными модами")
+    checksums = []
+    for instance, path, required in (("client", client, {"manifest.json", "overrides/options.txt"}),
+                                     ("server", server, {"manage.sh", "start.sh", "backup.sh"})):
+        dest = output / f"Create-Fungal-Apocalypse-{instance}.zip"
+        checksums.append(f"{write_archive(path, dest, required, settings)}  {dest.name}")
+    (output / "SHA256SUMS").write_text("\n".join(checksums) + "\n", encoding="ascii")
 
 
 def main():
@@ -192,10 +261,17 @@ def main():
         parser.error("укажите новый каталог вывода, отдельный от кеша")
     cache.mkdir(parents=True, exist_ok=True)
     output.parent.mkdir(parents=True, exist_ok=True)
+    with (ROOT / "pack/build-settings.toml").open("rb") as stream:
+        settings = tomllib.load(stream)
+    logs = ROOT / settings["logging"]["log_directory"]
+    logs.mkdir(parents=True, exist_ok=True)
+    logfile = logs / f"{datetime.now():%Y%m%d-%H%M%S-%f}.log"
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s",
+                        handlers=[logging.FileHandler(logfile, encoding="utf-8"), logging.StreamHandler(sys.stdout)])
     with TemporaryDirectory(prefix="cfa-", dir=output.parent) as temp:
         result = Path(temp) / "build"
-        build(read_json(ROOT / "pack" / "files.lock.json"), result, cache)
-        result.rename(output)
+        build(read_json(ROOT / "pack" / "files.lock.json"), result, cache, settings)
+        publish(result, output)
     print(output)
 
 

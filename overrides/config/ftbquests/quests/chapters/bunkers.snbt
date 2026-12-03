@@ -1,0 +1,128 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bunkers"
+	group: "293A24E038372106"
+	icon: "minecraft:iron_bars"
+	id: "640F2DC98FEEAF04"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			id: "0BE9E80C4CADD6B1"
+			shape: "hexagon"
+			subtitle: "{cfa.archive.d7f908fccf1d}"
+			tasks: [{
+				id: "50A30911057D6E0B"
+				structure: "underground_bunkers:underground_bunker"
+				title: "{cfa.archive.d6bd52e0a1de}"
+				type: "structure"
+			}]
+			title: "{cfa.archive.3f9d09324ca5}"
+			x: 0.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["70615A34FBD717CA"]
+			hide_until_deps_complete: true
+			id: "2B7FD7FB46DD6818"
+			shape: "diamond"
+			subtitle: "{cfa.archive.f17907dc9c6c}"
+			tasks: [{
+				id: "0B76FFA0F20B570A"
+				item: "immersiveengineering:component_electronic_adv"
+				type: "item"
+			}]
+			x: 1.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["70615A34FBD717CA"]
+			hide_until_deps_complete: true
+			id: "7B429B7A60D1EF73"
+			shape: "diamond"
+			subtitle: "{cfa.archive.f17907dc9c6c}"
+			tasks: [{
+				id: "78C596F463742B15"
+				item: "immersiveengineering:toolupgrade_railgun_scope"
+				type: "item"
+			}]
+			x: 1.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["70615A34FBD717CA"]
+			hide_until_deps_complete: true
+			id: "4F9AB1C6A6C9582C"
+			shape: "diamond"
+			subtitle: "{cfa.archive.f17907dc9c6c}"
+			tasks: [{
+				id: "2FD0865DF71A4854"
+				item: {
+					Count: 1
+					ForgeCaps: {
+						Parent: {
+							Items: [ ]
+							Size: 21
+						}
+					}
+					id: "immersiveengineering:revolver"
+				}
+				type: "item"
+			}]
+			x: -1.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["70615A34FBD717CA"]
+			hide_until_deps_complete: true
+			id: "582D2FE8163A4B5A"
+			shape: "diamond"
+			subtitle: "{cfa.archive.f17907dc9c6c}"
+			tasks: [{
+				id: "19C88E2AEC2875DA"
+				item: "immersiveengineering:rs_engineering"
+				type: "item"
+			}]
+			x: -1.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["0BE9E80C4CADD6B1"]
+			description: [
+				"{cfa.archive.47435b12a47f}"
+				""
+				"{cfa.archive.1805c4d562d0}"
+				""
+				"{cfa.archive.097d4c94af5d}"
+				""
+				"{cfa.archive.daecd3191c07}"
+			]
+			hide_details_until_startable: true
+			icon: "minecraft:paper"
+			id: "70615A34FBD717CA"
+			rewards: [{
+				icon: {
+					Count: 1
+					id: "ftbquests:custom_icon"
+					tag: {
+						Icon: "minecraft:item/enchanted_book"
+					}
+				}
+				id: "27ADCB33865FFAED"
+				title: "{cfa.archive.b8c872fec77a}"
+				type: "custom"
+			}]
+			subtitle: "{cfa.archive.ec61ddac86fa}"
+			tasks: [{
+				id: "7C63A7EECF11F095"
+				title: "{cfa.archive.31fbef162594}"
+				type: "checkmark"
+			}]
+			title: "{cfa.archive.cb06bac139ba}"
+			x: 0.0d
+			y: 0.0d
+		}
+	]
+	title: "{cfa.archive.85edb5bd8f2a}"
+}

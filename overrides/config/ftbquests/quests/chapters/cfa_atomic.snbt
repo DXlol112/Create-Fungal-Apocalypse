@@ -1,20 +1,428 @@
 {
-  filename: "cfa_atomic"
-  id: "CFAD0100000003F4"
-  order_index: 32
-  icon: "mekanismgenerators:fusion_reactor_controller"
-  title: "{cfa.quest.atomic.chapter}"
-  quests: [
+  "filename": "cfa_atomic",
+  "id": "4FAD0100000003F4",
+  "order_index": 5,
+  "icon": "mekanismgenerators:fusion_reactor_controller",
+  "title": "{cfa.quest.atomic.chapter}",
+  "quests": [
     {
-      id: "CFAD01000000000C"
-      icon: "mekanismgenerators:fusion_reactor_controller"
-      title: "{cfa.quest.atomic.title}"
-      description: ["{cfa.quest.atomic.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD01000000000B"]
-      tasks: [{ id: "CFAD0100000007DC", type: "item", item: "mekanismgenerators:fusion_reactor_controller" }]
-      rewards: [{ id: "CFAD010000000BC4", type: "xp", xp: 20 }]
+      "id": "3C9C1AC6197D0DFB",
+      "icon": "mekanism:steel_casing",
+      "description": [
+        "{cfa.quest.atomic.note.3c9c1ac6197d0dfb}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA6EB5BA782A921",
+          "item": "mekanism:steel_casing"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CF4ECBD19AC9F9E"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3C1C34D552ED5472",
+      "icon": "mekanism:electrolytic_separator",
+      "description": [
+        "{cfa.quest.atomic.note.3c1c34d552ed5472}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C2C458CE40F0146",
+          "item": "mekanism:electrolytic_separator"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C9C1AC6197D0DFB"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C3A05E9CFE23980",
+      "icon": "mekanism:basic_chemical_tank",
+      "description": [
+        "{cfa.quest.atomic.note.3c3a05e9cfe23980}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5FFC8F2E8ADACE",
+          "item": "mekanism:basic_chemical_tank"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C1C34D552ED5472"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3C09209A7E9AC1C9",
+      "icon": "mekanism:electric_pump",
+      "description": [
+        "{cfa.quest.atomic.note.3c09209a7e9ac1c9}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB0D61C620B2397",
+          "item": "mekanism:electric_pump"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C3A05E9CFE23980"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "3CBA21F601527DCC",
+      "icon": "mekanism:upgrade_filter",
+      "description": [
+        "{cfa.quest.atomic.note.3cba21f601527dcc}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C0340DD4C91B8AC",
+          "item": "mekanism:upgrade_filter"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C09209A7E9AC1C9"
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "3C69B317E09448E9",
+      "icon": "mekanism:solar_neutron_activator",
+      "description": [
+        "{cfa.quest.atomic.note.3c69b317e09448e9}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C780D992C0E977D",
+          "item": "mekanism:solar_neutron_activator"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CBA21F601527DCC"
+      ],
+      "x": 8,
+      "y": 2
+    },
+    {
+      "id": "3CAFCECDEE8F1007",
+      "icon": "mekanismgenerators:fusion_reactor_frame",
+      "description": [
+        "{cfa.quest.atomic.note.3cafcecdee8f1007}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C4749462B267F67",
+          "item": "mekanismgenerators:fusion_reactor_frame"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C69B317E09448E9"
+      ],
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": "3CE7F150EE978BD6",
+      "icon": "mekanismgenerators:fusion_reactor_port",
+      "description": [
+        "{cfa.quest.atomic.note.3ce7f150ee978bd6}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C6676C13117D1AD",
+          "item": "mekanismgenerators:fusion_reactor_port"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CAFCECDEE8F1007"
+      ],
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "4FAD01000000000C",
+      "icon": "mekanismgenerators:fusion_reactor_controller",
+      "title": "{cfa.quest.atomic.title}",
+      "description": [
+        "{cfa.quest.atomic.desc}"
+      ],
+      "x": 2,
+      "y": 2,
+      "dependencies": [
+        "3CE7F150EE978BD6"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD0100000007DC",
+          "type": "item",
+          "item": "mekanismgenerators:fusion_reactor_controller"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BC4",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3C8749BE522B9DB0",
+      "icon": "mekanismgenerators:reactor_glass",
+      "description": [
+        "{cfa.quest.atomic.note.3c8749be522b9db0}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C015751596B153C",
+          "item": "mekanismgenerators:reactor_glass"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C9C1AC6197D0DFB"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3CB8D2D8357D7255",
+      "icon": "mekanismgenerators:hohlraum",
+      "description": [
+        "{cfa.quest.atomic.note.3cb8d2d8357d7255}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C47D0A759FFA168",
+          "item": "mekanismgenerators:hohlraum"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C9C1AC6197D0DFB"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3C7CF286244429B6",
+      "icon": "mekanism:ultimate_energy_cube",
+      "description": [
+        "{cfa.quest.atomic.note.3c7cf286244429b6}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C173E8B5ADFB806",
+          "item": "mekanism:ultimate_energy_cube"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C9C1AC6197D0DFB"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3C9637C22605AC43",
+      "icon": "mekanismgenerators:wind_generator",
+      "description": [
+        "{cfa.quest.atomic.note.3c9637c22605ac43}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C70131DF78D5176",
+          "item": "mekanismgenerators:wind_generator"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C9C1AC6197D0DFB"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3C0E2874B84BC563",
+      "icon": "mekanismgenerators:turbine_valve",
+      "description": [
+        "{cfa.quest.atomic.note.3c0e2874b84bc563}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C8312415010F4A9",
+          "item": "mekanismgenerators:turbine_valve"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C9C1AC6197D0DFB"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C65D0D2AF74051C",
+      "icon": "mekanismgenerators:laser_focus_matrix",
+      "description": [
+        "{cfa.quest.atomic.note.3c65d0d2af74051c}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C06CAD7BECB9E63",
+          "item": "mekanismgenerators:laser_focus_matrix"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C9C1AC6197D0DFB"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3CE69A251DBC94DD",
+      "icon": "mekanismgenerators:solar_generator",
+      "description": [
+        "{cfa.quest.atomic.note.3ce69a251dbc94dd}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CE34785DF95FACA",
+          "item": "mekanismgenerators:solar_generator"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C9C1AC6197D0DFB"
+      ],
+      "x": 2,
+      "y": -5
+    },
+    {
+      "id": "3C3B8C246A3EA222",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.atomic.brief}",
+      "description": [
+        "{cfa.quest.atomic.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C727058A7A86BBE",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CF4ECBD19AC9F9E"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3C77A62D30908730",
+      "icon": "mekanism:ultimate_control_circuit",
+      "title": "{cfa.quest.atomic.finish}",
+      "description": [
+        "{cfa.quest.atomic.handoff}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CE6BC1646E039B5",
+          "item": "mekanism:ultimate_control_circuit"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.final}",
+      "shape": "hexagon",
+      "dependencies": [
+        "3C9C1AC6197D0DFB",
+        "3C1C34D552ED5472",
+        "3C3A05E9CFE23980",
+        "3C09209A7E9AC1C9",
+        "3CBA21F601527DCC",
+        "3C69B317E09448E9",
+        "3CAFCECDEE8F1007",
+        "3CE7F150EE978BD6",
+        "4FAD01000000000C"
+      ],
+      "x": 11,
+      "y": 2
+    },
+    {
+      "id": "3C1B44B78DC2A039",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.atomic.guide.title}",
+      "description": [
+        "{cfa.quest.atomic.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3CDA46BE3EA2B0DB",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CF4ECBD19AC9F9E"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000001",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

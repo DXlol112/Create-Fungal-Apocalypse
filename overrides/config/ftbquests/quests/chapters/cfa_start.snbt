@@ -1,19 +1,422 @@
 {
-  filename: "cfa_start"
-  id: "CFAD0100000003E9"
-  order_index: 21
-  icon: "minecraft:stone_pickaxe"
-  title: "{cfa.quest.start.chapter}"
-  quests: [
+  "filename": "cfa_start",
+  "id": "4FAD0100000003E9",
+  "order_index": 0,
+  "icon": "minecraft:stone_pickaxe",
+  "title": "{cfa.quest.start.chapter}",
+  "quests": [
     {
-      id: "CFAD010000000001"
-      icon: "minecraft:stone_pickaxe"
-      title: "{cfa.quest.start.title}"
-      description: ["{cfa.quest.start.desc}"]
-      x: 0.0d
-      y: 0.0d
-      tasks: [{ id: "CFAD0100000007D1", type: "item", item: "minecraft:crafting_table" }]
-      rewards: [{ id: "CFAD010000000BB9", type: "xp", xp: 10 }]
+      "id": "4FAD010000000001",
+      "icon": "minecraft:stone_pickaxe",
+      "title": "{cfa.quest.start.title}",
+      "description": [
+        "{cfa.quest.start.desc}"
+      ],
+      "x": 0,
+      "y": 0,
+      "tasks": [
+        {
+          "id": "4FAD0100000007D1",
+          "type": "item",
+          "item": "minecraft:crafting_table"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BB9",
+          "type": "xp",
+          "xp": 10
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": []
+    },
+    {
+      "id": "3CCE362410006875",
+      "icon": "minecraft:stone_pickaxe",
+      "description": [
+        "{cfa.quest.start.note.3cce362410006875}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C70D145B911B57F",
+          "item": "minecraft:stone_pickaxe"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "4FAD010000000001"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C099721DA4C0DFE",
+      "icon": "minecraft:furnace",
+      "description": [
+        "{cfa.quest.start.note.3c099721da4c0dfe}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CBBBB7E73A21155",
+          "item": "minecraft:furnace"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CCE362410006875"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3C49AAB9566AACE1",
+      "icon": "minecraft:torch",
+      "description": [
+        "{cfa.quest.start.note.3c49aab9566aace1}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C0B4D999FDF98FD",
+          "item": "minecraft:torch"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C099721DA4C0DFE"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "3CEF8BCCFAF50972",
+      "icon": "minecraft:white_bed",
+      "description": [
+        "{cfa.quest.start.note.3cef8bccfaf50972}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5C2F164618040A",
+          "item": "minecraft:white_bed"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C49AAB9566AACE1"
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "3C92D2EA20F40421",
+      "icon": "minecraft:iron_ingot",
+      "description": [
+        "{cfa.quest.start.note.3c92d2ea20f40421}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CE23C5AC7131388",
+          "item": "minecraft:iron_ingot"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CEF8BCCFAF50972"
+      ],
+      "x": 8,
+      "y": 2
+    },
+    {
+      "id": "3C192106947F5536",
+      "icon": "minecraft:shield",
+      "description": [
+        "{cfa.quest.start.note.3c192106947f5536}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CBE0D715DA2A5B7",
+          "item": "minecraft:shield"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C92D2EA20F40421"
+      ],
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": "3CF1C85FAEF03117",
+      "icon": "minecraft:bucket",
+      "description": [
+        "{cfa.quest.start.note.3cf1c85faef03117}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA9D1EB6E4FD906",
+          "item": "minecraft:bucket"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C192106947F5536"
+      ],
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "3CC25C27BFA136E4",
+      "icon": "minecraft:bread",
+      "description": [
+        "{cfa.quest.start.note.3cc25c27bfa136e4}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA1B4915E806138",
+          "item": "minecraft:bread"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CF1C85FAEF03117"
+      ],
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "3CAE8575034C926A",
+      "icon": "minecraft:charcoal",
+      "description": [
+        "{cfa.quest.start.note.3cae8575034c926a}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CCE5C89F3BB9334",
+          "item": "minecraft:charcoal"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "4FAD010000000001"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C0AE563A7B11DBE",
+      "icon": "minecraft:ladder",
+      "description": [
+        "{cfa.quest.start.note.3c0ae563a7b11dbe}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C7295B73B6C7399",
+          "item": "minecraft:ladder"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "4FAD010000000001"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3C40914589DFD1A3",
+      "icon": "minecraft:barrel",
+      "description": [
+        "{cfa.quest.start.note.3c40914589dfd1a3}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CC39CEBB357DED6",
+          "item": "minecraft:barrel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "4FAD010000000001"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3C819EA2C04D6842",
+      "icon": "minecraft:campfire",
+      "description": [
+        "{cfa.quest.start.note.3c819ea2c04d6842}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA1EF19D5BD0B15",
+          "item": "minecraft:campfire"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "4FAD010000000001"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3C401ED8E0B54848",
+      "icon": "minecraft:shears",
+      "description": [
+        "{cfa.quest.start.note.3c401ed8e0b54848}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5DA8398B37C52E",
+          "item": "minecraft:shears"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "4FAD010000000001"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C34474E3BC6A5EC",
+      "icon": "minecraft:smoker",
+      "description": [
+        "{cfa.quest.start.note.3c34474e3bc6a5ec}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CDADB8909055889",
+          "item": "minecraft:smoker"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "4FAD010000000001"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3C069F4A169D6001",
+      "icon": "minecraft:copper_ingot",
+      "description": [
+        "{cfa.quest.start.note.3c069f4a169d6001}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C33F24EC1C80511",
+          "item": "minecraft:copper_ingot"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "4FAD010000000001"
+      ],
+      "x": 2,
+      "y": -5
+    },
+    {
+      "id": "3C2C57D4CE9A85BA",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.start.brief}",
+      "description": [
+        "{cfa.quest.start.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C7C6E9D1710CD95",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3CBC6D9159838C39",
+      "icon": "minecraft:iron_pickaxe",
+      "title": "{cfa.quest.start.finish}",
+      "description": [
+        "{cfa.quest.start.handoff}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C3B72FC8D6D5D5B",
+          "item": "minecraft:iron_pickaxe"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.final}",
+      "shape": "hexagon",
+      "dependencies": [
+        "4FAD010000000001",
+        "3CCE362410006875",
+        "3C099721DA4C0DFE",
+        "3C49AAB9566AACE1",
+        "3CEF8BCCFAF50972",
+        "3C92D2EA20F40421",
+        "3C192106947F5536",
+        "3CF1C85FAEF03117",
+        "3CC25C27BFA136E4"
+      ],
+      "x": 11,
+      "y": 2
+    },
+    {
+      "id": "3C5E976B2D3482D5",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.start.guide.title}",
+      "description": [
+        "{cfa.quest.start.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C6E7831EAF5EB83",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000001",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

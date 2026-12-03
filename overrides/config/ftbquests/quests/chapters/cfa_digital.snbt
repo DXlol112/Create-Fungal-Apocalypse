@@ -1,20 +1,450 @@
 {
-  filename: "cfa_digital"
-  id: "CFAD0100000003F3"
-  order_index: 31
-  icon: "mekanism:digital_miner"
-  title: "{cfa.quest.digital.chapter}"
-  quests: [
+  "filename": "cfa_digital",
+  "id": "4FAD0100000003F3",
+  "order_index": 4,
+  "icon": "mekanism:digital_miner",
+  "title": "{cfa.quest.digital.chapter}",
+  "quests": [
     {
-      id: "CFAD01000000000B"
-      icon: "mekanism:digital_miner"
-      title: "{cfa.quest.digital.title}"
-      description: ["{cfa.quest.digital.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD01000000000A"]
-      tasks: [{ id: "CFAD0100000007DB", type: "item", item: "mekanism:digital_miner" }]
-      rewards: [{ id: "CFAD010000000BC3", type: "xp", xp: 20 }]
+      "id": "3CA82487B2CEEDCE",
+      "icon": "ae2:certus_quartz_crystal",
+      "description": [
+        "{cfa.quest.digital.note.3ca82487b2ceedce}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5326754C9873FC",
+          "item": "ae2:certus_quartz_crystal"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CDEB5CBF2C9270C"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3CF5A8BA1E77156F",
+      "icon": "ae2:fluix_crystal",
+      "description": [
+        "{cfa.quest.digital.note.3cf5a8ba1e77156f}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C57B71420FFFC32",
+          "item": "ae2:fluix_crystal"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CA82487B2CEEDCE"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C471C74352172EF",
+      "icon": "ae2:inscriber",
+      "description": [
+        "{cfa.quest.digital.note.3c471c74352172ef}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C02FB0E5CF4F093",
+          "item": "ae2:inscriber"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CF5A8BA1E77156F"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3CEB3F1341818C12",
+      "icon": "ae2:logic_processor",
+      "description": [
+        "{cfa.quest.digital.note.3ceb3f1341818c12}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C65AAEC2CE044BF",
+          "item": "ae2:logic_processor"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C471C74352172EF"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "3CE1F179E0D179C1",
+      "icon": "ae2:energy_acceptor",
+      "description": [
+        "{cfa.quest.digital.note.3ce1f179e0d179c1}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C615695AC1BDA12",
+          "item": "ae2:energy_acceptor"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CEB3F1341818C12"
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "3CD6A302CBF73353",
+      "icon": "ae2:drive",
+      "description": [
+        "{cfa.quest.digital.note.3cd6a302cbf73353}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB3A17D0B288DE5",
+          "item": "ae2:drive"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CE1F179E0D179C1"
+      ],
+      "x": 8,
+      "y": 2
+    },
+    {
+      "id": "3C0C76F9B144E794",
+      "icon": "ae2:terminal",
+      "description": [
+        "{cfa.quest.digital.note.3c0c76f9b144e794}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB0A5DAFE172CC6",
+          "item": "ae2:terminal"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CD6A302CBF73353"
+      ],
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": "3CD6DC9A9773A30C",
+      "icon": "ae2:engineering_processor",
+      "description": [
+        "{cfa.quest.digital.note.3cd6dc9a9773a30c}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA677E467645F97",
+          "item": "ae2:engineering_processor"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C0C76F9B144E794"
+      ],
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "3CD85BAB122EEA33",
+      "icon": "ae2:storage_bus",
+      "description": [
+        "{cfa.quest.digital.note.3cd85bab122eea33}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C5E86BBF2C86910",
+          "item": "ae2:storage_bus"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CD6DC9A9773A30C"
+      ],
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "4FAD01000000000B",
+      "icon": "mekanism:digital_miner",
+      "title": "{cfa.quest.digital.title}",
+      "description": [
+        "{cfa.quest.digital.desc}"
+      ],
+      "x": 0,
+      "y": 2,
+      "dependencies": [
+        "3CD85BAB122EEA33"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD0100000007DB",
+          "type": "item",
+          "item": "mekanism:digital_miner"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BC3",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3C4EB1D79FBD4D44",
+      "icon": "ae2:crafting_terminal",
+      "description": [
+        "{cfa.quest.digital.note.3c4eb1d79fbd4d44}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C74F7898E4AEC41",
+          "item": "ae2:crafting_terminal"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CA82487B2CEEDCE"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C20F8EC985B6833",
+      "icon": "ae2:energy_cell",
+      "description": [
+        "{cfa.quest.digital.note.3c20f8ec985b6833}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C99D2693DA7543D",
+          "item": "ae2:energy_cell"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CA82487B2CEEDCE"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3C3A7D5DD411EF1E",
+      "icon": "ae2:import_bus",
+      "description": [
+        "{cfa.quest.digital.note.3c3a7d5dd411ef1e}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C7F8836B0BFAC4C",
+          "item": "ae2:import_bus"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CA82487B2CEEDCE"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3CF67B856DD6E257",
+      "icon": "ae2:export_bus",
+      "description": [
+        "{cfa.quest.digital.note.3cf67b856dd6e257}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB9F11F1F99790D",
+          "item": "ae2:export_bus"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CA82487B2CEEDCE"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3C3E61100371F8C9",
+      "icon": "ae2:pattern_provider",
+      "description": [
+        "{cfa.quest.digital.note.3c3e61100371f8c9}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C8927D5DC00DBB4",
+          "item": "ae2:pattern_provider"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CA82487B2CEEDCE"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C455A4C32DDE519",
+      "icon": "ae2:level_emitter",
+      "description": [
+        "{cfa.quest.digital.note.3c455a4c32dde519}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C3450C91608BC96",
+          "item": "ae2:level_emitter"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CA82487B2CEEDCE"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3C2AD43CE5660DBB",
+      "icon": "ae2:calculation_processor",
+      "description": [
+        "{cfa.quest.digital.note.3c2ad43ce5660dbb}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB1B03D707FEF53",
+          "item": "ae2:calculation_processor"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CA82487B2CEEDCE"
+      ],
+      "x": 2,
+      "y": -5
+    },
+    {
+      "id": "3CD582DE2438C06C",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.digital.brief}",
+      "description": [
+        "{cfa.quest.digital.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C13CCF1186F4B67",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CDEB5CBF2C9270C"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3CF4ECBD19AC9F9E",
+      "icon": "ae2:energy_cell",
+      "title": "{cfa.quest.digital.finish}",
+      "description": [
+        "{cfa.quest.digital.handoff}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C60D19B0D604493",
+          "item": "ae2:energy_cell"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.final}",
+      "shape": "hexagon",
+      "dependencies": [
+        "3CA82487B2CEEDCE",
+        "3CF5A8BA1E77156F",
+        "3C471C74352172EF",
+        "3CEB3F1341818C12",
+        "3CE1F179E0D179C1",
+        "3CD6A302CBF73353",
+        "3C0C76F9B144E794",
+        "3CD6DC9A9773A30C",
+        "3CD85BAB122EEA33",
+        "4FAD01000000000B"
+      ],
+      "x": 11,
+      "y": 2
+    },
+    {
+      "id": "3CB715E000D2A531",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.digital.guide.title}",
+      "description": [
+        "{cfa.quest.digital.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C2D8B217A9ACAE7",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CDEB5CBF2C9270C"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000001",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

@@ -1,20 +1,293 @@
 {
-  filename: "cfa_ground"
-  id: "CFAD0100000003F1"
-  order_index: 29
-  icon: "trackwork:suspension_track"
-  title: "{cfa.quest.ground.chapter}"
-  quests: [
+  "filename": "cfa_ground",
+  "id": "4FAD0100000003F1",
+  "order_index": 3,
+  "icon": "trackwork:suspension_track",
+  "title": "{cfa.quest.ground.chapter}",
+  "quests": [
     {
-      id: "CFAD010000000009"
-      icon: "trackwork:suspension_track"
-      title: "{cfa.quest.ground.title}"
-      description: ["{cfa.quest.ground.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000008"]
-      tasks: [{ id: "CFAD0100000007D9", type: "item", item: "trackwork:suspension_track" }]
-      rewards: [{ id: "CFAD010000000BC1", type: "xp", xp: 20 }]
+      "id": "3C2646A483684E90",
+      "icon": "trackwork:simple_wheel_part",
+      "description": [
+        "{cfa.quest.ground.note.3c2646a483684e90}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C063420034DCDFA",
+          "item": "trackwork:simple_wheel_part"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C2D738311953D13"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3C32CA68133C1A10",
+      "icon": "trackwork:simple_wheel",
+      "description": [
+        "{cfa.quest.ground.note.3c32ca68133c1a10}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CF51EAAFE8A80FB",
+          "item": "trackwork:simple_wheel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C2646A483684E90"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C8539EB551D7D45",
+      "icon": "trackwork:phys_track",
+      "description": [
+        "{cfa.quest.ground.note.3c8539eb551d7d45}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C20BDAA59DF6E1D",
+          "item": "trackwork:phys_track"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C32CA68133C1A10"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3C5D7C5E95631A61",
+      "icon": "trackwork:track_tool_kit",
+      "description": [
+        "{cfa.quest.ground.note.3c5d7c5e95631a61}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CD1071903E698B7",
+          "item": "trackwork:track_tool_kit"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C8539EB551D7D45"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "4FAD010000000009",
+      "icon": "trackwork:suspension_track",
+      "title": "{cfa.quest.ground.title}",
+      "description": [
+        "{cfa.quest.ground.desc}"
+      ],
+      "x": 8,
+      "y": 0,
+      "dependencies": [
+        "3C5D7C5E95631A61"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD0100000007D9",
+          "type": "item",
+          "item": "trackwork:suspension_track"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BC1",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3C27E24C54646006",
+      "icon": "trackwork:med_simple_wheel",
+      "description": [
+        "{cfa.quest.ground.note.3c27e24c54646006}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C2AE8B3D8FBA3BB",
+          "item": "trackwork:med_simple_wheel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C2646A483684E90"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C5CC49512268291",
+      "icon": "trackwork:horn",
+      "description": [
+        "{cfa.quest.ground.note.3c5cc49512268291}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA26D2E7FE20574",
+          "item": "trackwork:horn"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C2646A483684E90"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3C251FE13D85182E",
+      "icon": "create:gearshift",
+      "description": [
+        "{cfa.quest.ground.note.3c251fe13d85182e}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C98C04D560EB9A3",
+          "item": "create:gearshift"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C2646A483684E90"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3C425058CAD72779",
+      "icon": "create:clutch",
+      "description": [
+        "{cfa.quest.ground.note.3c425058cad72779}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C571B288FB3BF8E",
+          "item": "create:clutch"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C2646A483684E90"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3CB7E3285E84A2AF",
+      "icon": "trackwork:track_level_controller",
+      "description": [
+        "{cfa.quest.ground.note.3cb7e3285e84a2af}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C784C434E2F745D",
+          "item": "trackwork:track_level_controller"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C2646A483684E90"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C0321AC3FA26855",
+      "icon": "trackwork:large_simple_wheel",
+      "description": [
+        "{cfa.quest.ground.note.3c0321ac3fa26855}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA63ECD7BCCE00A",
+          "item": "trackwork:large_simple_wheel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C2646A483684E90"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3CEC24366FF4F6CC",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.ground.brief}",
+      "description": [
+        "{cfa.quest.ground.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C48DE9CFF996595",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C2D738311953D13"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3C5B6BF3185DEDB6",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.ground.guide.title}",
+      "description": [
+        "{cfa.quest.ground.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C8D4403EDD2BAA5",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C2D738311953D13"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000002",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

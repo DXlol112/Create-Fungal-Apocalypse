@@ -1,0 +1,24 @@
+[backup]
+enabled = true
+interval_minutes = 60
+directory = "./backups"
+compression_level = 6
+backup_on_start = false
+backup_on_stop = true
+backup_on_restart = true
+backup_before_update = true
+
+[retention]
+max_age_days = 7
+max_backups = 168
+max_total_size_gb = 0
+min_backups_to_keep = 3
+protect_manual_backups = true
+protect_pre_update_backups = true
+
+[storage]
+min_free_space_gb = 5
+
+[consistency]
+save_timeout_seconds = 60
+max_save_pause_seconds = 120

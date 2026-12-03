@@ -1,0 +1,116 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "the_infection"
+	group: "293A24E038372106"
+	icon: "spore:growth_mycelium"
+	id: "767B85BB61BD91E3"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{cfa.archive.9cc8f7b40a3c}"
+				""
+				"{cfa.archive.67ad731f1201}"
+			]
+			icon: {
+				Count: 1
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "spore:block/growth_mycelium"
+				}
+			}
+			id: "27B728A9C5D03C1A"
+			require_sequential_tasks: false
+			shape: "hexagon"
+			subtitle: "{cfa.archive.58f83b5c6c9a}"
+			tasks: [{
+				id: "1B7B792DE5B593AF"
+				type: "checkmark"
+			}]
+			title: "{cfa.archive.13f6d58de2e9}"
+			x: 0.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["27B728A9C5D03C1A"]
+			description: ["{cfa.archive.ae0d8c77b9be}"]
+			icon: {
+				Count: 1
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "spore:block/under_fungal_stem"
+				}
+			}
+			id: "7C2F55A5FE33668F"
+			shape: "hexagon"
+			subtitle: "{cfa.archive.58f83b5c6c9a}"
+			tasks: [{
+				id: "18322F0632107C09"
+				title: "{cfa.archive.31fbef162594}"
+				type: "checkmark"
+			}]
+			title: "{cfa.archive.ef44c482c34d}"
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7C2F55A5FE33668F"]
+			description: ["{cfa.archive.04f0ffab8258}"]
+			icon: {
+				Count: 1
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "spore:block/fungal_p_sap"
+				}
+			}
+			id: "48DFBC04BFC76D87"
+			rewards: [{
+				icon: "minecraft:book"
+				id: "101BA93CDE535345"
+				title: "{cfa.archive.0412b706eaf2}"
+				type: "custom"
+			}]
+			shape: "hexagon"
+			subtitle: "{cfa.archive.58f83b5c6c9a}"
+			tasks: [{
+				id: "6B78442BEFFCEC74"
+				title: "{cfa.archive.31fbef162594}"
+				type: "checkmark"
+			}]
+			title: "{cfa.archive.c0e14d63bcd5}"
+			x: 0.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["27B728A9C5D03C1A"]
+			description: [
+				"{cfa.archive.2e3419fb53ba}"
+				"{cfa.archive.338eea367071}"
+				"{cfa.archive.05c77c813f8d}"
+				"{cfa.archive.7de3a6c0f6f1}"
+				"{cfa.archive.dcbbb40e90ee}"
+			]
+			icon: {
+				Count: 1
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "ftblibrary:icons/info_gray"
+				}
+			}
+			id: "29FACCACB7F7F08F"
+			shape: "hexagon"
+			subtitle: "{cfa.archive.58f83b5c6c9a}"
+			tasks: [{
+				id: "4FA48FD653E265C7"
+				title: "{cfa.archive.31fbef162594}"
+				type: "checkmark"
+			}]
+			title: "{cfa.archive.053ebe32d221}"
+			x: 1.5d
+			y: -0.5d
+		}
+	]
+	title: "{cfa.archive.74b000729c0c}"
+}

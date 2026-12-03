@@ -1,20 +1,314 @@
 {
-  filename: "cfa_lighting"
-  id: "CFAD0100000003ED"
-  order_index: 25
-  icon: "minecraft:lantern"
-  title: "{cfa.quest.lighting.chapter}"
-  quests: [
+  "filename": "cfa_lighting",
+  "id": "4FAD0100000003ED",
+  "order_index": 5,
+  "icon": "minecraft:lantern",
+  "title": "{cfa.quest.lighting.chapter}",
+  "quests": [
     {
-      id: "CFAD010000000005"
-      icon: "minecraft:lantern"
-      title: "{cfa.quest.lighting.title}"
-      description: ["{cfa.quest.lighting.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000004"]
-      tasks: [{ id: "CFAD0100000007D5", type: "item", item: "minecraft:lantern" }]
-      rewards: [{ id: "CFAD010000000BBD", type: "xp", xp: 20 }]
+      "id": "3C38A21C2DCF76AB",
+      "icon": "vfl:lens",
+      "description": [
+        "{cfa.quest.lighting.note.3c38a21c2dcf76ab}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C731D8069F4EB16",
+          "item": "vfl:lens"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3CB2F04A8419754F",
+      "icon": "vfl:battery",
+      "description": [
+        "{cfa.quest.lighting.note.3cb2f04a8419754f}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CF848AC5FE73146",
+          "item": "vfl:battery"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C38A21C2DCF76AB"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C6B64BBB867B8D3",
+      "icon": "vfl:flashlight",
+      "description": [
+        "{cfa.quest.lighting.note.3c6b64bbb867b8d3}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CDB39B3EB5D3BC8",
+          "item": "vfl:flashlight"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CB2F04A8419754F"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3CEBCCD16DE3110E",
+      "icon": "vfl:helmet_miners",
+      "description": [
+        "{cfa.quest.lighting.note.3cebccd16de3110e}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C44225D49086D72",
+          "item": "vfl:helmet_miners"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C6B64BBB867B8D3"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "3CF8F06471304B75",
+      "icon": "vfl:battery_ultra",
+      "description": [
+        "{cfa.quest.lighting.note.3cf8f06471304b75}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CF3961DCA7EC33E",
+          "item": "vfl:battery_ultra"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CEBCCD16DE3110E"
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "4FAD010000000005",
+      "icon": "minecraft:lantern",
+      "title": "{cfa.quest.lighting.title}",
+      "description": [
+        "{cfa.quest.lighting.desc}"
+      ],
+      "x": 8,
+      "y": 2,
+      "dependencies": [
+        "3CF8F06471304B75"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD0100000007D5",
+          "type": "item",
+          "item": "minecraft:lantern"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BBD",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3CBA7CC89FF75ABF",
+      "icon": "vfl:flashlight_ultra",
+      "description": [
+        "{cfa.quest.lighting.note.3cba7cc89ff75abf}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C03045D64B9993C",
+          "item": "vfl:flashlight_ultra"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C38A21C2DCF76AB"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3C2444F6017DF1D0",
+      "icon": "vfl:helmet_miners_ultra",
+      "description": [
+        "{cfa.quest.lighting.note.3c2444f6017df1d0}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C1A17B47BD0AF71",
+          "item": "vfl:helmet_miners_ultra"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C38A21C2DCF76AB"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3C9B87AEEC383A18",
+      "icon": "vfl:lens_uv",
+      "description": [
+        "{cfa.quest.lighting.note.3c9b87aeec383a18}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C6A7EFF6361C082",
+          "item": "vfl:lens_uv"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C38A21C2DCF76AB"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3C368519F470D067",
+      "icon": "minecraft:redstone_lamp",
+      "description": [
+        "{cfa.quest.lighting.note.3c368519f470d067}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C57A6D3025CE97D",
+          "item": "minecraft:redstone_lamp"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C38A21C2DCF76AB"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3C1779B4BFBFE24F",
+      "icon": "minecraft:sea_lantern",
+      "description": [
+        "{cfa.quest.lighting.note.3c1779b4bfbfe24f}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CAD47D121D44B1D",
+          "item": "minecraft:sea_lantern"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C38A21C2DCF76AB"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C730F0DC04321E5",
+      "icon": "minecraft:glowstone",
+      "description": [
+        "{cfa.quest.lighting.note.3c730f0dc04321e5}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C952BA005A5C93C",
+          "item": "minecraft:glowstone"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C38A21C2DCF76AB"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3C0513D513D36528",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.lighting.brief}",
+      "description": [
+        "{cfa.quest.lighting.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C12F3B302EDFAED",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3C177DD952D80788",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.lighting.guide.title}",
+      "description": [
+        "{cfa.quest.lighting.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C37A41414C0CA2D",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000002",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

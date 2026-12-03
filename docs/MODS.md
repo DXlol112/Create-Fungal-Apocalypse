@@ -7,10 +7,10 @@
 | Группа | Активные версии и зависимости | Состояние |
 |---|---|---|
 | Инфекция | Spore `2.1.9_1.20.1b`, Infestation Expansion `1.0.6`, Spore & Underground Bunker Spawner Compat `2` из базы | Загрузка на сервере подтверждена. Исправлен ID в таблице добычи заражённого серого цемента. Длительное развитие инфекции пока не измерялось. |
-| Добыча | Simple Hammers `0.0.3`, Sifting `1.8.6-6.0.6`, Mechanical Extruder `1.6.11-6.0.6`, Ore Excavation `1.6.5` | Загружаются с Create `6.0.8`. Quarry `1.1.0` требует Forge `47.4.28`, Create `6.0.8` и GeckoLib `4.x`. Его включение зависит от результата VirusTotal. |
+| Добыча | Simple Hammers `0.0.3`, Sifting `1.8.6-6.0.6`, Mechanical Extruder `1.6.11-6.0.6`, Ore Excavation `1.6.5` | Загружаются с Create `6.0.8`. Quarry `1.1.0` требует Forge `47.4.28`, Create `6.0.8` и GeckoLib `4.x`. Карьер включён в 0.2.0-alpha. |
 | Промышленность | Immersive Engineering `10.2.0-183`, Diesel Generators `1.3.9` из базы, Metallurgy `1.0.1`, Create Connected `1.2.3`, New Age `1.2.0`, Crafts & Additions `1.3.3`, Immersive Petroleum `4.3.1-36b` | New Age встраивает ESL `1.1.3`. Petroleum требует Forge от `47.4.6`. Энергетические цепочки, производительность и совместная работа требуют игровых замеров. |
 | Высокие технологии | Mekanism, Generators и Tools `10.4.16.80`, AE2 `15.4.12` с GuideME `20.1.14`, MEGA Cells `2.4.6`, PneumaticCraft `6.0.20` | Общий профиль. Sophisticated Storage `1.4.25` отложен после ошибок рецептов Quark и достижений Chipped. Исходные Sophisticated Backpacks и Core остаются. |
-| Командная игра | FTB Quests `2001.4.18`, Library `2001.2.12`, Teams `2001.3.2`, FTB Chunks `2001.3.8`, Lootr `0.7.35.94`, Chunky `1.3.146`, исходные Simple Voice Chat и Spark | Chunky установлен на сервере. Эффект привата на заражение ещё нужно подтвердить. |
+| Командная игра | FTB Quests `2001.4.18`, Library `2001.2.12`, Teams `2001.3.2`, FTB Chunks `2001.3.8`, Lootr `0.7.35.94`, Chunky `1.3.146`, Spark | Chunky установлен на сервере. Эффект привата на заражение ещё нужно подтвердить. |
 | Конфигурация и руководства | Paxi `4.0`, Patchouli `84.1`, KubeJS `2001.6.5-build.26`, Rhino `2001.2.3-build.10`, LootJS `2.13.1` | Новые квесты используют библиотеку FTB, командную систему и локализации `ru_ru` и `en_us`. |
 
 ### Транспорт
@@ -54,7 +54,17 @@
 
 Phayriosis, Create Deco, Create: Interiors, Suffuse GunSmoke и COD Equipment оставлены экспериментальными. Дополнительные генераторы мира и инфекции сверх основной ветки не подключены. В исходном манифесте проверены TreeChop, Sophisticated Backpacks и JER. Поезда входят в исходный Create.
 
+## Проверка модов
+
+Для готового экземпляра выполните `python tools/validate_mods.py --instance ПУТЬ --side client` или укажите `--side server`. На сервере также доступна `bash manage.sh validate`. Импортированный клиент проверяют после загрузки модов лаунчером.
+
+Сборщик формирует `config/cfa/required-mods.json` из исходной инвентаризации, метаданных модов, закреплённых дополнений и двух служебных JAR. Для каждой стороны важны точный SHA-256 и количество экземпляров. Неверный файл, дубликат, исключённый либо отсутствующий JAR завершают проверку с ошибкой. Переименование файла с тем же содержимым допускается.
+
+В Forge ту же проверку выполняет `cfa_validator` до входа в игру. Результат записывается в `logs/cfa-mod-validation.log`. Служебный `cfa_profile` объявляет обязательную зависимость от валидатора. При ошибке загрузчика до инициализации мода смотрите `logs/latest.log` и `crash-reports`. Состав меняют в исходниках проекта и пересобирают обе стороны.
+
 ## Сверка состава alpha с ТЗ
+
+Этот раздел описывает исходную 0.1.0-alpha. Для 0.2.0-alpha Quarry и Flashlights включены, Simple Voice Chat, BHMenu и Fancy Hotbar исключены.
 
 Сверены `message.txt`, исходный профиль The Fungal Infection `2.1.0` и `Create: Fungal Apocalypse 0.1.0-alpha`. Фактический состав определяется исходным манифестом и закреплёнными файлами. Разделы в таблицах относятся к ТЗ. [Исходные файлы](../pack/base-mods.tsv) · [Закреплённые версии](../pack/files.lock.json) · [Проверки запусков](TESTING.md#проверка-сборки)
 
@@ -83,7 +93,7 @@ Forge обновлён с `47.4.16` до `47.4.28`. Эта версия пров
 | Отдельный Curios API (§ 11) | В исходном составе Curios Compat Layer for Accessories `7.4.0-beta.18` уже предоставляет `curios`. Fracture Point загружается с ним. Использование слотов и два предупреждения о ссылках на ID рюкзаков требуют проверки в игре. |
 | Дополнительный файл JEP (§ 18) | JEP `3.0.1` уже в исходном клиенте. Запись об установке второго файла выключена. JEI, JER и JER Integration также сохранены из базы. JEI++ `1.0.9` и JEED `2.2.5` добавлены. |
 
-Для Quarry и Flashlights указан статус проверки при сборке alpha. Он не подтверждает результат нового сканирования. JEI++ и Vulcan’s Darkness вошли в alpha после получения отчётов. [Сводка и ссылки VirusTotal](#virustotal) · [Освещение](GAMEPLAY.md#темнота-и-переносной-свет)
+Для Quarry и Flashlights в таблице VirusTotal указаны результаты проверки закреплённых SHA-256 от 2 декабря. JEI++ и Vulcan’s Darkness вошли в alpha после получения отчётов. [Сводка и ссылки VirusTotal](#virustotal) · [Освещение](GAMEPLAY.md#темнота-и-переносной-свет)
 
 ### Что исключено по ТЗ
 
@@ -114,7 +124,7 @@ Forge обновлён с `47.4.16` до `47.4.28`. Эта версия пров
 | Mekanism Additions, ExtendedAE, AdvancedAE, Industrial Foregoing, Thermal Series | Дополнительные кандидаты из § 17. Для проверенного профиля выбраны Mekanism с Generators и Tools, AE2 с MEGA Cells и PneumaticCraft. Отдельных результатов по этим кандидатам нет. |
 | Just Enough Breeding, JEI Integration, JEI Enchantment Info, Just Enough Archaeology, Just Enough Beacons | Дополнительные расширения из § 18. В alpha включён основной набор JEI и перечисленных выше обязательных расширений. |
 | The Lost Cities, Terralith, AmbientSounds, Cold Sweat, First Aid, AppleSkin | Кандидаты из § 19 остались вне alpha. Использованы исходные Regions Unexplored, структуры YUNG, Sound Physics Remastered, EnhancedVisuals, Corpse, Supplementaries и Quark. Добавлены Lootr и Farmer’s Delight. |
-| FTB Essentials, Xaero’s Minimap, Xaero’s World Map, отдельный мод резервного копирования | Дополнительные инструменты из § 22 не добавлены. Для резервного копирования есть серверный скрипт. Автоматический запуск копирования по расписанию не настроен в репозитории. |
+| FTB Essentials, Xaero’s Minimap, Xaero’s World Map, отдельный мод резервного копирования | Дополнительные инструменты из § 22 не добавлены. Для резервного копирования есть серверный скрипт. В 0.2.0-alpha менеджер запускает почасовой планировщик в tmux. |
 | Alternate Current, FastSuite, AI Improvements, Dynamic FPS | Дополнительные кандидаты из § 23 остались вне alpha. Сравнение производительности с ними не проводилось. |
 
 Пяти одновременных подключений на Arch Linux удалось достичь. При одновременном рассредоточении игроков TPS временно снизился до `9,2` и восстановился до `19,8`. Для приёмки по ТЗ ещё нужны проверка на 10 игроках, игровые тесты транспорта, снаряжения и света, длительное наблюдение заражения и проверка его взаимодействия с приватом. [Методика и результаты](TESTING.md#проверка-сборки)
@@ -134,8 +144,8 @@ Forge обновлён с `47.4.16` до `47.4.28`. Эта версия пров
 | JEI++ `1.0.9` | [Срабатываний нет](https://www.virustotal.com/gui/file/edb35c7ac69aec2bb10ea89706e51f5bfde58ed1b98c7ca4b6a26a330298c830/detection) | Новый анализ 01.12.2026 |
 | WrapperLib `1.1.5` из базы | [0/61](https://www.virustotal.com/gui/file/81a03161e13942b255bf54e06b12b0f6f8d06f411f366aa8a8277171e9abbce8/detection) | 05.04.2024 |
 | Cupboard `3.5` из базы | [0/62](https://www.virustotal.com/gui/file/68ac8d4df915d7610eca62edc7ad33e9fe6e938701766739a34f71abfc9bd20d/detection) | 12.04.2026 |
-| Create: Quarry `1.1.0` | [Результат недоступен. reCAPTCHA](https://www.virustotal.com/gui/file/1451ca8da4dcd993ee0b51991cfded62183fba467e08917c81cfab8b8414122f/detection) | Файл ожидает подтверждения |
-| Vulcan’s Flashlights `3.1.1` | [Результат недоступен. reCAPTCHA](https://www.virustotal.com/gui/file/94d7d778a2139b5ada6c22989e01fe66cb03c1c07596f6453c6acc8406fbdfd5/detection) | Файл ожидает подтверждения |
+| Create: Quarry `1.1.0` | [0 из 64, 02.12.2026](https://www.virustotal.com/gui/file/1451ca8da4dcd993ee0b51991cfded62183fba467e08917c81cfab8b8414122f/detection) | Включён в 0.2.0-alpha |
+| Vulcan’s Flashlights `3.1.1` | [0 из 64, 02.12.2026](https://www.virustotal.com/gui/file/94d7d778a2139b5ada6c22989e01fe66cb03c1c07596f6453c6acc8406fbdfd5/detection) | Включён в 0.2.0-alpha |
 | Crawl on Demand `1.0.1` из базы | [Результат недоступен. reCAPTCHA](https://www.virustotal.com/gui/file/d5992a192fdcebf9000e4ab523f26558aebd90182a4267b788a5b20f70700ef3/detection) | Счётчик точного файла также недоступен |
 | Create: Diesel Generators `1.3.9` из базы | [Результат недоступен. reCAPTCHA](https://www.virustotal.com/gui/file/7794afb4559ad958c0b159907ca14e5ff681edd88423d2489c7ba53e904c7783/detection) | Требуется повторная проверка |
 | Alm’s Ammo Crafting Additions `1.0.0` из базы | [Результат недоступен. reCAPTCHA](https://www.virustotal.com/gui/file/31b4014d97df29626449b7e6ac6fd9c6d5e56e0cf83fe5382b61261b323e0a2f/detection) | Требуется повторная проверка |

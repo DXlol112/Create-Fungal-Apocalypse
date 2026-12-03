@@ -1,0 +1,1101 @@
+{
+  "054b0a1be86510ed6bd05de66a29200f13f5603c0c9eb7e62074ddc3d19cb0e4": {
+    "mod_ids": [
+      "betterstrongholds"
+    ],
+    "version": "1.20-Forge-4.0.3"
+  },
+  "056c8f2e718be59b268a52c4e1f989b3c430f99fd90ba26b457453644c744037": {
+    "mod_ids": [
+      "everycomp"
+    ],
+    "version": "1.20-2.9.17"
+  },
+  "061dd0e8e066dc39277736d5607a47a18fee4aff428de3363882f96e5c405aaa": {
+    "mod_ids": [
+      "immersiveengineering"
+    ],
+    "version": "1.20.1-10.2.0-183"
+  },
+  "07076d15002f677d408b8838ba75c861c83a461e8e1623c8d63847f7380d9710": {
+    "mod_ids": [
+      "custom_entity_attributes"
+    ],
+    "version": "1.0.0"
+  },
+  "08c94eef7116790e09926074a09807f42ad3ddc685e400d5a27c457f5fb92f46": {
+    "mod_ids": [
+      "acceleratedrendering"
+    ],
+    "version": "1.0.8-1.20.1-alpha"
+  },
+  "0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef": {
+    "mod_ids": [
+      "oculus"
+    ],
+    "version": "1.8.0"
+  },
+  "0e2f3e6b962071da3c98292b3836bbfe5b03b8236a83043137a7e29b530ebd8e": {
+    "mod_ids": [
+      "forgeconfigscreens"
+    ],
+    "version": "8.0.2"
+  },
+  "0ee48f7bf78070a7cb5858492faa6fe7d58443acbd97a92547bd664ee710e5c1": {
+    "mod_ids": [
+      "smoothchunk"
+    ],
+    "version": "1.20.1-4.1"
+  },
+  "0fa8855bcdc67962f109a096381107f58917faa64c61dd99b32ae0e738aae4f7": {
+    "mod_ids": [
+      "betterfpsdist"
+    ],
+    "version": "1.20.1-6.0"
+  },
+  "101c30d01d0cf9d86190f578eb1e43bd06b64092e95662a00ef52946f472c7b1": {
+    "mod_ids": [
+      "yungsapi"
+    ],
+    "version": "1.20-Forge-4.0.6"
+  },
+  "10d149fc9348b57120f50e3f82ac6f7e544ae18f0b5b7342c0cab3af38f5acd8": {
+    "mod_ids": [
+      "connectorextras"
+    ],
+    "version": "1.11.2+1.20.1"
+  },
+  "11448808a42c17425cf2ea39701841008683d6ad6e2838a34eef0253251a870f": {
+    "mod_ids": [
+      "coroutil"
+    ],
+    "version": "1.20.1-1.3.7"
+  },
+  "12cffc99dccca69d294ba5bc39c331367794b339061572a6f3773620303a2f51": {
+    "mod_ids": [
+      "betterfortresses"
+    ],
+    "version": "1.20-Forge-2.0.6"
+  },
+  "13e2012375d16663192cf67f5e4139335e5dcbeaf2adf7e8a4816b013802f96a": {
+    "mod_ids": [
+      "justenoughprofessions"
+    ],
+    "version": "3.0.1"
+  },
+  "14bfc4b1e82ea24118402fccd90dffde45fa6d9e2238bfaa19a43b3fb88ee49c": {
+    "mod_ids": [
+      "structure_layout_optimizer"
+    ],
+    "version": "1.0.11"
+  },
+  "14f099e9b8c1cae0c98b5ccb792d5eaf56b71c456cf2c2d59de3c175be3e3b7e": {
+    "mod_ids": [
+      "obscure_api"
+    ],
+    "version": "18"
+  },
+  "156a5af4931f1cbb8b2bb3ccaad24a04e402e1a34810d46b406bc2cfff570a84": {
+    "mod_ids": [
+      "tacz_presence"
+    ],
+    "version": "1.3.1"
+  },
+  "1584a5aed31c0f63e53c29d53cf4e069cdabf358e785240cc500702dc5918e3e": {
+    "mod_ids": [
+      "structure_gel"
+    ],
+    "version": "2.16.2"
+  },
+  "15c215f1782c21f1ee1295eae3a5e96386eefc790247f5f32bd74893b967ec14": {
+    "mod_ids": [
+      "passablefoliage"
+    ],
+    "version": "8.2.1"
+  },
+  "16a8eb9de88d5c33d29cb076cc39dfb337b2c54348e1ef1efe9dd60cf85e5f72": {
+    "mod_ids": [
+      "ftbxmodcompat"
+    ],
+    "version": "2.1.3"
+  },
+  "19a7291187e1074dac0ade56f95cdb84936e8563c55afdc0b86c90ea7cd80a9e": {
+    "mod_ids": [
+      "watut"
+    ],
+    "version": "1.20.1-1.2.3"
+  },
+  "1ad6300ae3b586b031846c204a126c21d94c6b07fbb19dfea9b50db2c6bf6b41": {
+    "mod_ids": [
+      "xenon",
+      "rubidium",
+      "embeddium"
+    ],
+    "version": "0.3.31, 0.7.1"
+  },
+  "1c249c30d3e50bba5cb35e0c3acebf4bd5f969bd33402de2f3a6a619fd688d12": {
+    "mod_ids": [
+      "owo"
+    ],
+    "version": "0.11.2+1.20"
+  },
+  "1d1cfcf386f182b1d0bdbe4bd4fc57b96234e8c7468e95e1575ad4dd6433243a": {
+    "mod_ids": [
+      "clumps"
+    ],
+    "version": "12.0.0.4"
+  },
+  "1da10e840cbbf08338a1690c3045d21a6b7c46681fa69ef3054698c97cb98e0d": {
+    "mod_ids": [
+      "accessories"
+    ],
+    "version": "1.0.0-beta48+1.20.1"
+  },
+  "1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2": {
+    "mod_ids": [
+      "cloth_config"
+    ],
+    "version": "11.1.136"
+  },
+  "218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af": {
+    "mod_ids": [
+      "architectury"
+    ],
+    "version": "9.2.14"
+  },
+  "219fbe5bf8d862dc7b524ca5a0151f66bba4d53a01010858e136a9e8c4d55d4f": {
+    "mod_ids": [
+      "treechop"
+    ],
+    "version": "0.19.0"
+  },
+  "222bdb29ff0ac45712b40888b83a32bbda52b1e040e429b169c591c9a7d19a61": {
+    "mod_ids": [
+      "mes"
+    ],
+    "version": "1.4.6-1.20-forge"
+  },
+  "235a2b0be24bc83a89253e0ee4fc973abfc7cc7caed0fdd698dd139ba91ec367": {
+    "mod_ids": [
+      "easymagic"
+    ],
+    "version": "8.0.1"
+  },
+  "2386c12440e3464a38f300faaa52a9ce00d78d0cb70b0c8115d1148053095ac8": {
+    "mod_ids": [
+      "formations"
+    ],
+    "version": "1.0.4"
+  },
+  "24b3bdc844755e8a39571b5000d8dd829543f7b150d154016ccd926e47d06a71": {
+    "mod_ids": [
+      "betterwitchhuts"
+    ],
+    "version": "1.20-Forge-3.0.3"
+  },
+  "2590c1a56b1a6c8236d460d637da5fdddf4e2c6a0bc70b9a78c762f3e75e428b": {
+    "mod_ids": [
+      "enhancedvisuals"
+    ],
+    "version": "1.8.2"
+  },
+  "28df2f243f95c34a335db3821bef973e40889b4c4af899b753228fec0b5c273a": {
+    "mod_ids": [
+      "paintings"
+    ],
+    "version": "11.0.0.2"
+  },
+  "2c5e9efe5b256b35be24dafea2f8e26e829793fc144e95eeceabf9f1f4e601f2": {
+    "mod_ids": [
+      "creativecore"
+    ],
+    "version": "2.12.35"
+  },
+  "311d3a83db489d27b96cd15deb690ce64c78cffb552c25c3dff85956a14ec09e": {
+    "mod_ids": [
+      "jeresources"
+    ],
+    "version": "1.4.0.247"
+  },
+  "31283f2d8ad9462cb9619cc1bd2e61afa24939b91dcf46c87d5495e3c61207f7": {
+    "mod_ids": [
+      "fastasyncworldsave"
+    ],
+    "version": "1.20.1-2.6"
+  },
+  "31949971a7a8d5a5bc95ad9d400cbedfd2d65ffbfb3cea7c0b2fa3b47431a0a5": {
+    "mod_ids": [
+      "jade"
+    ],
+    "version": "11.13.2+forge"
+  },
+  "31dce4d848c5be8c99bd32babf2ead50616387ecd0527c882cf9bdd8b6b44ee6": {
+    "mod_ids": [
+      "tacz_c"
+    ],
+    "version": "1.0.2"
+  },
+  "33bd0e316fac83c63e1124a7c465b7cd085499ba32dc3203afb6af3a664c8420": {
+    "mod_ids": [
+      "simplerpc"
+    ],
+    "version": "4.0.5"
+  },
+  "35ab17f83a79846c878aa37cd4871fe138c808ceef5e678e42dda2f351db1219": {
+    "mod_ids": [
+      "kiwi"
+    ],
+    "version": "11.10.1+forge"
+  },
+  "37495445e79df8b30a3a038a0051f3c8aa8447f91a9d0aa0d20baef69dda9368": {
+    "mod_ids": [
+      "caelus"
+    ],
+    "version": "3.2.0+1.20.1"
+  },
+  "37ec0b6248f04e856e6e5ba2066c4ded9981ce128282a9b45cdb10b67b9c8415": {
+    "mod_ids": [
+      "sodiumoptionsapi"
+    ],
+    "version": "1.0.10"
+  },
+  "38e003a60865d48b71fc7dd744411905ca23842799c2452b81c5b79e9c5738c6": {
+    "mod_ids": [
+      "entity_model_features"
+    ],
+    "version": "3.0.12"
+  },
+  "390061939c778cff928b42ffda90c15d6ff5ae11a4c0bf9a43bff2ef174de1fd": {
+    "mod_ids": [
+      "curios",
+      "cclayer"
+    ],
+    "version": "7.4.0+1.20.1, 0.beta.18"
+  },
+  "3da53cdf856757d9ec7df0be86bc23b2c7d67a019b490f8f64317d4d9b77cac8": {
+    "mod_ids": [
+      "badoptimizations"
+    ],
+    "version": "2.4.1"
+  },
+  "403b23457288c624a55feb90d5e813c88c23a611bc42cda397c4bfac94b4c3a3": {
+    "mod_ids": [
+      "necronomicon"
+    ],
+    "version": "1.6.0"
+  },
+  "403e4e5a298393f9febc95c0cbe66b90cfabc531f48dcdb9bc618d1465f6ecac": {
+    "mod_ids": [
+      "ysns"
+    ],
+    "version": "2.0.2"
+  },
+  "43ccfd91c1a24d1b3c9d3ccf2dd6a86e9f0c2ba442b111a2238fbff3cf88af11": {
+    "mod_ids": [
+      "attributefix"
+    ],
+    "version": "21.0.5"
+  },
+  "446da8c469a5cea8fc10df652156f53bbd8c210cd8e044502e601315fc055a25": {
+    "mod_ids": [
+      "sophisticatedbackpacks"
+    ],
+    "version": "3.24.29.1588"
+  },
+  "447dd543e178a9454ccf3bf0d9d7bd7957b1af6da9d74f2cd3d9b5fbe8548e98": {
+    "mod_ids": [
+      "presencefootsteps"
+    ],
+    "version": "1.20.1-1.9.1-beta.1"
+  },
+  "452350f5484a72a249ca0cf7710ced00c097b106c3d2bb1c88cca719eca8d4b6": {
+    "mod_ids": [
+      "insanelib"
+    ],
+    "version": "1.23.4.3"
+  },
+  "46ee59799b38da7b87b734e4f6f11be886a15cab51cbf78614bb50f9e43b3278": {
+    "mod_ids": [
+      "moonlight"
+    ],
+    "version": "1.20-2.16.28"
+  },
+  "4a651e1d07316fa260e717064668e18ecb742450084523e679adb1e7c36ac21c": {
+    "mod_ids": [
+      "resistance_balancer"
+    ],
+    "version": "1.0.0"
+  },
+  "4f5104f7d29e1d065364d2483885f3751da2bef09a734cead2fce81c82c46586": {
+    "mod_ids": [
+      "zombieawareness"
+    ],
+    "version": "1.20.1-1.13.1"
+  },
+  "4f641e4e204315a55b3f5a33e3039076ba08c95b68ac9280ea0081fb27470c13": {
+    "mod_ids": [
+      "packetfixer"
+    ],
+    "version": "3.3.1"
+  },
+  "4fbc312eeaa6cd4d5dc38628f1fe9e0548308cc1795370639dba43351f5c5e09": {
+    "mod_ids": [
+      "taczammoquery"
+    ],
+    "version": "1.20.1-1.0.0"
+  },
+  "516308a93824119f6a1ebc75425aa21ee8f8de0c331942793a054ba6d9c24944": {
+    "mod_ids": [
+      "controlling"
+    ],
+    "version": "12.0.2"
+  },
+  "520a44fc8b7c97d75ef9051c0b1a095b49057ec253019fed76fdaab6cd61b7de": {
+    "mod_ids": [
+      "azurelib"
+    ],
+    "version": "3.1.3"
+  },
+  "5395fbe149a8e2f56e51fbfde69a2121cc3a2f76b5159b796069fe89d5a88a25": {
+    "mod_ids": [
+      "transparent"
+    ],
+    "version": "8.0.1+1.20.1"
+  },
+  "54207d488545db565838bad97db7978800f5171e02c4ab7741b9ee5cd8ab5001": {
+    "mod_ids": [
+      "chunksending"
+    ],
+    "version": "1.20.1-2.8"
+  },
+  "54a0a20da56ab1af2d0d7f5cf1133c059a7523485d567521084f822e81505dfb": {
+    "mod_ids": [
+      "cerbons_api"
+    ],
+    "version": "1.1.0"
+  },
+  "55042027ecfc50c62c178fc8766d2043a6d83bc6aa9b2f0b30eed65c33fc8aca": {
+    "mod_ids": [
+      "ftbquestsfreezefix"
+    ],
+    "version": "1.0.0"
+  },
+  "56c7ab87348a5292583aac787b6cf11b5193e77f02af1d17ea75a96f8640b3ce": {
+    "mod_ids": [
+      "citadel"
+    ],
+    "version": "2.6.3"
+  },
+  "576f78b5f78a5570e4233cc1b1f6d839695e370b626295d333fb431d3905c2d0": {
+    "mod_ids": [
+      "mr_sporeunderground_bunkerspawnercompat"
+    ],
+    "version": "2"
+  },
+  "58b28ad12bf2580709a490c5bff060be86105074115e4e96dab332aac8a2faf6": {
+    "mod_ids": [
+      "jerintegration"
+    ],
+    "version": "5.5.0"
+  },
+  "591fa317c4e462039dae01967bf370acb284d5118cf5839a33f1d01b6c0def3c": {
+    "mod_ids": [
+      "sound_physics_remastered"
+    ],
+    "version": "1.20.1-1.5.1"
+  },
+  "5a74294725232c665b908af6e25224d111550cf69d74613e415b9f48ff150d16": {
+    "mod_ids": [
+      "betterdeserttemples"
+    ],
+    "version": "1.20-Forge-3.0.3"
+  },
+  "5ba96a83d12c0e2eb3b22c0fa11262ff6d49ba8d2ebd03e1c59ab47ea7dcc2c6": {
+    "mod_ids": [
+      "regions_unexplored"
+    ],
+    "version": "0.5.6"
+  },
+  "5dc0fc5687c43ad9cec522ebb6eda9d9c84edc5b0c401721e91450b1ef57de5a": {
+    "mod_ids": [
+      "toofast"
+    ],
+    "version": "0.4.3.5"
+  },
+  "5e5af05aa082f5844c7b3ed0b3bd9374e160ae1914906f71d90c5656e4e80039": {
+    "mod_ids": [
+      "jei"
+    ],
+    "version": "15.20.0.129"
+  },
+  "6226500de5d240d44244d8f35b402148667cc37a75d63d0e55800e049c82905c": {
+    "mod_ids": [
+      "connectormod"
+    ],
+    "version": "1.0.0-beta.48+1.20.1"
+  },
+  "62f0229c45d5bafd9747d129f159818e513df411840744b1beb15e0c68f3b0ca": {
+    "mod_ids": [
+      "ftbquests"
+    ],
+    "version": "2001.4.18"
+  },
+  "65b590a441d14b94b609267e7bab531748acc9c59fb1c17d3789d540042fab24": {
+    "mod_ids": [
+      "clientcrafting"
+    ],
+    "version": "1.20.1-1.9"
+  },
+  "6632e7bcc58325098e85bcb755483de7cb3af92a5ea548f3b5c0162cbf0dc1dc": {
+    "mod_ids": [
+      "bettermineshafts"
+    ],
+    "version": "1.20-Forge-4.0.4"
+  },
+  "665f65f77cc36379a9ae11c09db5d9efa1ad4f8d017edc8f65903ff27cacdb1d": {
+    "mod_ids": [
+      "smartbrainlib"
+    ],
+    "version": "1.15"
+  },
+  "68ac8d4df915d7610eca62edc7ad33e9fe6e938701766739a34f71abfc9bd20d": {
+    "mod_ids": [
+      "cupboard"
+    ],
+    "version": "1.20.1-3.5"
+  },
+  "6a66c6a68ec09f8717cdbf06883394f0ee24d7cd826b7134a0f81839e8e720ae": {
+    "mod_ids": [],
+    "version": "4.12.0"
+  },
+  "6bfed17b65c3f488ab12f1ea73409011ca07e1f32f9f1e7b0745690a0b4c5a4a": {
+    "mod_ids": [
+      "monster_hunter_villager"
+    ],
+    "version": "1.2.1"
+  },
+  "6c27d16aa715ac6613a55fc463739e2c7b78279e4e4c4cede299e4a2d4a70f08": {
+    "mod_ids": [
+      "mousetweaks"
+    ],
+    "version": "2.25.1"
+  },
+  "6d91dd57bd388f6f99b6aed60f1590727c11955496e029d79fa7a07a94d33649": {
+    "mod_ids": [
+      "tradingpost"
+    ],
+    "version": "8.0.2"
+  },
+  "6fbb910c367dbce8e4fc7e5bf64b6edd4de980906ed00af8e47e4af843c0d9b0": {
+    "mod_ids": [
+      "create"
+    ],
+    "version": "6.0.8"
+  },
+  "71ca69345ef763903213e0b0db3c9c07d2a090ad311d1de66c31798a813a9d0e": {
+    "mod_ids": [
+      "txnilib"
+    ],
+    "version": "1.0.24"
+  },
+  "71ecffc7c33ae896d9299f392db11bd50027c2dcbd8b16593fa6b6a6a4018502": {
+    "mod_ids": [
+      "bcc"
+    ],
+    "version": "4.0.8"
+  },
+  "728c0a807742356887edf7d4f736b3870b7c84007ec9c495c27da1dc0b61078d": {
+    "mod_ids": [
+      "betterjungletemples"
+    ],
+    "version": "1.20-Forge-2.0.5"
+  },
+  "728e49e81a088291c75835130f59357fe772d77c1f2de91c63872579d5485f6c": {
+    "mod_ids": [
+      "yungsbridges"
+    ],
+    "version": "1.20-Forge-4.0.3"
+  },
+  "7794afb4559ad958c0b159907ca14e5ff681edd88423d2489c7ba53e904c7783": {
+    "mod_ids": [
+      "createdieselgenerators"
+    ],
+    "version": "1.20.1-1.3.9"
+  },
+  "7932d80b8cce7854d0c7b5a42a629a2d2237adb6faec004bf78e4e4920f5f2e0": {
+    "mod_ids": [
+      "betteradvancements"
+    ],
+    "version": "0.4.2.25"
+  },
+  "7980d4a0beed1dcd2c283cf65f3c93f6b0085833f3ac490014979c95f1dfaf67": {
+    "mod_ids": [
+      "bookshelf"
+    ],
+    "version": "20.2.15"
+  },
+  "7ac59d4a83c7841f46d1182b626f7b0d229b9159b8ec1a63d7a7dd40fc817adc": {
+    "mod_ids": [
+      "logbegone"
+    ],
+    "version": "1.0.8"
+  },
+  "7b8e945da294b745e6aed9f88f28e232a767e032d7c2b8137a8ef36421d9fb33": {
+    "mod_ids": [
+      "alltheleaks"
+    ],
+    "version": "1.1.1+1.20.1-forge"
+  },
+  "807095e7df50d25d400d07ed8bccca7ab12ea5a28cb8a99e077750ebbb8df765": {
+    "mod_ids": [
+      "elysium_api"
+    ],
+    "version": "1.1.3"
+  },
+  "80dd754b75c530768904e912ace11e0cf4deac7d1784b883dbeaead082469cd2": {
+    "mod_ids": [
+      "collective"
+    ],
+    "version": "8.13"
+  },
+  "81a03161e13942b255bf54e06b12b0f6f8d06f411f366aa8a8277171e9abbce8": {
+    "mod_ids": [
+      "wrapperlib"
+    ],
+    "version": "1.1.5"
+  },
+  "8347d07ee5bb0898ef32dc4161f065f36cb3c60dcc19cad164a58417af5ffee5": {
+    "mod_ids": [
+      "farsight_view"
+    ],
+    "version": "1.20.1-4.5"
+  },
+  "85d64d0f81f6eb6e1e2fa2a97a0aeabcea9e371498c3853b12c3697891e57f2c": {
+    "mod_ids": [
+      "incontrol"
+    ],
+    "version": "1.20-9.4.6"
+  },
+  "870944c83bf567f2b838c159632e825c44b9a30efe82934b349d165adc73d935": {
+    "mod_ids": [
+      "ash_api"
+    ],
+    "version": "3.0.2+1.20.1"
+  },
+  "88dc2701f90c04a4fa343be11ea0c21cbda1d675cba514f201946dcd8eae17ea": {
+    "mod_ids": [
+      "lootintegrations"
+    ],
+    "version": "1.20.1-4.7"
+  },
+  "8924a015f28348c806e6680addc2d5a8bcaf8439dd51ce48ce3b2f2b0e522407": {
+    "mod_ids": [
+      "epherolib"
+    ],
+    "version": "0.1.2"
+  },
+  "8ca29e5b9707fcad074c8419070ec78873f31460b7e5467062f881a8279aa535": {
+    "mod_ids": [
+      "longnbtkiller"
+    ],
+    "version": "1.0.0"
+  },
+  "8cc9b5b46e65affed0c38aa54da6870ec4e820364c654c4dd2bb70a94ba39c50": {
+    "mod_ids": [
+      "atlaslib"
+    ],
+    "version": "1.1.12"
+  },
+  "8d77c5fc8dc981c750a8e66d4665f055457f748f0ce49a303d9bc50347bdbf7c": {
+    "mod_ids": [
+      "corpse"
+    ],
+    "version": "1.20.1-1.0.23"
+  },
+  "8f80f3953fc988d8c6b4a88035441cad631fea87a413267526b64543890c02b0": {
+    "mod_ids": [
+      "entityculling"
+    ],
+    "version": "1.9.5"
+  },
+  "909d1941d4ef6e4b7336738ee31380d6e1117c3c22feb70b64fed47f1cba2b07": {
+    "mod_ids": [
+      "enchdesc"
+    ],
+    "version": "17.1.21"
+  },
+  "90c2d5093da73a2dbffcf3981f02303444fbbf8371184ca9103a4d438246f2ee": {
+    "mod_ids": [
+      "memorysettings"
+    ],
+    "version": "1.20.1-5.9"
+  },
+  "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691": {
+    "mod_ids": [
+      "playeranimator"
+    ],
+    "version": "1.0.2-rc1+1.20"
+  },
+  "91ad6b459e0c7a16a9f3dc90230248a696600ceec6646aa23263559b8648dbc3": {
+    "mod_ids": [
+      "iceberg"
+    ],
+    "version": "1.1.25"
+  },
+  "933e2a7e79c4594f965f7f7d00b1f28a98ec2a180ad8f9f90310a266fe5cf5d8": {
+    "mod_ids": [
+      "melody"
+    ],
+    "version": "1.0.2"
+  },
+  "93c24e4075c51da0866f3fc92322bdb60e590ac2cd78dce275460839c54c36f5": {
+    "mod_ids": [
+      "betterdungeons"
+    ],
+    "version": "1.20-Forge-4.0.4"
+  },
+  "9453dad47691d978420c2442dc191a3476c06ac964c01ceb1aa0da12cd63692c": {
+    "mod_ids": [
+      "difficult_spawners"
+    ],
+    "version": "1.1.0"
+  },
+  "97391792de6c404bf93d145cb213cdacb98cd0c0130cdb4012ba6dc63f51f3f5": {
+    "mod_ids": [
+      "hearths"
+    ],
+    "version": "1.0.5"
+  },
+  "9b140af437581d32e5ee17d20f8fe882000e6a34cba85c152ae5bccc9570cc03": {
+    "mod_ids": [
+      "fabric_api"
+    ],
+    "version": "0.92.6+1.11.14+1.20.1"
+  },
+  "9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54": {
+    "mod_ids": [
+      "ferritecore"
+    ],
+    "version": "6.0.1"
+  },
+  "9cc38ebb5e29b350222e337b7a5a2ba238c802230a89434ce00e90ee3026d056": {
+    "mod_ids": [
+      "patchouli"
+    ],
+    "version": "1.20.1-84.1-FORGE"
+  },
+  "9f6a4af984632c7a7a673907303c5d69bd3016634ed48b328aa30a24cd0c0416": {
+    "mod_ids": [
+      "noreportbutton"
+    ],
+    "version": "1.5.0"
+  },
+  "a05339dde22dbb188ee79f634c4737667a983474580208010cf14ea9a74a414d": {
+    "mod_ids": [
+      "immersivelanterns"
+    ],
+    "version": "1.0.6"
+  },
+  "a08b641e6cc1d4867e0878826ac4fb9e55b45907d0fa3429172ecad8cd678ce9": {
+    "mod_ids": [
+      "easyanvils"
+    ],
+    "version": "8.0.2"
+  },
+  "a1a331b431c2bc2a9fe9edf0011e0a672d5fc77defa2d4baed32ec556136caa1": {
+    "mod_ids": [
+      "deuf_refabricated"
+    ],
+    "version": "1.1.0"
+  },
+  "a20bb649f0b64d1fc0c8488c36b213887d0c54e87a8ee2c0588f617b12b2ce37": {
+    "mod_ids": [
+      "formationsoverworld"
+    ],
+    "version": "1.0.5"
+  },
+  "a7019442f1b07b1a4a875fe404d04d162905cc7fd42e0b3c843aefc7b39efc46": {
+    "mod_ids": [
+      "gpumemleakfix"
+    ],
+    "version": "1.20.1-1.8"
+  },
+  "ae135add526bfa94a92f05be11df045d1d808a84014262cd6d771bf92ff63643": {
+    "mod_ids": [
+      "immersivemessages"
+    ],
+    "version": "1.0.18"
+  },
+  "ae2dbe98dc4f036d86a66322c1d7b9fe2e4cad658037ed6ded2f2d0b6a76daf5": {
+    "mod_ids": [
+      "customitemattributes"
+    ],
+    "version": "2.0.0"
+  },
+  "aea6b2a1580029f376ee06025be6fe280cd1bcfa8b91199319d94e19528753f0": {
+    "mod_ids": [
+      "yungsmenutweaks"
+    ],
+    "version": "1.20.1-Forge-1.0.2"
+  },
+  "b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07": {
+    "mod_ids": [
+      "ftbteams"
+    ],
+    "version": "2001.3.2"
+  },
+  "b30b6a2b9d761a57a737624434bd096fa60c39c2b88bdd5c2eb18777bd893d06": {
+    "mod_ids": [
+      "entity_texture_features"
+    ],
+    "version": "7.0.9"
+  },
+  "b343d2068413d895deb45417f56d2c823fe07b173879c1b03575eebfc189011d": {
+    "mod_ids": [
+      "pickupnotifier"
+    ],
+    "version": "8.0.0"
+  },
+  "b42584e2672d6b5329959ec2b0f342395b19389fed0ee4d86ea71072f42f77a0": {
+    "mod_ids": [
+      "radium"
+    ],
+    "version": "0.12.4+git.26c9d8e"
+  },
+  "b44031f90b63dae5f050e05ed0f93cc7b87d7f8ed7e7199c2840a94807725c07": {
+    "mod_ids": [
+      "starterkit"
+    ],
+    "version": "7.4"
+  },
+  "b799668cbbc0903e885f5b638119d0221186e5dbfe812eaf391f86ab8a97bd42": {
+    "mod_ids": [
+      "yungscavebiomes"
+    ],
+    "version": "1.20.1-Forge-2.0.5"
+  },
+  "b84db403ae5ecfee0886ed00ecff221bfe01de2f39dad47b8d470516abdaac15": {
+    "mod_ids": [
+      "dimensionalsycnfixes"
+    ],
+    "version": "1.20.1-0.0.1"
+  },
+  "b8e0b42329c11739201d132bc99720e8205badc4ce862b30e4eec04b833e3419": {
+    "mod_ids": [
+      "almanac"
+    ],
+    "version": "1.0.2"
+  },
+  "b9b3606522e1242364773bcb5a68fa241699cfbebda23d9d976ac671b91e8e59": {
+    "mod_ids": [
+      "barteringstation"
+    ],
+    "version": "8.0.0"
+  },
+  "b9f9a25648f6abf3747c4f1e9c0a0438baac474c71ad5b0981a8613481982d58": {
+    "mod_ids": [
+      "underground_bunkers"
+    ],
+    "version": "1.0.5"
+  },
+  "ba1ddf0f61def8ea87e7757ebb45f1390e1da0f7ebce1aff299b0a169b045858": {
+    "mod_ids": [
+      "fancymenu"
+    ],
+    "version": "3.8.1"
+  },
+  "ba479aa1f3d34bbe425e965cc38e9ba959ad03fd9a7b6a69ddcc5c3bdfc9fb14": {
+    "mod_ids": [
+      "notenoughanimations"
+    ],
+    "version": "1.11.3"
+  },
+  "bb40e34ccaca18d5796fce6f8484931c9002ff07bb0b9a7223d48d12e75948d9": {
+    "mod_ids": [
+      "formationsnether"
+    ],
+    "version": "1.0.5"
+  },
+  "bc59446d8aff50924f805286927a1bda3df16c6f4e6f893865f410e581b62f1a": {
+    "mod_ids": [
+      "copycats"
+    ],
+    "version": "3.0.7+mc.1.20.1-forge"
+  },
+  "bea2640c4afeb5231362a756d886ca4f246c7951175c91348272b3ce5d483bae": {
+    "mod_ids": [
+      "betteroceanmonuments"
+    ],
+    "version": "1.20-Forge-3.0.4"
+  },
+  "c109016f46ca9bdae69976bf080bbf2e8e5968cb66c0a78845f8ca6af5dbbeb1": {
+    "mod_ids": [
+      "terrablender"
+    ],
+    "version": "3.0.1.10"
+  },
+  "c19a5a36c0e6cb3782cf7ca5b9648fb1bce5fc41fd737bed423a1f4971bccf75": {
+    "mod_ids": [
+      "lithostitched"
+    ],
+    "version": "1.4.11"
+  },
+  "c1a76e93886210574d3f298c0461241fb711e52ac22c7a04d3236840f29e6576": {
+    "mod_ids": [
+      "searchables"
+    ],
+    "version": "1.0.3"
+  },
+  "c277858a756fc813ace978e8b1a555682d6a387b95597ed84c21673b075693ef": {
+    "mod_ids": [
+      "mediumcore"
+    ],
+    "version": "1.0.0"
+  },
+  "c3085a8ab45025ff581dbdeba334514611b68d41995cb8685264a595029de969": {
+    "mod_ids": [
+      "boatbreakfix"
+    ],
+    "version": "1.0.2"
+  },
+  "c404b9e5cf8595427a72d4ca6ee5730289168762b463f169be3ae5dfe3727ded": {
+    "mod_ids": [
+      "resourcefulconfig"
+    ],
+    "version": "2.1.3"
+  },
+  "c6be3d9a62234d96d302369ac0a0ee238bdc0cf1b7f7280532d4365e9fabc09e": {
+    "mod_ids": [
+      "letmedespawn"
+    ],
+    "version": "1.5.0"
+  },
+  "c90b96f049d92825c4a103721988c80d72e5ad380d17be46a0f53e114874c478": {
+    "mod_ids": [
+      "quark"
+    ],
+    "version": "4.0-462"
+  },
+  "cb0301d2fd82b48eacbd65e841bedd2fd1523997f9e1b2ca7d54bab201634a56": {
+    "mod_ids": [
+      "cutthrough"
+    ],
+    "version": "8.0.2"
+  },
+  "cb7e71c87abb53d9bf66836ff3a9036dde261594e25ecbe3e140fe3153ce4358": {
+    "mod_ids": [
+      "fastpaintings"
+    ],
+    "version": "1.20-1.2.7"
+  },
+  "cbe63a0a1cb6ae8dbc0e29bb96d149a137cd4e714b295fa49d230994091d157f": {
+    "mod_ids": [
+      "polymorph"
+    ],
+    "version": "0.49.10+1.20.1"
+  },
+  "cd1786902a79434f8fd762d741019d9c8a79725fef7e30a89c153c934e1e6a9e": {
+    "mod_ids": [
+      "zeta"
+    ],
+    "version": "1.0-31"
+  },
+  "d5992a192fdcebf9000e4ab523f26558aebd90182a4267b788a5b20f70700ef3": {
+    "mod_ids": [
+      "crawlondemand"
+    ],
+    "version": "1.20-1.0.1"
+  },
+  "d7470921fc5ff988788d43409083f62478aecc91f4b81d7e6b63c80c933d4613": {
+    "mod_ids": [
+      "carryon"
+    ],
+    "version": "2.1.2.7"
+  },
+  "d7da29387d477adb67e100275f00917b2cb102737c1c11e2a8271ad96e1578d4": {
+    "mod_ids": [
+      "jeimultiblocks"
+    ],
+    "version": "1.0.6"
+  },
+  "d9ad4f456b6c36bac17a71cd12935fdccae69ca1e1fcd33857210758cb58e586": {
+    "mod_ids": [
+      "servercore"
+    ],
+    "version": "1.5.2+1.20.1"
+  },
+  "da781a31b2c8d8a845ed48c89b6463f1df3f2c655de10d8d4f5bed8123ff68a8": {
+    "mod_ids": [
+      "immediatelyfast"
+    ],
+    "version": "1.5.4+1.20.4"
+  },
+  "dd18dd9696d099137b170076676e8411e3d8385af15941f68472f21167266f1a": {
+    "mod_ids": [
+      "paxi"
+    ],
+    "version": "1.20-Forge-4.0"
+  },
+  "dea0c74c018ad8897920296fe659393cff3596143f82b62c731ebb0dab464b8f": {
+    "mod_ids": [
+      "yosby"
+    ],
+    "version": "1.0.0"
+  },
+  "dff5325abb58c0c8526dffb80e764188bde045fd02ca6ed5e2bb76f0897d46f4": {
+    "mod_ids": [
+      "sodiumdynamiclights"
+    ],
+    "version": "1.0.9"
+  },
+  "e1e9beeaf1385a42df43b4dca28af8e722ba4c83c8d9ff40823d1374a347fe77": {
+    "mod_ids": [
+      "bettermodsbutton"
+    ],
+    "version": "8.0.2"
+  },
+  "e46beecf46e7aed5012c74918599e39217142d8914aa0ccd7c1f2a5d441d078f": {
+    "mod_ids": [
+      "craterlib"
+    ],
+    "version": "3.0.1"
+  },
+  "e4f2b0d53a270601e3debd5dcc23ea769f051d30e02692e02a1eb013184505f6": {
+    "mod_ids": [
+      "fabric-language-kotlin"
+    ],
+    "version": "1.11.0+kotlin.2.0.0"
+  },
+  "e621c22e7107dada09298dffc04dc56144ac08e6e41e8b41c200dc939c662ac5": {
+    "mod_ids": [
+      "leavesbegone"
+    ],
+    "version": "8.0.0"
+  },
+  "e622af8d32c6a41904ceaa2da0174491c68b7acd3ec9888c47991dc9b6f591cc": {
+    "mod_ids": [
+      "lmft"
+    ],
+    "version": "1.0.4+1.20.1"
+  },
+  "e78686b92c3761ec26eb9d3c53efdd3d6ca77981cbd3723995e1163b7103ae0b": {
+    "mod_ids": [
+      "konkrete"
+    ],
+    "version": "1.8.0"
+  },
+  "e90b7e6166a8f2378a6923465e656cf0b42e6d0f4d4f21f511396edf36772d6e": {
+    "mod_ids": [
+      "sophisticatedcore"
+    ],
+    "version": "1.3.9.1537"
+  },
+  "e9e8a6e783c4952b935b3c39a4e33992e8804f572401811b814976e660733193": {
+    "mod_ids": [
+      "supressingtagz"
+    ],
+    "version": "1.0"
+  },
+  "e9f00f787a78a976b8493eafeee63ff08fadb31bcb0a1e938d7b940d17ac70ae": {
+    "mod_ids": [
+      "modernfix"
+    ],
+    "version": "5.26.2+mc1.20.1"
+  },
+  "eb0ff236212f83cfb04b39c72678282a1b964a5cfcb0cecb314e953f03347f14": {
+    "mod_ids": [
+      "recipeessentials"
+    ],
+    "version": "1.20.1-4.0"
+  },
+  "eba275ba9bb0cb5b542913c3138c6eeff6a752898266d63d125d185f26ac99ed": {
+    "mod_ids": [
+      "spark"
+    ],
+    "version": "1.10.53"
+  },
+  "ebeba25a3e74bb142d0a613e3655453ce07cbf8de2e43c99e8f6f38c93d75f92": {
+    "mod_ids": [
+      "spore"
+    ],
+    "version": "2.1.9"
+  },
+  "ee4bbbc1d97d0ea6be69971b20b17e84a383669819f2744c59ef504ce3bff71c": {
+    "mod_ids": [
+      "serverbrowser"
+    ],
+    "version": "1.3.3"
+  },
+  "f07a2db60d1e3dea51bd640fae23277df64239a09b45e919be0a47a31bec72c3": {
+    "mod_ids": [
+      "stonycliffs"
+    ],
+    "version": "1.1.2"
+  },
+  "f09335944fff8ca3ef37a40e0b125ffb6707759ede258c73f9ce9bac61bfbf96": {
+    "mod_ids": [
+      "ftblibrary"
+    ],
+    "version": "2001.2.12"
+  },
+  "f3077a9f817629b8e8929c1951042d1a1adc62d30b72adebd54d2b074a4faf4f": {
+    "mod_ids": [
+      "puzzleslib"
+    ],
+    "version": "8.1.33"
+  },
+  "f324356072fadf46f26f1cc5a29006d420cccff9baabcb48819cfdb0da5a39ee": {
+    "mod_ids": [
+      "taczxgunlightsaddon"
+    ],
+    "version": "1.0.7"
+  },
+  "f58c2a725336f263e94870347df116e0198d7a8c36a6f7bdf065c566b0248811": {
+    "mod_ids": [
+      "supplementaries"
+    ],
+    "version": "1.20-3.1.42"
+  },
+  "f6995b8c9824287df7dc65cdde8fe50badea509d2d6811d61ed3901404112aa9": {
+    "mod_ids": [
+      "lootintegrations_yungs"
+    ],
+    "version": "1"
+  },
+  "f8968454baec53f196404fc8b01b79bd9749da35c031575babe091f2a7241e88": {
+    "mod_ids": [
+      "redirected"
+    ],
+    "version": "1.0.0"
+  },
+  "f96c26e7ac9e2dade0aa04f71b9f8708a2b7af92b9cc691103ae32c62764e6ab": {
+    "mod_ids": [
+      "elytraslot"
+    ],
+    "version": "6.4.4+1.20.1"
+  },
+  "fb4fa22fdc88524c93ced408a4913283e4fc07349e9ebae3dd5ea9f7599e66f6": {
+    "mod_ids": [
+      "resourcepackoverrides"
+    ],
+    "version": "8.0.3"
+  },
+  "fbfa83da5a6f5717d34068af5283ebbb9f9a2474482bc818f588cd1bdbc11acd": {
+    "mod_ids": [
+      "connectivity"
+    ],
+    "version": "1.20.1-7.6"
+  },
+  "fcb7b312a010986a868a6645e4e395b2635383a2387297c7c134aa4250959e24": {
+    "mod_ids": [
+      "ftbfiltersystem"
+    ],
+    "version": "20.0.1"
+  },
+  "fdc7cdf075d4d32bbc96760be0695aee88d0e635eeab5da3e2e7777cb08135c3": {
+    "mod_ids": [
+      "structureessentials"
+    ],
+    "version": "1.20.1-4.8"
+  }
+}

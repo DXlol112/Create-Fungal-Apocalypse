@@ -1,20 +1,451 @@
 {
-  filename: "cfa_industry"
-  id: "CFAD0100000003EC"
-  order_index: 24
-  icon: "immersiveengineering:component_steel"
-  title: "{cfa.quest.industry.chapter}"
-  quests: [
+  "filename": "cfa_industry",
+  "id": "4FAD0100000003EC",
+  "order_index": 3,
+  "icon": "immersiveengineering:component_steel",
+  "title": "{cfa.quest.industry.chapter}",
+  "quests": [
     {
-      id: "CFAD010000000004"
-      icon: "immersiveengineering:component_steel"
-      title: "{cfa.quest.industry.title}"
-      description: ["{cfa.quest.industry.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000003"]
-      tasks: [{ id: "CFAD0100000007D4", type: "item", item: "immersiveengineering:component_steel" }]
-      rewards: [{ id: "CFAD010000000BBC", type: "xp", xp: 10 }]
+      "id": "3C35ED6E80311F5A",
+      "icon": "immersiveengineering:hammer",
+      "description": [
+        "{cfa.quest.industry.note.3c35ed6e80311f5a}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C918BBCE93754C6",
+          "item": "immersiveengineering:hammer"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C3DDACDAA0A77CD"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3C5370A0579ACE17",
+      "icon": "immersiveengineering:cokebrick",
+      "description": [
+        "{cfa.quest.industry.note.3c5370a0579ace17}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CF3D00DF75D2861",
+          "item": "immersiveengineering:cokebrick"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C35ED6E80311F5A"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3CAD9D23465A6B48",
+      "icon": "immersiveengineering:coal_coke",
+      "description": [
+        "{cfa.quest.industry.note.3cad9d23465a6b48}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C19633048513166",
+          "item": "immersiveengineering:coal_coke"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C5370A0579ACE17"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3C8FF860D0440ACD",
+      "icon": "immersiveengineering:blastbrick",
+      "description": [
+        "{cfa.quest.industry.note.3c8ff860d0440acd}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CAA9FC56115B966",
+          "item": "immersiveengineering:blastbrick"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CAD9D23465A6B48"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "3CABCD5F612F002B",
+      "icon": "immersiveengineering:ingot_steel",
+      "description": [
+        "{cfa.quest.industry.note.3cabcd5f612f002b}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C160081B87DA561",
+          "item": "immersiveengineering:ingot_steel"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C8FF860D0440ACD"
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "3C7ADBCA66082A64",
+      "icon": "immersiveengineering:wirecoil_copper",
+      "description": [
+        "{cfa.quest.industry.note.3c7adbca66082a64}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CC9EAC9219C505B",
+          "item": "immersiveengineering:wirecoil_copper"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CABCD5F612F002B"
+      ],
+      "x": 8,
+      "y": 2
+    },
+    {
+      "id": "3CDFEA062B0BF153",
+      "icon": "immersiveengineering:capacitor_lv",
+      "description": [
+        "{cfa.quest.industry.note.3cdfea062b0bf153}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C73FA37F345E02F",
+          "item": "immersiveengineering:capacitor_lv"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C7ADBCA66082A64"
+      ],
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": "3CA539E83B8714B3",
+      "icon": "immersiveengineering:light_engineering",
+      "description": [
+        "{cfa.quest.industry.note.3ca539e83b8714b3}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C618F00CBD661D7",
+          "item": "immersiveengineering:light_engineering"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CDFEA062B0BF153"
+      ],
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "3CB7BE68FAE045A5",
+      "icon": "immersiveengineering:connector_lv",
+      "description": [
+        "{cfa.quest.industry.note.3cb7be68fae045a5}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C324BA758EC19D4",
+          "item": "immersiveengineering:connector_lv"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CA539E83B8714B3"
+      ],
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "3CD669200D5A582A",
+      "icon": "immersiveengineering:treated_wood_horizontal",
+      "description": [
+        "{cfa.quest.industry.note.3cd669200d5a582a}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CBCF35282206D78",
+          "item": "immersiveengineering:treated_wood_horizontal"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CB7BE68FAE045A5"
+      ],
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "4FAD010000000004",
+      "icon": "immersiveengineering:component_steel",
+      "title": "{cfa.quest.industry.title}",
+      "description": [
+        "{cfa.quest.industry.desc}"
+      ],
+      "x": 0,
+      "y": 4,
+      "dependencies": [
+        "3CD669200D5A582A"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD0100000007D4",
+          "type": "item",
+          "item": "immersiveengineering:component_steel"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BBC",
+          "type": "xp",
+          "xp": 10
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3CDCD41ACD304C35",
+      "icon": "immersiveengineering:conveyor_basic",
+      "description": [
+        "{cfa.quest.industry.note.3cdcd41acd304c35}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CB8BE0DFC104C0C",
+          "item": "immersiveengineering:conveyor_basic"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C35ED6E80311F5A"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3CB478B4954B20BD",
+      "icon": "immersiveengineering:wirecutter",
+      "description": [
+        "{cfa.quest.industry.note.3cb478b4954b20bd}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C523D8254F7D782",
+          "item": "immersiveengineering:wirecutter"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C35ED6E80311F5A"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3C40C0ED29DEB435",
+      "icon": "immersiveengineering:component_electronic",
+      "description": [
+        "{cfa.quest.industry.note.3c40c0ed29deb435}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C61B185FC0C09F5",
+          "item": "immersiveengineering:component_electronic"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C35ED6E80311F5A"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3C600B8A105F6162",
+      "icon": "immersiveengineering:radiator",
+      "description": [
+        "{cfa.quest.industry.note.3c600b8a105f6162}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CC95A033F193577",
+          "item": "immersiveengineering:radiator"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C35ED6E80311F5A"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3C309C88D5FE60D6",
+      "icon": "immersiveengineering:capacitor_mv",
+      "description": [
+        "{cfa.quest.industry.note.3c309c88d5fe60d6}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C0B799FC99B81ED",
+          "item": "immersiveengineering:capacitor_mv"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C35ED6E80311F5A"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C9DE38C3703CA42",
+      "icon": "immersiveengineering:wirecoil_electrum",
+      "description": [
+        "{cfa.quest.industry.note.3c9de38c3703ca42}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C04AA295F3E5542",
+          "item": "immersiveengineering:wirecoil_electrum"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C35ED6E80311F5A"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3CC9B2BFCC6B9827",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.industry.brief}",
+      "description": [
+        "{cfa.quest.industry.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C1FA5E906E3E843",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C3DDACDAA0A77CD"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3CDEB5CBF2C9270C",
+      "icon": "immersiveengineering:heavy_engineering",
+      "title": "{cfa.quest.industry.finish}",
+      "description": [
+        "{cfa.quest.industry.handoff}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C78FDED122DD5CB",
+          "item": "immersiveengineering:heavy_engineering"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.final}",
+      "shape": "hexagon",
+      "dependencies": [
+        "3C35ED6E80311F5A",
+        "3C5370A0579ACE17",
+        "3CAD9D23465A6B48",
+        "3C8FF860D0440ACD",
+        "3CABCD5F612F002B",
+        "3C7ADBCA66082A64",
+        "3CDFEA062B0BF153",
+        "3CA539E83B8714B3",
+        "3CB7BE68FAE045A5",
+        "3CD669200D5A582A",
+        "4FAD010000000004"
+      ],
+      "x": 11,
+      "y": 2
+    },
+    {
+      "id": "3CDC7CC7CEDC130E",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.industry.guide.title}",
+      "description": [
+        "{cfa.quest.industry.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C88373B2F7B61BC",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C3DDACDAA0A77CD"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000001",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

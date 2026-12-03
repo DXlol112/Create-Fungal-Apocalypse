@@ -1,20 +1,293 @@
 {
-  filename: "cfa_sea_air"
-  id: "CFAD0100000003F2"
-  order_index: 30
-  icon: "vs_eureka:oak_ship_helm"
-  title: "{cfa.quest.sea_air.chapter}"
-  quests: [
+  "filename": "cfa_sea_air",
+  "id": "4FAD0100000003F2",
+  "order_index": 4,
+  "icon": "vs_eureka:oak_ship_helm",
+  "title": "{cfa.quest.sea_air.chapter}",
+  "quests": [
     {
-      id: "CFAD01000000000A"
-      icon: "vs_eureka:oak_ship_helm"
-      title: "{cfa.quest.sea_air.title}"
-      description: ["{cfa.quest.sea_air.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000009"]
-      tasks: [{ id: "CFAD0100000007DA", type: "item", item: "vs_eureka:oak_ship_helm" }]
-      rewards: [{ id: "CFAD010000000BC2", type: "xp", xp: 20 }]
+      "id": "3C826886B91628AA",
+      "icon": "vs_eureka:floater",
+      "description": [
+        "{cfa.quest.sea_air.note.3c826886b91628aa}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C2145B9D7250B6A",
+          "item": "vs_eureka:floater"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C2D738311953D13"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3C2A2833CFCDFF7D",
+      "icon": "vs_eureka:anchor",
+      "description": [
+        "{cfa.quest.sea_air.note.3c2a2833cfcdff7d}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C4132A43AB751BD",
+          "item": "vs_eureka:anchor"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C826886B91628AA"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3C54F921D82BAA6C",
+      "icon": "vs_eureka:engine",
+      "description": [
+        "{cfa.quest.sea_air.note.3c54f921d82baa6c}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C1210654AB0700A",
+          "item": "vs_eureka:engine"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C2A2833CFCDFF7D"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3CA659C5C81E2CBE",
+      "icon": "vs_eureka:balloon",
+      "description": [
+        "{cfa.quest.sea_air.note.3ca659c5c81e2cbe}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CF48755B52B93E7",
+          "item": "vs_eureka:balloon"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3C54F921D82BAA6C"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "4FAD01000000000A",
+      "icon": "vs_eureka:oak_ship_helm",
+      "title": "{cfa.quest.sea_air.title}",
+      "description": [
+        "{cfa.quest.sea_air.desc}"
+      ],
+      "x": 8,
+      "y": 0,
+      "dependencies": [
+        "3CA659C5C81E2CBE"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD0100000007DA",
+          "type": "item",
+          "item": "vs_eureka:oak_ship_helm"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BC2",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3CFF8B8DADB65BAE",
+      "icon": "vs_eureka:ballast",
+      "description": [
+        "{cfa.quest.sea_air.note.3cff8b8dadb65bae}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CBED59EACD7D2F1",
+          "item": "vs_eureka:ballast"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C826886B91628AA"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3CF175C7A1884B15",
+      "icon": "vs_clockwork:propeller_blade",
+      "description": [
+        "{cfa.quest.sea_air.note.3cf175c7a1884b15}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C8D0823E130DE8F",
+          "item": "vs_clockwork:propeller_blade"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C826886B91628AA"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3CF8731795676334",
+      "icon": "vs_clockwork:flap",
+      "description": [
+        "{cfa.quest.sea_air.note.3cf8731795676334}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA885E76F39C713",
+          "item": "vs_clockwork:flap"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C826886B91628AA"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3C31FB0DD659B0BD",
+      "icon": "vs_clockwork:alt_meter",
+      "description": [
+        "{cfa.quest.sea_air.note.3c31fb0dd659b0bd}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C8A616A032EE842",
+          "item": "vs_clockwork:alt_meter"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C826886B91628AA"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3CC6DA64C34CFE56",
+      "icon": "vs_clockwork:wing",
+      "description": [
+        "{cfa.quest.sea_air.note.3cc6da64c34cfe56}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C97A21A0E0EB75B",
+          "item": "vs_clockwork:wing"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C826886B91628AA"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3CCF989D2A718410",
+      "icon": "vs_clockwork:gyro",
+      "description": [
+        "{cfa.quest.sea_air.note.3ccf989d2a718410}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CCD3957FAD3991E",
+          "item": "vs_clockwork:gyro"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3C826886B91628AA"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3CE3D601865192AE",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.sea_air.brief}",
+      "description": [
+        "{cfa.quest.sea_air.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C150E6C7FECF4AD",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C2D738311953D13"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3C2296A027A13F0C",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.sea_air.guide.title}",
+      "description": [
+        "{cfa.quest.sea_air.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3CBCF426ACD82101",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3C2D738311953D13"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000002",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }

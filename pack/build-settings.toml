@@ -1,0 +1,7 @@
+[archive]
+compression_level = 6
+
+[logging]
+log_directory = "logs/build"
+progress_refresh_seconds = 0.5
+non_interactive_log_interval_seconds = 5

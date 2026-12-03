@@ -1,0 +1,9 @@
+maximumDiameter = 32
+baseStressImpact = 24.0
+scanOperationsPerTick = 32
+rpmSpeedMultiplier = 0.00625
+enableChunkLoading = false
+autoRestart = false
+excavateBlockEntities = false
+collectSourceFluidsOnly = true
+excavateStressMultiplier = 2.0

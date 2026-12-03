@@ -1,20 +1,293 @@
 {
-  filename: "cfa_tactics"
-  id: "CFAD0100000003EE"
-  order_index: 26
-  icon: "fracturepoint:steel_plate"
-  title: "{cfa.quest.tactics.chapter}"
-  quests: [
+  "filename": "cfa_tactics",
+  "id": "4FAD0100000003EE",
+  "order_index": 6,
+  "icon": "fracturepoint:steel_plate",
+  "title": "{cfa.quest.tactics.chapter}",
+  "quests": [
     {
-      id: "CFAD010000000006"
-      icon: "fracturepoint:steel_plate"
-      title: "{cfa.quest.tactics.title}"
-      description: ["{cfa.quest.tactics.desc}"]
-      x: 0.0d
-      y: 0.0d
-      dependencies: ["CFAD010000000005"]
-      tasks: [{ id: "CFAD0100000007D6", type: "item", item: "fracturepoint:steel_plate" }]
-      rewards: [{ id: "CFAD010000000BBE", type: "xp", xp: 20 }]
+      "id": "3CD339BEDE8E0957",
+      "icon": "fracturepoint:steel_blend",
+      "description": [
+        "{cfa.quest.tactics.note.3cd339bede8e0957}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C17F8F80B83BEE2",
+          "item": "fracturepoint:steel_blend"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CDEB5CBF2C9270C"
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "3CC9187B57F0AC5E",
+      "icon": "fracturepoint:industrial_press",
+      "description": [
+        "{cfa.quest.tactics.note.3cc9187b57f0ac5e}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C8E66810A7EA538",
+          "item": "fracturepoint:industrial_press"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CD339BEDE8E0957"
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "3CE402E51AB96ED7",
+      "icon": "fracturepoint:steel_plate_level_iii",
+      "description": [
+        "{cfa.quest.tactics.note.3ce402e51ab96ed7}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CF80AD26A991D51",
+          "item": "fracturepoint:steel_plate_level_iii"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CC9187B57F0AC5E"
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "3C9F12567146951E",
+      "icon": "minecraft:shield",
+      "description": [
+        "{cfa.quest.tactics.note.3c9f12567146951e}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CE0A7EC75B269F5",
+          "item": "minecraft:shield"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square",
+      "dependencies": [
+        "3CE402E51AB96ED7"
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "4FAD010000000006",
+      "icon": "fracturepoint:steel_plate",
+      "title": "{cfa.quest.tactics.title}",
+      "description": [
+        "{cfa.quest.tactics.desc}"
+      ],
+      "x": 8,
+      "y": 0,
+      "dependencies": [
+        "3C9F12567146951E"
+      ],
+      "tasks": [
+        {
+          "id": "4FAD0100000007D6",
+          "type": "item",
+          "item": "fracturepoint:steel_plate"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4FAD010000000BBE",
+          "type": "xp",
+          "xp": 20
+        }
+      ],
+      "subtitle": "{cfa.quest.type.main}",
+      "shape": "square"
+    },
+    {
+      "id": "3C51491A8120EDA4",
+      "icon": "fracturepoint:ceramic_plate_level_iv",
+      "description": [
+        "{cfa.quest.tactics.note.3c51491a8120eda4}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CA09E998DFB16B8",
+          "item": "fracturepoint:ceramic_plate_level_iv"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CD339BEDE8E0957"
+      ],
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "3CE22764C0069866",
+      "icon": "fracturepoint:polyethylene_plate_level_iii",
+      "description": [
+        "{cfa.quest.tactics.note.3ce22764c0069866}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CDA98EDCB022D02",
+          "item": "fracturepoint:polyethylene_plate_level_iii"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CD339BEDE8E0957"
+      ],
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "3C582512F409D447",
+      "icon": "minecraft:anvil",
+      "description": [
+        "{cfa.quest.tactics.note.3c582512f409d447}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3CC3E1BC69E3F102",
+          "item": "minecraft:anvil"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CD339BEDE8E0957"
+      ],
+      "x": 4,
+      "y": -3
+    },
+    {
+      "id": "3C83BC15A71B0E6E",
+      "icon": "minecraft:armor_stand",
+      "description": [
+        "{cfa.quest.tactics.note.3c83bc15a71b0e6e}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C77D3871D8AD542",
+          "item": "minecraft:armor_stand"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CD339BEDE8E0957"
+      ],
+      "x": 6,
+      "y": -3
+    },
+    {
+      "id": "3C75789723F05E85",
+      "icon": "minecraft:spyglass",
+      "description": [
+        "{cfa.quest.tactics.note.3c75789723f05e85}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C9A9B5DB7A91E85",
+          "item": "minecraft:spyglass"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CD339BEDE8E0957"
+      ],
+      "x": 8,
+      "y": -3
+    },
+    {
+      "id": "3C1FBC3819DC69E3",
+      "icon": "minecraft:leather_boots",
+      "description": [
+        "{cfa.quest.tactics.note.3c1fbc3819dc69e3}"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "id": "3C302F08A5C1D0C0",
+          "item": "minecraft:leather_boots"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.side}",
+      "shape": "circle",
+      "dependencies": [
+        "3CD339BEDE8E0957"
+      ],
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "3C403D7923B1F006",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.tactics.brief}",
+      "description": [
+        "{cfa.quest.tactics.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C8CCC6C9692FA76",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CDEB5CBF2C9270C"
+      ],
+      "x": -3,
+      "y": 0
+    },
+    {
+      "id": "3C30198F9BB28875",
+      "icon": "minecraft:book",
+      "title": "{cfa.quest.tactics.guide.title}",
+      "description": [
+        "{cfa.quest.tactics.guide.desc}"
+      ],
+      "tasks": [
+        {
+          "id": "3C5CB86BEB5FDE44",
+          "type": "checkmark"
+        }
+      ],
+      "subtitle": "{cfa.quest.type.info}",
+      "shape": "diamond",
+      "dependencies": [
+        "3CDEB5CBF2C9270C"
+      ],
+      "x": -3,
+      "y": 2
     }
-  ]
+  ],
+  "group": "0CFA010000000002",
+  "hide_quest_until_deps_complete": true,
+  "hide_quest_details_until_startable": true
 }
