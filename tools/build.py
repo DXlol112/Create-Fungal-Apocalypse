@@ -98,13 +98,24 @@ def build(lock, output, cache, settings):
     curse_client_filenames = {entry["filename"]: file.get("filename", entry["filename"])
                              for entry, file in curse_files.values() if entry["side"] != "server"}
 
-    logging.info("Проверка SHA-256 исходных пакетов и файлов профиля")
-    client_zip = fetch(base["client"], cache)
-    server_zip = fetch(base["server"], cache)
+    total = 2 + len(selected)
+    logging_settings = settings["logging"]
+    progress_interval = logging_settings["progress_refresh_seconds" if sys.stdout.isatty()
+                                         else "non_interactive_log_interval_seconds"]
+
+    def fetch_input(entry, index):
+        file = fetch(entry, cache, progress_interval=progress_interval)
+        logging.info("SHA-256 совпадает [%d/%d]: %s", index, total, file.name)
+        return file
+
+    logging.info("Проверка SHA-256 исходных пакетов и файлов профиля (всего файлов — %d)", total)
+    client_zip = fetch_input(base["client"], 1)
+    server_zip = fetch_input(base["server"], 2)
     manifest = client_manifest(client_zip, lock, curse_files)
     verify_manifest(manifest, read_json(ROOT / "manifest.json"))
-    files = {entry["filename"]: fetch(entry, cache) for entry in selected}
+    files = {entry["filename"]: fetch_input(entry, index) for index, entry in enumerate(selected, 3)}
     files[base["server"]["filename"]] = server_zip
+    logging.info("Проверка SHA-256 завершена")
 
     output.mkdir(parents=True, exist_ok=True)
     client = output / "client"

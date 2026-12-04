@@ -5,6 +5,7 @@ import hashlib
 import json
 import logging
 import shutil
+import time
 import urllib.parse
 import urllib.request
 import zipfile
@@ -51,18 +52,39 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def digest(path):
+def _progress_chunks(stream, action, name, interval):
+    logging.info("%s: %s", action, name)
+    size = 0
+    last = time.monotonic()
+    while chunk := stream.read1(1024 * 1024):
+        yield chunk
+        size += len(chunk)
+        now = time.monotonic()
+        if now - last >= interval:
+            logging.info("%s: %s (%.1f МиБ)", action, name, size / 2**20)
+            last = now
+
+
+def digest(path, *, progress_interval=None, name=None):
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        if progress_interval is None:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+        checksum = hashlib.sha256()
+        for chunk in _progress_chunks(stream, "Проверка SHA-256", name or path.name, progress_interval):
+            checksum.update(chunk)
+        return checksum.hexdigest()
 
 
-def fetch(entry, cache, downloads=None):
+def fetch(entry, cache, downloads=None, *, progress_interval=None):
     file = cache / entry["filename"]
     manual = downloads / file.name if downloads is not None else None
     if manual is not None and not manual.is_file():
         manual = None
-    if manual is None and file.is_file() and digest(file) == entry["sha256"]:
-        return file
+    if manual is None and file.is_file():
+        if digest(file, progress_interval=progress_interval) == entry["sha256"]:
+            return file
+        if progress_interval is not None:
+            logging.warning("SHA-256 файла в кеше не совпадает, файл будет загружен заново: %s", file.name)
     stream = NamedTemporaryFile(dir=cache, prefix=".cfa-download-", delete=False)
     partial = Path(stream.name)
     try:
@@ -74,9 +96,15 @@ def fetch(entry, cache, downloads=None):
                 check_download_url(entry["url"])
                 request = urllib.request.Request(entry["url"], headers={"User-Agent": "Create-Fungal-Apocalypse"})
                 opener = urllib.request.build_opener(OfficialRedirects())
+                if progress_interval is not None:
+                    logging.info("Подключение для загрузки: %s", file.name)
                 with opener.open(request, timeout=30) as response:
-                    shutil.copyfileobj(response, stream)
-        if digest(partial) != entry["sha256"]:
+                    if progress_interval is None:
+                        shutil.copyfileobj(response, stream)
+                    else:
+                        for chunk in _progress_chunks(response, "Загрузка", file.name, progress_interval):
+                            stream.write(chunk)
+        if digest(partial, progress_interval=progress_interval, name=file.name) != entry["sha256"]:
             src = manual or entry["url"]
             raise ValueError(f"SHA-256 не совпадает: {src}")
         partial.replace(file)
