@@ -165,6 +165,8 @@ def create(cfg, directory, world, kind):
         # Stage a consistent copy quickly. Compression and verification take place after save-on.
         with tempfile.TemporaryDirectory(prefix=".cfa-stage-", dir=directory) as tmp:
             stage = Path(tmp)
+            spark_temp = ROOT / "config/spark/tmp"
+
             def inventory(names):
                 entries = {}
                 for name in names:
@@ -174,6 +176,9 @@ def create(cfg, directory, world, kind):
                     if not root.exists():
                         continue
                     for src in root.rglob("*") if root.is_dir() else [root]:
+                        # The live Spark recorder updates its temporary JFR files during save-all.
+                        if src.is_relative_to(spark_temp):
+                            continue
                         if src.is_symlink():
                             raise ValueError(f"Символьная ссылка: {src}")
                         if src.is_file() and src.name != "session.lock":
