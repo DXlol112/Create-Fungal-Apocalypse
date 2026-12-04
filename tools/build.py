@@ -5,23 +5,23 @@ import csv
 import hashlib
 import json
 import logging
-import sys
-import tomllib
-import time
-from datetime import datetime
-from pathlib import Path, PurePosixPath
 import shutil
-from tempfile import TemporaryDirectory
+import sys
+import time
+import tomllib
 import urllib.request
 import zipfile
-import upstream
+from datetime import datetime
+from pathlib import Path, PurePosixPath
+from tempfile import TemporaryDirectory
+
 import registry_snapshot
-from publish_directory import publish
+import upstream
 from archive_pack import archive as write_archive
+from check_localization import check as check_localization
+from publish_directory import publish
 from validate_mods import validate
 from validate_quests import check as check_quests
-from check_localization import check as check_localization
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -156,9 +156,8 @@ def build(lock, output, cache, settings):
         upstream.clean(target)
         shutil.copytree(ROOT / "overrides", target, dirs_exist_ok=True)
     menu = overrides / "config" / "fancymenu" / "options.txt"
-    content = menu.read_text(encoding="utf-8")
-    menu.write_text(content.replace("custom_window_title = 'The Fungal Infection'",
-                                    "custom_window_title = 'Create: Fungal Apocalypse'"), encoding="utf-8")
+    menu.parent.mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / "pack/fancymenu-options.txt", menu)
     shutil.copyfile(overrides / "config/yosby/options.txt", overrides / "options.txt")
 
     def install(entry, base_path):
