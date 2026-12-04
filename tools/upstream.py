@@ -1,7 +1,6 @@
 """Apply scoped changes to the pinned upstream overrides before repository overrides."""
 import re
 import json
-from pathlib import Path
 import zipfile
 
 
@@ -30,7 +29,7 @@ def fix_pneumaticcraft_guide(jar, target):
     destination.write_text(json.dumps(book_entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def clean(target):
+def clean(target, client_options):
     config = target / "config"
     jei = config / "jei/jei-client.ini"
     if jei.exists():
@@ -42,7 +41,7 @@ def clean(target):
 
     options = config / "yosby/options.txt"
     if options.is_file():
-        defaults = json.loads((Path(__file__).resolve().parents[1] / "pack/client-options.json").read_text(encoding="utf-8"))
+        defaults = json.loads(client_options.read_text(encoding="utf-8"))
         lines = {}
         for line in options.read_text(encoding="utf-8").splitlines():
             key, _, value = line.partition(":")

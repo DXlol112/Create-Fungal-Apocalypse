@@ -12,9 +12,31 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from quest_snbt import loads
-from registry_snapshot import read
+from registry_snapshot import fingerprint, read
 from validate_mods import validate
 from validate_quests import check, read_book
+
+
+class RegistryFingerprintChecks(unittest.TestCase):
+    def test_tacz_fingerprint_uses_contents(self):
+        with tempfile.TemporaryDirectory() as temp:
+            instance = Path(temp)
+            archive = instance / "tacz/pack.zip"
+            archive.parent.mkdir()
+            with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as pack:
+                pack.writestr("a.json", "{}")
+                pack.writestr("pack.mcmeta", "{}")
+            original = fingerprint(instance)
+
+            with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as pack:
+                pack.writestr("pack.mcmeta", "{}")
+                pack.writestr("a.json", "{}")
+            self.assertEqual(fingerprint(instance), original)
+
+            with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as pack:
+                pack.writestr("pack.mcmeta", "{}")
+                pack.writestr("a.json", '{"changed": true}')
+            self.assertNotEqual(fingerprint(instance), original)
 
 
 class QuestChecks(unittest.TestCase):

@@ -3,7 +3,18 @@ import argparse
 import gzip
 import hashlib
 import json
+import zipfile
 from pathlib import Path
+
+
+def zip_contents_digest(path):
+    with zipfile.ZipFile(path) as archive:
+        records = []
+        for member in sorted(archive.infolist(), key=lambda entry: entry.filename):
+            if not member.is_dir():
+                with archive.open(member) as stream:
+                    records.append((member.filename, hashlib.file_digest(stream, "sha256").hexdigest()))
+    return hashlib.sha256(json.dumps(records, separators=(",", ":")).encode()).hexdigest()
 
 
 def fingerprint(instance):
@@ -11,21 +22,24 @@ def fingerprint(instance):
                 "kubejs/data/**/*", "config/paxi/datapacks/**/*", "tacz/*.zip")
     entries = []
     for pattern in patterns:
-        for path in sorted(instance.glob(pattern)):
+        for path in sorted(instance.glob(pattern), key=lambda path: path.relative_to(instance).as_posix().lower()):
             if not path.is_file() or path.suffix == ".jar" and path.name in {
                     "cfa-validator-1.0.0.jar", "cfa-profile-1.0.0.jar"}:
                 continue
-            with path.open("rb") as stream:
-                name = path.relative_to(instance).as_posix()
-                if path.suffix in {".js", ".json", ".mcmeta", ".mcfunction"}:
-                    checksum = hashlib.sha256(stream.read().replace(b"\r\n", b"\n")).hexdigest()
-                else:
+            name = path.relative_to(instance).as_posix()
+            if path.suffix == ".zip":
+                # The local BgyAg build uses the host ZIP implementation.
+                checksum = zip_contents_digest(path)
+            elif path.suffix in {".js", ".json", ".mcmeta", ".mcfunction"}:
+                checksum = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            else:
+                with path.open("rb") as stream:
                     checksum = hashlib.file_digest(stream, "sha256").hexdigest()
-                # KubeJS creates its bundled Hello World on the first launch.
-                if (name, checksum) == ("kubejs/startup_scripts/example.js",
-                        "395c96d3ddd178821db851f387e91560e606ea752177f66d2016f12bd0542b8f"):
-                    continue
-                entries.append((name, checksum))
+            # KubeJS creates its bundled Hello World on the first launch.
+            if (name, checksum) == ("kubejs/startup_scripts/example.js",
+                    "395c96d3ddd178821db851f387e91560e606ea752177f66d2016f12bd0542b8f"):
+                continue
+            entries.append((name, checksum))
     return hashlib.sha256(json.dumps(entries, separators=(",", ":")).encode()).hexdigest()
 
 

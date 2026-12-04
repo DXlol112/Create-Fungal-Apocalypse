@@ -18,6 +18,12 @@
 
 Импортируйте `Create-Fungal-Apocalypse-client.zip` в Prism Launcher, выберите Java 17 и выделите 8–12 ГБ ОЗУ. [Установка и обновление клиента](docs/BUILD.md#клиент)
 
-### Arch Linux
+### Установка сервера на Linux
 
-Распакуйте серверный ZIP и установите Forge 47.4.28 командой `java -jar forge-1.20.1-47.4.28-installer.jar --installServer`. После подготовки Java 17, tmux, flock, Python и `eula.txt` выполните `bash manage.sh start` в каталоге сервера. [Установка выделенного сервера](docs/BUILD.md#выделенный-сервер)
+Скачайте `CFA-Server-Setup.zip` и выполните команду из каталога, куда его скачали. Из другого каталога укажите путь к архиву.
+
+```bash
+python3 CFA-Server-Setup.zip --output ~/create-fungal-apocalypse
+```
+
+Нужны Python 3.11+, Java 17, Bash, `tmux` и `flock`. В запросе Minecraft EULA введите `r`, чтобы получить ссылку на соглашение, `y`, чтобы принять его и продолжить, или `n`, чтобы отменить установку. Установщик подготовит Forge, запишет согласие в `eula.txt` и выведет команду запуска. [Требования, кеш и первый запуск](docs/BUILD.md#выделенный-сервер)

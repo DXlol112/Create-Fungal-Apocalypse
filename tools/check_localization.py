@@ -12,7 +12,7 @@ def placeholders(text):
     return Counter(re.findall(r"%(?:\d+\$)?[sdf]|%[.]\d+f", text))
 
 
-def check(instance):
+def check(instance, *, cfa_texts_only=False):
     assets = instance / "kubejs/assets"
     langs = {lang: json.loads((assets / f"cfa/lang/{lang}.json").read_text(encoding="utf-8"))
              for lang in ("ru_ru", "en_us")}
@@ -39,14 +39,21 @@ def check(instance):
             for entry in value:
                 visit(entry)
 
-    for path in (instance / "config/ftbquests/quests").rglob("*.snbt"):
+    quests = instance / "config/ftbquests/quests"
+    paths = (quests / "chapters").glob("cfa_*.snbt") if cfa_texts_only else quests.rglob("*.snbt")
+    for path in paths:
         visit(loads(path.read_text(encoding="utf-8")))
+    if cfa_texts_only:
+        groups = loads((quests / "chapter_groups.snbt").read_text(encoding="utf-8"))
+        visit([group for group in groups["chapter_groups"] if group["id"].startswith("0CFA")])
     book = assets / "cfa/patchouli_books/field_manual"
     for p in (book / "en_us").rglob("*.json"):
         relative = p.relative_to(book / "en_us")
         pair = [json.loads((book / lang / relative).read_text(encoding="utf-8")) for lang in langs]
         if pair[0].keys() != pair[1].keys() or len(pair[0].get("pages", [])) != len(pair[1].get("pages", [])):
             raise ValueError(f"Структура перевода книги: {relative}")
+    if cfa_texts_only:
+        return len(en)
     for jar in (instance / "mods").glob("*.jar"):
         if not jar.name.startswith(("ftb-", "create_quarry-", "vfl_")):
             continue
@@ -69,5 +76,6 @@ def check(instance):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--instance", type=Path, default=Path("."))
+    parser.add_argument("--cfa-texts-only", action="store_true")
     args = parser.parse_args()
-    print(f"CFA: {check(args.instance)} пар перевода")
+    print(f"CFA: {check(args.instance, cfa_texts_only=args.cfa_texts_only)} пар перевода")

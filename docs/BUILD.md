@@ -32,13 +32,58 @@ python tools/build.py --output dist/dev
 
 ## Выделенный сервер
 
-Нужны Bash, Python 3.11+, Java 17, `tmux` и `flock` из `util-linux`. На Arch Linux установите `tmux` командой `sudo pacman -S tmux`, если его ещё нет. Команды управления выполняйте по SSH от пользователя, которому принадлежат файлы сервера.
+Нужны Linux, Python 3.11+, 64-битная Java 17, Bash 4.4+, `tmux`, `flock` из `util-linux` и обычные утилиты дистрибутива из GNU coreutils, grep и sed. У пользователя должны быть права записи в родительский каталог сервера и в кеш. Команды выполняйте от пользователя, которому будут принадлежать файлы сервера.
 
-1. Распакуйте серверный ZIP в новый каталог и перейдите в него. Для существующего сервера проекта рабочий каталог — `~/create-fungal-apocalypse`. Установите 64-битную Java 17 и выполните `java -jar forge-1.20.1-47.4.28-installer.jar --installServer`. [Установщик Forge](https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-installer.jar)
-2. Прочтите Minecraft EULA, создайте в каталоге сервера `eula.txt` со строкой `eula=true`, если принимаете условия, и запустите `bash manage.sh start`. Дождитесь строки `Done` в журнале игры и проверьте `logs/cfa-quest-validation.log`. [Управление сервером](#управление-сервером-через-tmux) · [Minecraft EULA](https://www.minecraft.net/en-us/eula)
-3. Выполните `bash manage.sh command function cfa:world_rules`, чтобы включить серверное значение темноты в новом мире. Проверьте `bash manage.sh command datapack list enabled` и наличие `cfa_bunkers` в журнале.
-4. В `server.properties` установлены 10 мест, дистанция отображения 8 и симуляции 5. По умолчанию Java получает `-Xms4G -Xmx10G`. Для частного сервера используйте белый список и добавьте игроков перед открытием доступа.
-5. Для ручной копии выполните `bash manage.sh backup`. Порядок восстановления описан в разделе [Резервные копии](#резервные-копии).
+```bash
+python3 CFA-Server-Setup.zip --output ~/create-fungal-apocalypse
+```
+
+Укажите путь к ZIP, если запускаете его из другого каталога. Установщик сверяет SHA-256 закреплённых файлов, запускает официальный установщик Forge 47.4.28 и проверяет результат через `bash manage.sh validate` и `bash manage.sh validate-quests`. Каталог сервера появляется после этих проверок. Если путь уже занят, выберите другой каталог. При установке Java выбирается так же, как при запуске через `manage.sh`. Например, для отдельной Java 17 задайте `JAVA_BIN=/opt/java17/bin/java`. [Закреплённый профиль](../pack/files.lock.json) · [Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
+
+Перед загрузкой файлов установщик спрашивает о принятии Minecraft EULA. Введите `r`, чтобы увидеть ссылку на действующее соглашение и вернуться к запросу. Ответ `y` подтверждает согласие, после чего при успешной установке появится `eula.txt` со строкой `eula=true`. Ответ `n` или закрытый ввод отменяет установку до создания каталога сервера, кеша и временных файлов. [Minecraft EULA](https://www.minecraft.net/en-us/eula)
+
+### Кеш и ручные загрузки
+
+Закреплённые ZIP, JAR и таблица сопоставления имён Minecraft хранятся в `~/.cache/cfa-server-setup` или в `$XDG_CACHE_HOME/cfa-server-setup`. Для установки в другой каталог повторите команду с новым `--output` и тем же кешем. Через `--cache` можно указать общий каталог, в том числе кеш локальной сборки. После заполнения кеша установку можно повторить без сети. Библиотеки и файлы Minecraft подаются официальному установщику Forge из проверенных загрузок.
+
+Если источник недоступен или SHA-256 не совпадает, установщик перечислит затронутые файлы, ссылки и контрольные суммы. Скачайте их с указанных страниц, сохраните под точными именами в папку `downloads` рядом с архивом и повторите исходную команду. Для отдельной папки задайте `--downloads`.
+
+```bash
+python3 CFA-Server-Setup.zip --output ~/create-fungal-apocalypse --downloads ~/cfa-downloads
+```
+
+Файл из `--downloads` проверяется первым. Если его нет, установщик проверяет кеш и при необходимости обращается к официальному источнику. Исправный файл из `--downloads` копируется в кеш. После ошибки можно повторить установку в тот же каталог назначения.
+
+### Первый запуск
+
+1. Проверьте `server.properties` и `user_jvm_args.txt`. По умолчанию установлены 10 мест, дистанция отображения 8, симуляции 5 и параметры памяти `-Xms4G -Xmx10G`. Для частного сервера настройте белый список.
+2. Перейдите в каталог сервера и выполните `bash manage.sh start`. Перед запуском команда проверит `eula.txt`, созданный установщиком после подтверждения. Дождитесь строки `Done` в `logs/latest.log` и проверьте `logs/cfa-quest-validation.log`.
+3. Для нового мира выполните `bash manage.sh command function cfa:world_rules`, чтобы применить серверное значение темноты. Проверьте через `bash manage.sh command datapack list enabled`, что загружен `cfa_bunkers`.
+
+Для установки из полного локального `Create-Fungal-Apocalypse-server.zip` распакуйте его в новый каталог и выполните там `java -jar /путь/к/forge-1.20.1-47.4.28-installer.jar --installServer` с Java 17. Прочтите Minecraft EULA и, если принимаете её условия, создайте в этом каталоге `eula.txt` со строкой `eula=true`. Затем перейдите к первому запуску. [Установщик Forge](https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-installer.jar) · [Minecraft EULA](https://www.minecraft.net/en-us/eula)
+
+### Сборка CFA-Server-Setup.zip
+
+Из корня репозитория выполните команду с Python 3.11+ и новым выходным каталогом.
+
+```text
+python tools/build.py --server-setup --output dist/server-setup
+```
+
+Результат находится в `dist/server-setup/CFA-Server-Setup.zip`. Состав задан в [явном списке файлов](../pack/server-setup-files.txt). Внутри находятся исходники и лицензия GPL-3.0 проекта, два служебных JAR CFA с исходниками, управляющие скрипты, метаданные профиля и собственные квесты, настройки и исправления CFA.
+
+| Файлы с неподтверждённым правом перепубликации | Роль при установке |
+|---|---|
+| `The_Fungal_Infection_Server_Pack_v2.1.0.zip` и серверные JAR, настройки и схемы внутри него | Установщик получает этот архив с CurseForge и распаковывает серверную основу. Перечень исходных модов есть в [base-mods.tsv](../pack/base-mods.tsv). |
+| `chapter_groups.snbt`, `data.snbt`, `bcc-common.toml`, главы `bsteves_base_guide_vol2.snbt`, `bunkers.snbt`, `calamities.snbt`, `dragon_associations_manual.snbt`, `eflesh_and_bones.snbt`, `quick_defenses.snbt`, `the_infection.snbt` | Из исходного архива берутся структура и тексты старой книги, группы и метаданные. Установщик добавляет группы CFA и обновляет параметры BCC. Ключи `cfa.archive.*` из двух словарей CFA исключены, поэтому у старых глав на сервере остаётся исходный английский текст. |
+| `ImmersiveBunkerItems.zip`, `alms_fungal_infection_ammo_crafting-1.20.1_1.0.0.zip`, `TBMG.jar` в `config/paxi/datapacks/` | Исходные данные бункеров, рецептов боеприпасов и других настроек Paxi распаковываются из серверного архива. |
+| `config/paxi/resourcepacks/TheFungalInfectionResources.zip` и ресурсы FancyMenu | Оформление исходного клиента. Профиль CFA исключает эти ресурсы при распаковке. |
+| `minor_structures.json` для `cfa_bunkers` | Правило спавна бункеров создаётся локально из закреплённого JAR Underground Bunkers с изменённой частотой. |
+| `bgy_ag_v1.0.0.zip` и остальные сторонние JAR из [files.lock.json](../pack/files.lock.json) | Обязательные дополнения загружаются с CurseForge или Modrinth. Баланс BgyAg применяется локально с сохранением лицензии пака. |
+| `forge-1.20.1-47.4.28-installer.jar` и файлы из `forge_dependencies` | Официальный установщик, его библиотеки, сервер Minecraft и таблица сопоставления имён загружаются с Forge и Mojang. |
+| `ru_ru.json` в пространствах имён `create_quarry`, `ftbchunks`, `ftbfiltersystem`, `ftblibrary`, `ftbquests`, `ftbteams` и `vfl` | Дополнительные переводы интерфейса для локальной сборки клиента. |
+
+[Исходный серверный архив на CurseForge](https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797168)
 
 ### Управление сервером через tmux
 
@@ -89,4 +134,4 @@ BACKUP_DIR=/путь/к/копиям bash manage.sh backup
 
 ### Обновление сервера
 
-Для обновления остановите старый сервер, сделайте [проверенную копию](#резервные-копии) и распакуйте новый сервер отдельно. Выполните `python tools/update_instance.py --side server --old OLD --prepared NEW --output RESULT`. Укажите отдельные каталоги. Скрипт переносит старый мир, параметры доступа и резервирования, проверяет итоговые моды и публикует новый каталог. Установите Forge в RESULT, если его библиотеки ещё не были в NEW. Ссылки на каталоги библиотек и нестандартные пути требуют отдельного переноса. Исходный сервер остаётся доступен для отката.
+Для обновления остановите старый сервер, сделайте [проверенную копию](#резервные-копии) и установите новый сервер через `CFA-Server-Setup.zip` в отдельный каталог. Можно также распаковать подготовленный локальный серверный ZIP отдельно. Из каталога подготовленного сервера выполните `python3 tools/update_instance.py --side server --old OLD --prepared NEW --output RESULT`. Укажите отдельные каталоги. Скрипт переносит старый мир, параметры доступа и резервирования, проверяет итоговые моды и публикует новый каталог. Установите Forge в RESULT, если его библиотеки ещё не были в NEW. Ссылки на каталоги библиотек и нестандартные пути требуют отдельного переноса. Исходный сервер остаётся доступен для отката.
