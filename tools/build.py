@@ -136,11 +136,20 @@ def build(lock, output, cache, settings):
 
     removed_ids = {row["project_id"] for row in lock["removed"]}
     removed_names = {row["filename"] for row in lock["removed"]}
-    curse_files = {entry["project_id"]: entry for entry in selected if
-                   entry["platform"] == "curseforge" and entry["target"] == "mods"}
+    curse_files = {}
+    for entry in selected:
+        if entry["target"] != "mods":
+            continue
+        file = entry.get("client_curseforge")
+        if file is None and entry["platform"] == "curseforge":
+            file = entry
+        if file is not None:
+            curse_files[file["project_id"]] = (entry, file)
+    curse_client_filenames = {entry["filename"]: file.get("filename", entry["filename"])
+                             for entry, file in curse_files.values() if entry["side"] != "server"}
     reused = [row for row in manifest["files"] if row["projectID"] not in removed_ids | curse_files.keys()]
-    reused.extend({"projectID": row["project_id"], "fileID": row["file_id"], "required": True}
-                  for row in curse_files.values())
+    reused.extend({"projectID": pid, "fileID": file["file_id"], "required": True}
+                  for pid, (entry, file) in curse_files.items() if entry["side"] != "server")
     manifest.update(name="Create: Fungal Apocalypse", author="DXlol112", version=lock["version"], files=reused)
     manifest["minecraft"]["modLoaders"][0]["id"] = f"forge-{lock['forge']}"
 
@@ -155,9 +164,14 @@ def build(lock, output, cache, settings):
     for target in (overrides, server):
         upstream.clean(target)
         shutil.copytree(ROOT / "overrides", target, dirs_exist_ok=True)
-    menu = overrides / "config" / "fancymenu" / "options.txt"
-    menu.parent.mkdir(exist_ok=True)
-    shutil.copyfile(ROOT / "pack/fancymenu-options.txt", menu)
+    branding = ROOT / "pack" / "branding"
+    menu = overrides / "config" / "fancymenu"
+    window_icons = menu / "assets" / "icons"
+    window_icons.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "pack/fancymenu-options.txt", menu / "options.txt")
+    shutil.copyfile(branding / "icon.png", overrides / "icon.png")
+    for name in ("icon-16.png", "icon-32.png", "icon.icns"):
+        shutil.copyfile(branding / name, window_icons / name)
     shutil.copyfile(overrides / "config/yosby/options.txt", overrides / "options.txt")
 
     def install(entry, base_path):
@@ -176,10 +190,8 @@ def build(lock, output, cache, settings):
             upstream.fix_pneumaticcraft_guide(files[entry["filename"]], overrides)
         if entry["side"] != "client":
             install(entry, server)
-        if entry["side"] != "server" and entry["project_id"] not in curse_files:
+        if entry["side"] != "server" and entry["filename"] not in curse_client_filenames:
             install(entry, overrides)
-        if entry["side"] == "server" and entry["project_id"] in curse_files:
-            manifest["files"] = [row for row in manifest["files"] if row["projectID"] != entry["project_id"]]
 
     for item in (ROOT / "server").iterdir():
         if item.is_file() and not item.name.startswith("."):
@@ -189,11 +201,12 @@ def build(lock, output, cache, settings):
     write_json(output / "medical-changes.json", medical_report)
     with (ROOT / "pack" / "base-mods.tsv").open(encoding="utf-8", newline="") as index:
         base_files = {int(row["projectID"]): row for row in csv.DictReader(index, delimiter="\t")}
-    client_files = [curse_files[row["projectID"]]["filename"] if row["projectID"] in curse_files
+    client_files = [curse_files[row["projectID"]][0]["filename"] if row["projectID"] in curse_files
                     else base_files[row["projectID"]]["filename"] for row in manifest["files"]]
     client_files.extend(item.name for item in (overrides / "mods").glob("*.jar"))
+    client_download_names = [curse_client_filenames.get(name, name) for name in client_files]
     server_files = [item.name for item in (server / "mods").glob("*.jar")]
-    for role, filenames in (("client", client_files), ("server", server_files)):
+    for role, filenames in (("client", client_download_names), ("server", server_files)):
         (output / f"{role}-files.txt").write_text("\n".join(sorted(filenames, key=str.casefold)) + "\n", encoding="utf-8")
     expected = read_json(ROOT / "pack/local-mods.json")
     base_metadata = read_json(ROOT / "pack/base-mod-metadata.json")
@@ -242,7 +255,8 @@ def build(lock, output, cache, settings):
     if expected_client != {n for n in client_files if n.endswith(".jar")}:
         raise ValueError("Состав клиентского экспорта расходится с обязательными модами")
     checksums = []
-    for instance, path, required in (("client", client, {"manifest.json", "overrides/options.txt"}),
+    for instance, path, required in (("client", client, {"manifest.json", "overrides/options.txt",
+                                                        "overrides/icon.png"}),
                                      ("server", server, {"manage.sh", "start.sh", "backup.sh"})):
         dest = output / f"Create-Fungal-Apocalypse-{instance}.zip"
         checksums.append(f"{write_archive(path, dest, required, settings)}  {dest.name}")
