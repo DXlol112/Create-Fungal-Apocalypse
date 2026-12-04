@@ -23,6 +23,30 @@ def excluded(path):
     return any(name.startswith(rule) if rule.endswith("/") else name == rule for rule in EXCLUDED)
 
 
+def without_xenon_darkness(config):
+    # Vulcan's flashlight needs the scene's ambient light to brighten unlit surfaces.
+    sections = re.split(rb"(?m)^(?=[ \t]*\[)", config)
+    for index, section in enumerate(sections):
+        if section.partition(b"\n")[0].strip() != b"[xenonextras.quality.darkness]":
+            continue
+        sections[index], count = re.subn(rb'(?m)^([ \t]*mode[ \t]*=[ \t]*)"[A-Z_]+"',
+                                         rb'\g<1>"OFF"', section)
+        if count == 1:
+            return b"".join(sections)
+        break
+    raise ValueError("Не найдено однозначное значение режима True Darkness в config/xenon++.toml")
+
+
+def patch_client_moon_phases(target, profile):
+    config = target / "config/vd-client.toml"
+    section = profile.read_text(encoding="utf-8").rstrip() + "\n\n"
+    updated, count = re.subn(r"(?ms)^\[moon_phase_darkness\]\n.*?(?=^\[|\Z)", section,
+                             config.read_text(encoding="utf-8"))
+    if count != 1:
+        raise ValueError(f"Не найдена однозначная секция фаз Луны: {config.name}")
+    config.write_text(updated, encoding="utf-8")
+
+
 def fix_pneumaticcraft_guide(jar, target):
     entry = "assets/pneumaticcraft/patchouli_books/book/en_us/entries/base_concepts/upgrades.json"
     with zipfile.ZipFile(jar) as archive:

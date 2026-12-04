@@ -43,6 +43,9 @@ def assemble_client(source, client, lock, selected, files, curse_client_filename
     unpack(source, client, {"overrides"}, {row["filename"] for row in lock["removed"]})
     overrides = client / "overrides"
     apply_overrides(ROOT, overrides, lock["version"])
+    xenon_config = overrides / "config/xenon++.toml"
+    xenon_config.write_bytes(upstream.without_xenon_darkness(xenon_config.read_bytes()))
+    upstream.patch_client_moon_phases(overrides, ROOT / "pack/client-moon-phases.toml")
     branding = ROOT / "pack" / "branding"
     menu = overrides / "config" / "fancymenu"
     window_icons = menu / "assets" / "icons"
