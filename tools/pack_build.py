@@ -18,11 +18,11 @@ from validate_quests import check as check_quests
 
 
 RUNTIME_TOOLS = (
-    "validate_mods.py", "validate_quests.py", "check_localization.py", "quest_snbt.py",
-    "update_instance.py", "registry_snapshot.py", "publish_directory.py",
+    "validate_mods.py", "validate_quests.py", "check_localization.py", "client_options.py", "quest_snbt.py",
+    "update_instance.py", "registry_snapshot.py", "publish_directory.py", "server_world.py",
 )
 SERVER_FILES = (
-    "backup.py", "backup.sh", "backup.toml", "manage.sh", "server.properties",
+    "backup.py", "backup.toml", "manage.sh", "server.properties",
     "start.sh", "user_jvm_args.txt",
 )
 DOWNLOAD_HOSTS = {
@@ -182,15 +182,14 @@ def base_inventory(root):
 def required_mods(root, lock, base_files, selected, curse_files):
     removed_ids = {row["project_id"] for row in lock["removed"]}
     expected = read_json(root / "pack/local-mods.json")
-    base_metadata = read_json(root / "pack/base-mod-metadata.json")
     for pid, row in base_files.items():
         if pid in removed_ids | curse_files.keys() or not row["filename"].endswith(".jar"):
             continue
         sides = ["client"]
         if row["present_on_server"] == "yes":
             sides.append("server")
-        expected.append(dict(**base_metadata[row["sha256"]], filename=row["filename"], sha256=row["sha256"],
-                             source=row["source"], name=row["project"], sides=sides,
+        expected.append(dict(mod_ids=json.loads(row["mod_ids"]), version=row["version"], filename=row["filename"],
+                             sha256=row["sha256"], source=row["source"], name=row["project"], sides=sides,
                              dependencies=row["required_jar_dependencies"]))
     for row in selected:
         if row["target"] == "mods":
@@ -201,9 +200,11 @@ def required_mods(root, lock, base_files, selected, curse_files):
                                                 if pid in removed_ids])
 
 
-def apply_overrides(root, target):
+def apply_overrides(root, target, version):
     upstream.clean(target, root / "pack/client-options.json")
     shutil.copytree(root / "overrides", target, dirs_exist_ok=True)
+    upstream.patch_bcc(target, version)
+    upstream.assign_legacy_quest_groups(target)
 
 
 def install_addition(root, entry, source, target, medical_report):
@@ -219,11 +220,12 @@ def assemble_server(root, lock, target, files, additions, medical_report):
     target.mkdir()
     unpack(files[lock["base"]["server"]["filename"]], target, {"config", "defaultconfigs", "mods", "schematics"},
            {row["filename"] for row in lock["removed"]})
-    apply_overrides(root, target)
+    apply_overrides(root, target, lock["version"])
     for entry in additions:
         if entry["side"] != "client":
             logging.info("Установка на сервер: %s", entry["filename"])
             install_addition(root, entry, files[entry["filename"]], target, medical_report)
+    upstream.write_bunker_datapack(root, target)
     for name in SERVER_FILES:
         (target / name).write_text((root / "server" / name).read_text(encoding="utf-8"),
                                    encoding="utf-8", newline="\n")

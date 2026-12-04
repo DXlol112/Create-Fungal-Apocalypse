@@ -1,7 +1,9 @@
 import copy
 from graphlib import CycleError
 import hashlib
+import json
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -11,8 +13,12 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from build_guard import publish_files
+from publish_directory import publish
 from quest_snbt import loads
 from registry_snapshot import fingerprint, read
+from server_world import read_world_name
+from update_instance import upgrade
 from validate_mods import validate
 from validate_quests import check, read_book
 
@@ -57,9 +63,22 @@ class QuestChecks(unittest.TestCase):
         self.assertTrue(report["registry_checked"])
 
     def test_missing_and_placeholder(self):
-        for bad in ["missing:thing", "ftbquests:missing_item", "minecraft:air", "#cfa:empty"]:
+        for bad in ["", "missing:thing", "ftbquests:missing_item", "minecraft:air", "#cfa:empty"]:
             with self.subTest(bad=bad):
                 self.rejects(lambda b: b["cfa_start"]["quests"][0]["tasks"][0].update(item=bad))
+
+    def test_missing_chapter(self):
+        chapters = self.book.copy()
+        del chapters["cfa_start"]
+        with patch("validate_quests.read_book", return_value=chapters), self.assertRaisesRegex(ValueError, "cfa_start"):
+            check(ROOT / "overrides", self.registry)
+
+    def test_legacy_chapter_group(self):
+        chapters = self.book.copy()
+        chapters["eflesh_and_bones"] = dict(chapters["eflesh_and_bones"], group="")
+        with patch("validate_quests.read_book", return_value=chapters):
+            with self.assertRaisesRegex(ValueError, "eflesh_and_bones"):
+                check(ROOT / "overrides", self.registry)
 
     def test_invalid_ftb_signed_id(self):
         self.rejects(lambda b: b["cfa_start"]["quests"][0].update(id="CFAD010000000001"))
@@ -91,6 +110,13 @@ class QuestChecks(unittest.TestCase):
 
 
 class ModChecks(unittest.TestCase):
+    def test_empty_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "mods").mkdir()
+            client_mod = {"sha256": "0" * 64, "sides": ["client"]}
+            self.assertTrue(validate(root, "server", {"mods": [client_mod], "excluded_hashes": []}))
+
     def test_integrity(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -112,6 +138,82 @@ class ModChecks(unittest.TestCase):
             self.assertTrue(validate(root, "server", manifest))
             jar.unlink()
             self.assertTrue(validate(root, "server", manifest))
+
+
+class ServerWorldChecks(unittest.TestCase):
+    def test_default_custom_and_overridden_world(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(read_world_name(root), "world")
+            properties = "level-name=initial\n# level-name=ignored\nlevel-name = custom world  \n"
+            (root / "server.properties").write_text(properties, encoding="utf-8")
+            self.assertEqual(read_world_name(root), "custom world")
+            self.assertEqual(read_world_name(root, override="backup world"), "backup world")
+            with self.assertRaises(ValueError):
+                read_world_name(root, override="../outside")
+
+
+class UpgradeChecks(unittest.TestCase):
+    def test_report_and_client_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            old, prepared, output = (root / name for name in ("old", "prepared", "output"))
+            (old / "mods").mkdir(parents=True)
+            (prepared / "mods").mkdir(parents=True)
+            shutil.copytree(ROOT / "overrides/config/ftbquests", prepared / "config/ftbquests")
+            config = prepared / "config/cfa"
+            config.mkdir()
+            shutil.copyfile(ROOT / "pack/quest-registry.json.gz", config / "quest-registry.json.gz")
+            (config / "quest-id-migration.json").write_text("{}", encoding="utf-8")
+            jar = prepared / "mods/example.jar"
+            with zipfile.ZipFile(jar, "w") as archive:
+                archive.writestr("payload", "example")
+            mod = {"filename": jar.name, "sha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "sides": ["client"]}
+            inventory = {"mods": [mod], "excluded_hashes": []}
+            (config / "required-mods.json").write_text(json.dumps(inventory), encoding="utf-8")
+            old_options = "lang:ru_ru\nkey_key.jump:key.keyboard.j\nkey_key.voice_chat:key.keyboard.v\n"
+            (old / "options.txt").write_text(old_options, encoding="utf-8")
+            (prepared / "options.txt").write_text("lang:en_us\nrenderDistance:8\n", encoding="utf-8")
+
+            report = dict(check(prepared), localization_keys=1)
+            report_path = config / "quest-validation.json"
+            report_path.write_text(json.dumps(dict(report, chapters=0)), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "chapters"):
+                upgrade(old, prepared, output, "client")
+            self.assertFalse(output.exists())
+
+            report_path.write_text(json.dumps(report), encoding="utf-8")
+            upgrade(old, prepared, output, "client")
+            self.assertEqual((output / "options.txt").read_text(encoding="utf-8"),
+                             "lang:ru_ru\nrenderDistance:8\nkey_key.jump:key.keyboard.j\n")
+            saved = (output / "config/cfa/quest-validation.json").read_text(encoding="utf-8")
+            self.assertEqual(json.loads(saved), report)
+
+
+class PublishChecks(unittest.TestCase):
+    def test_existing_empty_directory_is_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stage, destination = Path(tmp) / "stage", Path(tmp) / "destination"
+            stage.mkdir()
+            destination.mkdir()
+            (stage / "data").write_bytes(b"ready")
+            with self.assertRaises(FileExistsError):
+                publish(stage, destination)
+            self.assertEqual(list(destination.iterdir()), [])
+            publish(stage, Path(tmp) / "fresh")
+            self.assertEqual((Path(tmp) / "fresh/data").read_bytes(), b"ready")
+
+    def test_failed_jar_publication_restores_previous_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            stage, existing, missing = root / "stage", root / "first.jar", root / "missing/second.jar"
+            stage.mkdir()
+            existing.write_bytes(b"old")
+            (stage / existing.name).write_bytes(b"new")
+            (stage / missing.name).write_bytes(b"new")
+            with self.assertRaises(OSError):
+                publish_files(stage, (existing, missing))
+            self.assertEqual(existing.read_bytes(), b"old")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,6 @@
 """Install the pinned CFA server on Linux from an executable ZIP."""
 
 import argparse
-import ctypes
-import errno
 import hashlib
 import json
 import logging
@@ -79,43 +77,6 @@ def resolve_downloads(entries, cache, downloads, fetch):
     return files
 
 
-def apply_inherited_changes(server, lock):
-    # Keep upstream quest IDs and text. Add CFA groups to the downloaded book.
-    quests = server / "config/ftbquests/quests"
-    groups = quests / "chapter_groups.snbt"
-    anchor = "\tchapter_groups: [\n"
-    content = groups.read_text(encoding="utf-8")
-    if content.count(anchor) != 1:
-        raise ValueError(f"Не найдена исходная группа квестов: {groups.name}")
-    authored = ('\t\t{ id: "0CFA010000000001", title: "{cfa.group.main}" }\n'
-                '\t\t{ id: "0CFA010000000002", title: "{cfa.group.side}" }\n')
-    groups.write_text(content.replace(anchor, anchor + authored, 1), encoding="utf-8")
-    for name in ("bunkers", "the_infection"):
-        chapter = quests / "chapters" / f"{name}.snbt"
-        content = chapter.read_text(encoding="utf-8")
-        chapter.write_text(content.replace('\n\tgroup: ""\n', '\n\tgroup: "293A24E038372106"\n', 1),
-                           encoding="utf-8")
-
-    config = server / "config/bcc-common.toml"
-    content = config.read_text(encoding="utf-8")
-    content = re.sub(r'(?m)^([ \t]*modpackName[ \t]*=[ \t]*).+$',
-                     r'\g<1>"Create: Fungal Apocalypse"', content)
-    content = re.sub(r'(?m)^([ \t]*modpackVersion[ \t]*=[ \t]*).+$',
-                     lambda match: match[1] + json.dumps(lock["version"]), content)
-    config.write_text(content, encoding="utf-8")
-
-    # Modify the structure set locally using the one in the pinned mod JAR.
-    entry = "data/underground_bunkers/worldgen/structure_set/minor_structures.json"
-    with zipfile.ZipFile(server / "mods/UndergroundBunkers-1.0.5-1.20.x-forge.jar") as archive:
-        structures = json.loads(archive.read(entry))
-    placement = structures["placement"]
-    structures["placement"] = {"type": placement.pop("type"), **placement, "frequency": 0.5,
-                               "frequency_reduction_method": "default"}
-    destination = server / "config/paxi/datapacks/cfa_bunkers" / entry
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(structures, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
 def install_forge(java, server, lock, files, work):
     from pack_build import digest, write_json
 
@@ -153,21 +114,6 @@ def install_forge(java, server, lock, files, work):
             raise ValueError(f"Forge изменил файл с закреплённым SHA-256: {entry['filename']}")
 
 
-def publish_new(stage, output):
-    # Linux renameat2 with RENAME_NOREPLACE prevents replacing even an empty directory.
-    libc = ctypes.CDLL(None, use_errno=True)
-    rename = getattr(libc, "renameat2", None)
-    if rename is None:
-        raise OSError("Для безопасной публикации требуется Linux с поддержкой renameat2")
-    rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
-    rename.restype = ctypes.c_int
-    if rename(-100, os.fsencode(stage), -100, os.fsencode(output), 1):
-        code = ctypes.get_errno()
-        if code == errno.EEXIST:
-            raise FileExistsError(f"Каталог назначения уже существует: {output}")
-        raise OSError(code, os.strerror(code), str(output))
-
-
 def install(archive_path, output, cache, downloads):
     if os.path.lexists(output):
         raise FileExistsError(f"Каталог назначения уже существует: {output}")
@@ -180,6 +126,8 @@ def install(archive_path, output, cache, downloads):
 
     from pack_build import (assemble_server, base_inventory, checked_registry, curse_replacements, fetch,
                             prepare_validation, required_mods, select_additions)
+    from publish_directory import publish
+    from upstream import add_cfa_quest_groups
 
     with zipfile.ZipFile(archive_path) as bundle:
         lock = json.loads(bundle.read("pack/files.lock.json"))
@@ -201,14 +149,14 @@ def install(archive_path, output, cache, downloads):
             bundle.extractall(root)
         stage = work / "server"
         assemble_server(root, lock, stage, files, additions, {})
-        apply_inherited_changes(stage, lock)
+        add_cfa_quest_groups(stage)
         inventory = required_mods(root, lock, base_inventory(root), additions, curse_replacements(additions))
         prepare_validation(root, stage, inventory, checked_registry(root, stage), cfa_texts_only=True)
         install_forge(java, stage, lock, files, work)
         for action in ("validate", "validate-quests"):
             subprocess.run(["bash", "manage.sh", action], cwd=stage, check=True)
         (stage / "eula.txt").write_text("eula=true\n", encoding="ascii")
-        publish_new(stage, output)
+        publish(stage, output)
 
     print(f"Сервер установлен: {output}")
     java_env = f"JAVA_BIN={shlex.quote(java)} " if os.environ.get("JAVA_BIN") else ""

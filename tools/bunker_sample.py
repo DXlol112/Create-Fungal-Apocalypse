@@ -5,9 +5,7 @@ import json
 from pathlib import Path
 
 
-PLACEMENT = Path(__file__).resolve().parents[1] / (
-    "overrides/config/paxi/datapacks/cfa_bunkers/data/underground_bunkers/worldgen/structure_set/minor_structures.json"
-)
+ROOT = Path(__file__).resolve().parents[1]
 RANDOM_MULTIPLIER = 0x5DEECE66D
 RANDOM_MASK = (1 << 48) - 1
 
@@ -31,8 +29,7 @@ class WorldgenRandom:
                 return value
 
 
-def candidates(seed, radius):
-    placement = json.loads(PLACEMENT.read_text(encoding="utf-8"))["placement"]
+def candidates(seed, radius, placement):
     spacing = placement["spacing"]
     spread = spacing - placement["separation"]
     salt = placement["salt"]
@@ -52,10 +49,11 @@ def main():
     args = parser.parse_args()
     if args.radius < 1:
         parser.error("--radius must be positive")
+    placement = json.loads((ROOT / "pack/bunker-placement.json").read_text(encoding="utf-8"))
     print("seed,before,after,reduction_percent")
     for seed in args.seeds:
         before = (args.radius * 2) ** 2
-        after = sum(keep for _, _, keep in candidates(seed, args.radius))
+        after = sum(keep for _, _, keep in candidates(seed, args.radius, placement))
         print(f"{seed},{before},{after},{100 * (1 - after / before):.2f}")
 
 

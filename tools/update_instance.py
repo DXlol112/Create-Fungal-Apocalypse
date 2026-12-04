@@ -1,14 +1,17 @@
 """Stage an upgrade in a new directory from a separately prepared, validated instance."""
 import argparse
 import json
+import os
 import re
 from pathlib import Path
 import shutil
 import tempfile
+from client_options import read_options, without_voice_bindings, write_options
 from validate_mods import validate
-from validate_quests import check, read_book
+from validate_quests import check_saved_report, read_book
 from quest_snbt import loads
 from publish_directory import publish
+from server_world import read_world_name
 
 CLIENT_DATA = ("saves", "servers.dat", "servers.dat_old", "screenshots", "resourcepacks", "shaderpacks",
                "journeymap", "XaeroWaypoints", "XaeroWorldMap", "local", "patchouli_data.json",
@@ -28,17 +31,6 @@ def copy_path(src, dst):
     elif src.is_file():
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
-
-
-def settings(path):
-    if not path.is_file():
-        return {}
-    values = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        key, sep, value = line.partition(":")
-        if sep:
-            values[key] = value
-    return values
 
 
 def migrate_quest_data(old, stage, worlds):
@@ -72,11 +64,12 @@ def migrate_quest_data(old, stage, worlds):
 
 
 def upgrade(old, prepared, output, side):
-    roots = [p.resolve() for p in (old, prepared, output)]
+    output = output.absolute()
+    roots = [old.resolve(), prepared.resolve(), output.parent.resolve() / output.name]
     if any(a.is_relative_to(b) for i, a in enumerate(roots) for j, b in enumerate(roots) if i != j):
         raise ValueError("Исходный, подготовленный и новый профили должны находиться в отдельных каталогах")
     old, prepared, output = roots
-    if output.exists() or not (old / "mods").is_dir():
+    if os.path.lexists(output) or not (old / "mods").is_dir():
         raise ValueError("Нужны существующий профиль и новый каталог назначения")
     inventory = json.loads((prepared / "config/cfa/required-mods.json").read_text(encoding="utf-8"))
     errors = validate(prepared, side, inventory)
@@ -84,12 +77,7 @@ def upgrade(old, prepared, output, side):
         raise ValueError("\n".join(errors))
     paths = list(CLIENT_DATA if side == "client" else SERVER_DATA)
     if side == "server":
-        world = "world"
-        for line in (old / "server.properties").read_text(encoding="utf-8").splitlines():
-            if line.startswith("level-name="):
-                world = line.split("=", 1)[1]
-        if not world or Path(world).name != world or world in (".", "..") or any(c in world for c in "/\\:"):
-            raise ValueError("Некорректное имя мира")
+        world = read_world_name(old)
         paths.append(world)
         if (old / "backup.toml").is_file():
             import tomllib
@@ -108,15 +96,12 @@ def upgrade(old, prepared, output, side):
             if (old / relative).exists():
                 copy_path(old / relative, stage / relative)
         if side == "client":
-            values = settings(stage / "options.txt")
-            for key, value in settings(old / "options.txt").items():
-                if key.startswith("key_key.") and any(s in key for s in ("voice_chat", "voicechat", "push_to_talk", "mute_microphone", "whisper")):
-                    continue
-                values[key] = value
-            (stage / "options.txt").write_text("".join(f"{k}:{v}\n" for k,v in values.items()), encoding="utf-8")
+            options = read_options(stage / "options.txt")
+            options.update(without_voice_bindings(read_options(old / "options.txt")))
+            write_options(stage / "options.txt", options)
         worlds = (stage / "saves").glob("*") if side == "client" else [stage / world]
         migrate_quest_data(old, stage, worlds)
-        check(stage)
+        check_saved_report(stage)
         errors = validate(stage, side, inventory)
         if errors:
             raise ValueError("\n".join(errors))

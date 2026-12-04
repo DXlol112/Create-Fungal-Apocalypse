@@ -18,6 +18,12 @@ import tomllib
 import uuid
 import zipfile
 
+TOOLS = Path(__file__).resolve().parent / "tools"
+if not (TOOLS / "server_world.py").is_file():
+    TOOLS = TOOLS.parent.parent / "tools"
+sys.path.insert(0, str(TOOLS))
+from server_world import read_world_name
+
 ROOT = Path.cwd()
 CONFIG = ROOT / "backup.toml"
 FILES = ("config", "defaultconfigs", "kubejs", "tacz", "server.properties", "whitelist.json",
@@ -40,15 +46,7 @@ def settings():
 
 
 def world_name():
-    name = "world"
-    props = ROOT / "server.properties"
-    if props.exists():
-        for line in props.read_text(encoding="utf-8").splitlines():
-            if line.startswith("level-name="):
-                name = line.partition("=")[2].strip()
-    name = os.environ.get("WORLD_DIR", name)
-    if not name or Path(name).name != name or name in (".", "..") or any(c in name for c in "/\\:"):
-        raise ValueError("Некорректный каталог мира")
+    name = read_world_name(ROOT, override=os.environ.get("WORLD_DIR"))
     if name in FILES or name in {"mods", "tools", "logs", "libraries", "backup.toml"}:
         raise ValueError("Каталог мира совпадает со служебным каталогом")
     return name
@@ -281,8 +279,11 @@ def main():
     parser.add_argument("archive", nargs="?")
     parser.add_argument("--confirm", action="store_true")
     args = parser.parse_args()
-    cfg = settings()
+    action = args.action
     world = world_name()
+    if action == "start" and not (ROOT / world / "level.dat").is_file():
+        return
+    cfg = settings()
     directory = Path(os.environ.get("BACKUP_DIR", cfg["backup"]["directory"])).resolve()
     if directory == ROOT or any(directory.is_relative_to(ROOT / n) for n in (world, *FILES)):
         raise ValueError("Недопустимое расположение каталога резервных копий")
@@ -290,7 +291,6 @@ def main():
     (ROOT / "logs").mkdir(exist_ok=True)
     logging.basicConfig(filename=ROOT / "logs/cfa-backup.log", level=logging.INFO,
                         format="%(asctime)s %(levelname)s %(message)s")
-    action = args.action
     if action in KINDS:
         if action != "manual" and (not cfg["backup"]["enabled"] or (action in ("start", "stop", "restart")
                 and not cfg["backup"]["backup_on_" + action]) or (action == "pre-update" and not cfg["backup"]["backup_before_update"])):

@@ -62,9 +62,9 @@ overrides/kubejs/server_scripts/cfa_progression.js
 overrides/kubejs/server_scripts/cfa_quest_registry.js
 overrides/mods/cfa-profile-1.0.0.jar
 overrides/mods/cfa-validator-1.0.0.jar
-pack/base-mod-metadata.json
 pack/base-mods.tsv
 pack/bgyag-balance.json
+pack/bunker-placement.json
 pack/client-options.json
 pack/files.lock.json
 pack/local-mods.json
@@ -72,7 +72,6 @@ pack/quest-id-migration.json
 pack/quest-registry.json.gz
 pack/server-setup-files.txt
 server/backup.py
-server/backup.sh
 server/backup.toml
 server/manage.sh
 server/server.properties
@@ -80,6 +79,7 @@ server/start.sh
 server/user_jvm_args.txt
 tools/build_guard.py
 tools/check_localization.py
+tools/client_options.py
 tools/forge/resources/META-INF/mods.toml
 tools/forge/resources/cfa.client.mixins.json
 tools/forge/resources/pack.mcmeta
@@ -93,6 +93,7 @@ tools/publish_directory.py
 tools/quest_snbt.py
 tools/registry_snapshot.py
 tools/server_setup.py
+tools/server_world.py
 tools/update_instance.py
 tools/upstream.py
 tools/validate_mods.py
