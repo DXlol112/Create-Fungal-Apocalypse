@@ -1,0 +1,139 @@
+{
+  "filename": "cfa_end_sortie",
+  "id": "4CFA020500000000",
+  "group": "0CFA010000000003",
+  "order_index": 4,
+  "icon": "minecraft:chorus_flower",
+  "title": "{cfa.field.end_sortie.chapter}",
+  "hide_quest_until_deps_complete": true,
+  "quests": [
+    {
+      "id": "4CFA020500000001",
+      "title": "{cfa.field.end_sortie.storage.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.end_sortie.storage.goal}",
+        "",
+        "{cfa.field.end_sortie.storage.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "3C3DDACDAA0A77CD"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:ender_chest",
+          "count": 2,
+          "id": "4CFA020500000101"
+        }
+      ],
+      "x": 0,
+      "y": -1
+    },
+    {
+      "id": "2EB72E0DF95826B5",
+      "title": "{cfa.field.end_sortie.arrival.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.end_sortie.arrival.goal}",
+        "",
+        "{cfa.field.end_sortie.arrival.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "3C3DDACDAA0A77CD"
+      ],
+      "tasks": [
+        {
+          "type": "dimension",
+          "dimension": "minecraft:the_end",
+          "id": "41C7C4A95F936EB3"
+        }
+      ],
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "4CFA020500000003",
+      "title": "{cfa.field.end_sortie.sample.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.end_sortie.sample.goal}",
+        "",
+        "{cfa.field.end_sortie.sample.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "2EB72E0DF95826B5"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:chorus_flower",
+          "id": "4CFA020500000301"
+        },
+        {
+          "type": "item",
+          "item": "minecraft:end_stone",
+          "id": "4CFA020500000302"
+        }
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "4CFA020500000004",
+      "title": "{cfa.field.end_sortie.gateway.title}",
+      "subtitle": "{cfa.quest.type.side}",
+      "description": [
+        "{cfa.field.end_sortie.gateway.goal}",
+        "",
+        "{cfa.field.end_sortie.gateway.hint}"
+      ],
+      "shape": "diamond",
+      "dependencies": [
+        "2EB72E0DF95826B5"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:ender_pearl",
+          "count": 4,
+          "id": "4CFA020500000401"
+        },
+        {
+          "type": "item",
+          "item": "minecraft:cobblestone",
+          "count": 32,
+          "id": "4CFA020500000402"
+        }
+      ],
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "4CFA020500000005",
+      "title": "{cfa.field.end_sortie.manifest.title}",
+      "subtitle": "{cfa.quest.type.info}",
+      "description": [
+        "{cfa.field.end_sortie.manifest.goal}",
+        "",
+        "{cfa.field.end_sortie.manifest.hint}"
+      ],
+      "shape": "circle",
+      "dependencies": [
+        "4CFA020500000001",
+        "4CFA020500000003"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark",
+          "id": "4CFA020500000501"
+        }
+      ],
+      "x": 4,
+      "y": 0
+    }
+  ]
+}

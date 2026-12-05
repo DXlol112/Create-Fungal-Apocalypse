@@ -17,6 +17,8 @@ def check(instance, *, cfa_texts_only=False):
     langs = {lang: json.loads((assets / f"cfa/lang/{lang}.json").read_text(encoding="utf-8"))
              for lang in ("ru_ru", "en_us")}
     en, ru = langs["en_us"], langs["ru_ru"]
+    if any(key.startswith("cfa.archive.") for key in en.keys() | ru.keys()):
+        raise ValueError("В словаре CFA остались ключи исходной книги")
     if en.keys() != ru.keys():
         raise ValueError(f"Нет пары перевода: {en.keys() ^ ru.keys()}")
     for key in en:
@@ -40,12 +42,8 @@ def check(instance, *, cfa_texts_only=False):
                 visit(entry)
 
     quests = instance / "config/ftbquests/quests"
-    paths = (quests / "chapters").glob("cfa_*.snbt") if cfa_texts_only else quests.rglob("*.snbt")
-    for path in paths:
+    for path in quests.rglob("*.snbt"):
         visit(loads(path.read_text(encoding="utf-8")))
-    if cfa_texts_only:
-        groups = loads((quests / "chapter_groups.snbt").read_text(encoding="utf-8"))
-        visit([group for group in groups["chapter_groups"] if group["id"].startswith("0CFA")])
     book = assets / "cfa/patchouli_books/field_manual"
     for p in (book / "en_us").rglob("*.json"):
         relative = p.relative_to(book / "en_us")

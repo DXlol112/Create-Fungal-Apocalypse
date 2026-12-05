@@ -232,7 +232,6 @@ def apply_overrides(root, target, version):
     upstream.clean(target, root / "pack/client-options.json")
     shutil.copytree(root / "overrides", target, dirs_exist_ok=True)
     upstream.patch_bcc(target, version)
-    upstream.assign_legacy_quest_groups(target)
 
 
 def install_addition(root, entry, source, target, medical_report):

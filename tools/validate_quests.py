@@ -10,10 +10,12 @@ from quest_snbt import loads
 
 MAIN = "start mechanical mining industry digital atomic infection final".split()
 SIDE = "defense bunker_exploration medicine ground sea_air lighting tactics".split()
-SIDE_AFTER = dict(defense="industry", bunker_exploration="start", medicine="start", ground="mechanical",
-                  sea_air="mechanical", lighting="start", tactics="industry")
-LEGACY_QUEST_GROUP = "293A24E038372106"
-LEGACY_GROUP_CHAPTERS = ("bunkers", "eflesh_and_bones", "the_infection")
+FIELD = "perimeter bunker_logistics incident_drills signal_network end_sortie field_power containment".split()
+OPTIONAL_AFTER = dict(defense="industry", bunker_exploration="start", medicine="start", ground="mechanical",
+                      sea_air="mechanical", lighting="start", tactics="industry", perimeter="start",
+                      bunker_logistics="start", incident_drills="start", signal_network="mechanical",
+                      end_sortie="mining", field_power="industry", containment="industry")
+GROUPS = ("0CFA010000000001", "0CFA010000000002", "0CFA010000000003")
 
 
 def read_book(instance):
@@ -22,7 +24,7 @@ def read_book(instance):
 
 
 def validate_definitions(chapters, items, entities, outputs):
-    definitions = set()
+    definitions = set(GROUPS)
     quests = {}
     warnings = set()
     errors = []
@@ -30,9 +32,9 @@ def validate_definitions(chapters, items, entities, outputs):
     def register(obj, location):
         identifier = obj["id"]
         if (not re.fullmatch(r"[0-7][a-fA-F0-9]{15}", identifier) or int(identifier, 16) == 0
-                or identifier in definitions):
+                or identifier.upper() in definitions):
             errors.append(f"{location}: недействительный или повторный ID {identifier}")
-        definitions.add(identifier)
+        definitions.add(identifier.upper())
 
     def item(stack, location, *, required=False, practical=False):
         if not stack and not required:
@@ -78,15 +80,16 @@ def validate_definitions(chapters, items, entities, outputs):
 
 
 def validate_progression(chapters, quests):
-    missing = [f"cfa_{slug}" for slug in MAIN + SIDE if f"cfa_{slug}" not in chapters]
+    expected = {f"cfa_{slug}" for slug in MAIN + SIDE + FIELD}
+    missing = sorted(expected - chapters.keys())
     if missing:
         raise ValueError("Отсутствуют обязательные главы: " + ", ".join(missing))
+    unexpected = sorted(chapters.keys() - expected)
+    if unexpected:
+        raise ValueError("Неожиданные главы: " + ", ".join(unexpected))
 
     graph = {qid: q.get("dependencies", []) for qid, q in quests.items()}
     errors = []
-    for name in LEGACY_GROUP_CHAPTERS:
-        if name in chapters and chapters[name].get("group") != LEGACY_QUEST_GROUP:
-            errors.append(f"{name}: неверная группа исходной главы")
     for qid, deps in graph.items():
         for dep in deps:
             if dep not in quests:
@@ -98,12 +101,12 @@ def validate_progression(chapters, quests):
     optional = set()
     previous = None
     milestones = {}
-    for branch in [MAIN, SIDE]:
+    for branch, group_id in zip((MAIN, SIDE, FIELD), GROUPS):
         for idx, slug in enumerate(branch):
             name = "cfa_" + slug
             chapter = chapters[name]
-            if chapter.get("group") != ("0CFA010000000001" if branch == MAIN else "0CFA010000000002"):
-                errors.append(f"{name}: неверная группа")
+            if chapter.get("group") != group_id or chapter.get("filename") != name:
+                errors.append(f"{name}: неверная группа или имя файла")
             groups = {}
             for q in chapter["quests"]:
                 label = q.get("subtitle", "").removeprefix("{cfa.quest.type.").removesuffix("}")
@@ -134,7 +137,7 @@ def validate_progression(chapters, quests):
                 milestones[slug] = previous
             else:
                 local_ids = {q["id"] for q in chapter["quests"]}
-                entry = milestones.get(SIDE_AFTER[slug])
+                entry = milestones.get(OPTIONAL_AFTER[slug])
                 if entry is None:
                     errors.append(f"{name}: отсутствует итог основной главы")
                     continue
@@ -176,6 +179,10 @@ def check(instance, registry=None):
     if registry is None:
         registry = registry_snapshot.read(instance / "config/cfa/quest-registry.json.gz")
     chapters = read_book(instance)
+    group_file = instance / "config/ftbquests/quests/chapter_groups.snbt"
+    groups = loads(group_file.read_text(encoding="utf-8"))["chapter_groups"]
+    if tuple(group["id"] for group in groups) != GROUPS:
+        raise ValueError("Неверный состав или порядок групп книги заданий")
     items = set(registry["items"])
     entities = set(registry["entities"])
     outputs = {item for _, item in registry["recipes"]}

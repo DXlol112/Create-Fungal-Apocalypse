@@ -1,0 +1,122 @@
+{
+  "filename": "cfa_bunker_logistics",
+  "id": "4CFA020200000000",
+  "group": "0CFA010000000003",
+  "order_index": 1,
+  "icon": "minecraft:hopper",
+  "title": "{cfa.field.bunker_logistics.chapter}",
+  "hide_quest_until_deps_complete": true,
+  "quests": [
+    {
+      "id": "4CFA020200000001",
+      "title": "{cfa.field.bunker_logistics.markers.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.bunker_logistics.markers.goal}",
+        "",
+        "{cfa.field.bunker_logistics.markers.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:white_wool",
+          "count": 4,
+          "id": "4CFA020200000101"
+        },
+        {
+          "type": "item",
+          "item": "minecraft:red_wool",
+          "count": 4,
+          "id": "4CFA020200000102"
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "4CFA020200000002",
+      "title": "{cfa.field.bunker_logistics.reserve.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.bunker_logistics.reserve.goal}",
+        "",
+        "{cfa.field.bunker_logistics.reserve.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "4CFA020200000001"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:baked_potato",
+          "count": 8,
+          "id": "4CFA020200000201"
+        },
+        {
+          "type": "item",
+          "item": "minecraft:torch",
+          "count": 16,
+          "id": "4CFA020200000202"
+        }
+      ],
+      "x": 2,
+      "y": -1
+    },
+    {
+      "id": "4CFA020200000003",
+      "title": "{cfa.field.bunker_logistics.dropoff.title}",
+      "subtitle": "{cfa.quest.type.side}",
+      "description": [
+        "{cfa.field.bunker_logistics.dropoff.goal}",
+        "",
+        "{cfa.field.bunker_logistics.dropoff.hint}"
+      ],
+      "shape": "diamond",
+      "dependencies": [
+        "4CFA020200000001"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:hopper",
+          "id": "4CFA020200000301"
+        },
+        {
+          "type": "item",
+          "item": "minecraft:chest",
+          "count": 2,
+          "id": "4CFA020200000302"
+        }
+      ],
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "4CFA020200000004",
+      "title": "{cfa.field.bunker_logistics.handoff.title}",
+      "subtitle": "{cfa.quest.type.info}",
+      "description": [
+        "{cfa.field.bunker_logistics.handoff.goal}",
+        "",
+        "{cfa.field.bunker_logistics.handoff.hint}"
+      ],
+      "shape": "circle",
+      "dependencies": [
+        "4CFA020200000002"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark",
+          "id": "4CFA020200000401"
+        }
+      ],
+      "x": 4,
+      "y": 0
+    }
+  ]
+}

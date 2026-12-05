@@ -3,8 +3,6 @@ import json
 import re
 import zipfile
 from client_options import read_options, without_voice_bindings, write_options
-from quest_snbt import loads
-from validate_quests import LEGACY_GROUP_CHAPTERS, LEGACY_QUEST_GROUP
 
 
 BUNKER_JAR = "UndergroundBunkers-1.0.5-1.20.x-forge.jar"
@@ -15,6 +13,7 @@ EXCLUDED = (
     "config/voicechat/", "config/voicechat-client.toml", "config/bhmenu-client.toml",
     "config/fancy_hotbar.json5", "config/drippyloadingscreen/", "config/jei/world/",
     "config/fancymenu/", f"config/paxi/resourcepacks/{UPSTREAM_GUI_PACK}",
+    "config/ftbquests/quests/",
 )
 
 
@@ -87,32 +86,6 @@ def clean(target, client_options):
     if oculus.exists():
         oculus.write_text(re.sub(r"(?m)^enableShaders=.*$", "enableShaders=false",
                                  oculus.read_text(encoding="utf-8")), encoding="utf-8")
-
-
-def add_cfa_quest_groups(server):
-    # Keep upstream quest IDs and text. Add CFA groups to the downloaded book.
-    quests = server / "config/ftbquests/quests"
-    groups = quests / "chapter_groups.snbt"
-    anchor = "\tchapter_groups: [\n"
-    content = groups.read_text(encoding="utf-8")
-    if content.count(anchor) != 1:
-        raise ValueError(f"Не найдена исходная группа квестов: {groups.name}")
-    authored = ('\t\t{ id: "0CFA010000000001", title: "{cfa.group.main}" }\n'
-                '\t\t{ id: "0CFA010000000002", title: "{cfa.group.side}" }\n')
-    groups.write_text(content.replace(anchor, anchor + authored, 1), encoding="utf-8")
-
-
-def assign_legacy_quest_groups(instance):
-    chapters = instance / "config/ftbquests/quests/chapters"
-    for name in LEGACY_GROUP_CHAPTERS:
-        chapter = chapters / f"{name}.snbt"
-        content = chapter.read_text(encoding="utf-8")
-        if loads(content).get("group") == LEGACY_QUEST_GROUP:
-            continue
-        updated, count = re.subn(r'(?m)^([ \t]*group:[ \t]*)""$', rf'\g<1>"{LEGACY_QUEST_GROUP}"', content)
-        if count != 1:
-            raise ValueError(f"Не найдена исходная группа главы: {chapter.name}")
-        chapter.write_text(updated, encoding="utf-8")
 
 
 def patch_bcc(instance, version):

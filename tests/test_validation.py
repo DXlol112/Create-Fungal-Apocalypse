@@ -18,7 +18,8 @@ from publish_directory import publish
 from quest_snbt import loads
 from registry_snapshot import fingerprint, read
 from server_world import read_world_name
-from update_instance import upgrade
+from update_instance import migrate_quest_data, upgrade
+from upstream import excluded
 from validate_mods import validate
 from validate_quests import check, read_book
 
@@ -59,7 +60,7 @@ class QuestChecks(unittest.TestCase):
 
     def test_published_book(self):
         report = check(ROOT / "overrides", self.registry)
-        self.assertEqual(report["quests"], 303)
+        self.assertEqual(report["quests"], 285)
         self.assertTrue(report["registry_checked"])
 
     def test_missing_and_placeholder(self):
@@ -73,12 +74,20 @@ class QuestChecks(unittest.TestCase):
         with patch("validate_quests.read_book", return_value=chapters), self.assertRaisesRegex(ValueError, "cfa_start"):
             check(ROOT / "overrides", self.registry)
 
-    def test_legacy_chapter_group(self):
+    def test_unexpected_chapter(self):
         chapters = self.book.copy()
-        chapters["eflesh_and_bones"] = dict(chapters["eflesh_and_bones"], group="")
+        chapters["eflesh_and_bones"] = {"id": "1234567890ABCDEF", "quests": []}
         with patch("validate_quests.read_book", return_value=chapters):
             with self.assertRaisesRegex(ValueError, "eflesh_and_bones"):
                 check(ROOT / "overrides", self.registry)
+
+    def test_upstream_book_is_excluded_for_both_packages(self):
+        for prefix in ("", "overrides/"):
+            with self.subTest(prefix=prefix):
+                quests = prefix + "config/ftbquests/quests/"
+                for path in ("chapter_groups.snbt", "data.snbt", "chapters/bunkers.snbt"):
+                    self.assertTrue(excluded(quests + path))
+                self.assertFalse(excluded(prefix + "config/ftbquests/other.snbt"))
 
     def test_invalid_ftb_signed_id(self):
         self.rejects(lambda b: b["cfa_start"]["quests"][0].update(id="CFAD010000000001"))
@@ -154,6 +163,62 @@ class ServerWorldChecks(unittest.TestCase):
 
 
 class UpgradeChecks(unittest.TestCase):
+    def test_retired_quests_merge_progress_without_reopening_claimed_rewards(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = root / "config/cfa"
+            config.mkdir(parents=True)
+            shutil.copyfile(ROOT / "pack/quest-id-migration.json", config / "quest-id-migration.json")
+            world = root / "world"
+            team = world / "ftbquests/team.snbt"
+            team.parent.mkdir(parents=True)
+            team.write_text(
+                """{
+  name: "0BE9E80C4CADD6B1"
+  task_progress: {
+    "50A30911057D6E0B": 1L
+    "4FAD010000000836": 0L
+    "4CC32697A1F3EE5E": 1L
+    "3858EED9FD1509A8": 1L
+    "41C7C4A95F936EB3": 1L
+    "7C63A7EECF11F095": 1L
+  }
+  started: { "0BE9E80C4CADD6B1": 5L "4FAD010000000066": 7L }
+  completed: { "0BE9E80C4CADD6B1": 10L "4FAD010000000066": 15L "55276A1A00D635A4": 20L }
+  completion_count: { "0BE9E80C4CADD6B1": 1 "4FAD010000000066": 1 }
+  claimed_rewards: {
+    "00000000-0000-0000-0000-000000000001:4FAD010000000C1E": 21L
+    "00000000-0000-0000-0000-000000000002:27ADCB33865FFAED": 22L
+    "00000000-0000-0000-0000-000000000003:CFAD010000000C1E": 25L
+    "00000000-0000-0000-0000-000000000003:4FAD010000000C1E": 28L
+  }
+  player_data: {
+    "00000000-0000-0000-0000-000000000001": {
+      pinned_quests: ["0BE9E80C4CADD6B1", "4FAD010000000066"]
+    }
+  }
+}
+""", encoding="utf-8")
+
+            migrate_quest_data(root / "old", root, [world])
+            saved = team.read_text(encoding="utf-8")
+            result = loads(saved)
+            self.assertEqual(result["name"], "0BE9E80C4CADD6B1")
+            self.assertEqual(result["task_progress"], {"4FAD010000000836": 1, "3C603A09EDEC1434": 1,
+                                                       "3858EED9FD1509A8": 1, "41C7C4A95F936EB3": 1,
+                                                       "7C63A7EECF11F095": 1})
+            self.assertEqual(result["started"], {"4FAD010000000066": 5})
+            self.assertEqual(result["completed"], {"4FAD010000000066": 10, "3C5794C9B50DC4B3": 20})
+            self.assertEqual(result["completion_count"], {"4FAD010000000066": 1})
+            self.assertEqual(result["claimed_rewards"], {
+                "00000000-0000-0000-0000-000000000001:4FAD010000000C1E": 21,
+                "00000000-0000-0000-0000-000000000002:27ADCB33865FFAED": 22,
+                "00000000-0000-0000-0000-000000000003:4FAD010000000C1E": 25,
+            })
+            self.assertEqual(next(iter(result["player_data"].values()))["pinned_quests"], ["4FAD010000000066"])
+            migrate_quest_data(root / "old", root, [world])
+            self.assertEqual(team.read_text(encoding="utf-8"), saved)
+
     def test_report_and_client_settings(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

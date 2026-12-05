@@ -19,6 +19,11 @@ CLIENT_DATA = ("saves", "servers.dat", "servers.dat_old", "screenshots", "resour
                "config/embeddium-options.json", "config/xenon-options.json")
 SERVER_DATA = ("whitelist.json", "ops.json", "banned-ips.json", "banned-players.json", "server.properties",
                "user_jvm_args.txt", "eula.txt", "backup.toml", "backups")
+PROGRESS_FIELD = re.compile(
+    r"""(?<![\w])(?P<quote>["']?)(?P<field>task_progress|started|completed|repeatable|completion_count|"""
+    r"""claimed_rewards|pinned_quests)(?P=quote)\s*:\s*(?P<data>\{[^{}]*\}|\[[^\[\]]*\])"""
+    r"""|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\#[^\n]*"""
+)
 
 
 def copy_path(src, dst):
@@ -31,6 +36,41 @@ def copy_path(src, dst):
     elif src.is_file():
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
+
+
+def same_objective(before, after):
+    cosmetic = {"id", "icon", "title"}
+    return ({k: v for k, v in before.items() if k not in cosmetic}
+            == {k: v for k, v in after.items() if k not in cosmetic})
+
+
+def remap_progress(source, aliases):
+    def replace(match):
+        field = match["field"]
+        if field is None:
+            return match[0]
+
+        def remap(key):
+            prefix, sep, identifier = key.rpartition(":")
+            return prefix + sep + aliases.get(identifier.upper(), identifier)
+
+        data = loads(match["data"])
+        keys = {key: remap(key) for key in data}
+        if all(key == target for key, target in keys.items()):
+            return match[0]
+        if field == "pinned_quests":
+            result = json.dumps(list(dict.fromkeys(keys.values())))
+        else:
+            merge = min if field in {"started", "completed", "claimed_rewards"} else max
+            migrated = {}
+            for key, value in data.items():
+                target = keys[key]
+                migrated[target] = merge(migrated.get(target, value), value)
+            suffix = "" if field == "completion_count" else "L"
+            result = "{" + ", ".join(f'{json.dumps(key)}: {value}{suffix}' for key, value in migrated.items()) + "}"
+        return match[0][:match.start("data") - match.start()] + result
+
+    return PROGRESS_FIELD.sub(replace, source)
 
 
 def migrate_quest_data(old, stage, worlds):
@@ -46,18 +86,23 @@ def migrate_quest_data(old, stage, worlds):
             after = titled.get(before.get("title"))
             if not after or not after["id"].startswith("4FAD"):
                 continue
+            previous_tasks, tasks = before["tasks"], after["tasks"]
+            if len(previous_tasks) != len(tasks) or not all(
+                same_objective(a, b) for a, b in zip(previous_tasks, tasks)
+            ):
+                continue
             aliases[before["id"]] = after["id"]
             for group in ("tasks", "rewards"):
-                targets = [obj for obj in after.get(group, []) if obj["id"].startswith("4FAD")]
+                targets = after.get(group, [])
                 previous = before.get(group, [])
                 if len(previous) == len(targets):
                     for a, b in zip(previous, targets):
-                        aliases[a["id"]] = b["id"]
-    token = re.compile(r"(?<![A-Fa-f0-9])[A-Fa-f0-9]{16}(?![A-Fa-f0-9])")
+                        if b["id"].startswith("4FAD") and same_objective(a, b):
+                            aliases[a["id"]] = b["id"]
     for world in worlds:
         for path in (world / "ftbquests").rglob("*.snbt"):
             original = path.read_text(encoding="utf-8")
-            updated = token.sub(lambda m: aliases.get(m[0].upper(), m[0]), original)
+            updated = remap_progress(original, aliases)
             if updated != original:
                 loads(updated)
                 path.write_text(updated, encoding="utf-8")

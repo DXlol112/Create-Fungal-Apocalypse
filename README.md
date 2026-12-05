@@ -2,6 +2,8 @@
 
 Кооперативная техническая сборка для Minecraft 1.20.1. Основа — The Fungal Infection v2.1.0, Create 6.0.8 и Fungal Infection: Spore 2.1.9. Профиль разработки `0.2.0-alpha` рассчитан на Java 17 и Forge 47.4.28. [Оригинальный клиент](https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797046) · [Оригинальный сервер](https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797168) · [Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
 
+Книга CFA содержит 22 главы на русском и английском, в том числе семь полевых операций для командной игры. [Полевые операции](docs/QUEST_PROGRESSION.md#полевые-операции)
+
 ## Документация
 
 - [Сборка, установка и сервер](docs/BUILD.md) · [Резервные копии](docs/BUILD.md#резервные-копии)

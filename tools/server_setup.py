@@ -127,7 +127,6 @@ def install(archive_path, output, cache, downloads):
     from pack_build import (assemble_server, base_inventory, checked_registry, curse_replacements, fetch,
                             prepare_validation, required_mods, select_additions)
     from publish_directory import publish
-    from upstream import add_cfa_quest_groups
 
     with zipfile.ZipFile(archive_path) as bundle:
         lock = json.loads(bundle.read("pack/files.lock.json"))
@@ -149,7 +148,6 @@ def install(archive_path, output, cache, downloads):
             bundle.extractall(root)
         stage = work / "server"
         assemble_server(root, lock, stage, files, additions, {})
-        add_cfa_quest_groups(stage)
         inventory = required_mods(root, lock, base_inventory(root), additions, curse_replacements(additions))
         prepare_validation(root, stage, inventory, checked_registry(root, stage), cfa_texts_only=True)
         install_forge(java, stage, lock, files, work)
