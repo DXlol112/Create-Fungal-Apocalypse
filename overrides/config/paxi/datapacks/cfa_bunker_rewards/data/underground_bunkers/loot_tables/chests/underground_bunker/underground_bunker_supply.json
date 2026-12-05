@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {"type": "minecraft:uniform", "min": 3, "max": 5},
+      "entries": [
+        {"type": "minecraft:item", "name": "create:brass_sheet", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"min": 2, "max": 5}}]},
+        {"type": "minecraft:item", "name": "immersiveengineering:component_iron", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "create:precision_mechanism", "weight": 2},
+        {"type": "minecraft:item", "name": "tacz_c:case_9mm", "weight": 5, "functions": [{"function": "minecraft:set_count", "count": {"min": 4, "max": 12}}]},
+        {"type": "minecraft:item", "name": "tacz_c:bullet", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"min": 3, "max": 8}}]},
+        {"type": "minecraft:item", "name": "minecraft:redstone", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": {"min": 3, "max": 8}}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type": "minecraft:item", "name": "tacz:ammo", "weight": 4, "functions": [
+          {"function": "minecraft:set_nbt", "tag": "{AmmoId:\"tacz:9mm\"}"},
+          {"function": "minecraft:set_count", "count": {"min": 6, "max": 14}}
+        ]},
+        {"type": "minecraft:item", "name": "tacz:ammo", "weight": 3, "functions": [
+          {"function": "minecraft:set_nbt", "tag": "{AmmoId:\"tacz:12g\"}"},
+          {"function": "minecraft:set_count", "count": {"min": 3, "max": 7}}
+        ]},
+        {"type": "minecraft:item", "name": "tacz:ammo", "weight": 2, "functions": [
+          {"function": "minecraft:set_nbt", "tag": "{AmmoId:\"tacz:45_70\"}"},
+          {"function": "minecraft:set_count", "count": {"min": 2, "max": 5}}
+        ]},
+        {"type": "minecraft:item", "name": "tacz:attachment", "weight": 1, "functions": [
+          {"function": "minecraft:set_nbt", "tag": "{AttachmentId:\"tacz:sight_pk06_pistol\"}"}
+        ]},
+        {"type": "minecraft:item", "name": "tacz:attachment", "weight": 1, "functions": [
+          {"function": "minecraft:set_nbt", "tag": "{AttachmentId:\"tacz:muzzle_choke_sg\"}"}
+        ]},
+        {"type": "minecraft:empty", "weight": 7}
+      ]
+    }
+  ]
+}

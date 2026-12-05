@@ -16,7 +16,7 @@
 
 ## Быстрый старт
 
-Из корня проекта запустите `python tools/build.py --output dist/dev-local` с Python 3.11 или новее. В выходном каталоге появятся `Create Fungal Apocalypse 0.3.0-alpha.zip` и `CFA-Server-Setup.zip`. Для следующей сборки укажите новый каталог.
+Из корня проекта запустите `python tools/build.py --output dist/release` с Python 3.11 или новее. Клиентский ZIP для Prism, `CFA-Server-Setup.zip` и `SHA256SUMS` готовы для вложения в релиз GitHub. Для следующей сборки укажите новый каталог.
 
 ### Windows
 

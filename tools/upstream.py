@@ -11,26 +11,13 @@ EXCLUDED = (
     "config/fancy_hotbar.json5", "config/drippyloadingscreen/", "config/jei/world/",
     "config/fancymenu/", f"config/paxi/resourcepacks/{UPSTREAM_GUI_PACK}",
     "config/ftbquests/quests/",
+    "config/paxi/datapacks/ImmersiveBunkerItems.zip", "config/paxi/datapacks/TBMG.jar",
 )
 
 
 def excluded(path):
     name = path.removeprefix("overrides/")
     return any(name.startswith(rule) if rule.endswith("/") else name == rule for rule in EXCLUDED)
-
-
-def without_xenon_darkness(config):
-    # Vulcan's flashlight needs the scene's ambient light to brighten unlit surfaces.
-    sections = re.split(rb"(?m)^(?=[ \t]*\[)", config)
-    for index, section in enumerate(sections):
-        if section.partition(b"\n")[0].strip() != b"[xenonextras.quality.darkness]":
-            continue
-        sections[index], count = re.subn(rb'(?m)^([ \t]*mode[ \t]*=[ \t]*)"[A-Z_]+"',
-                                         rb'\g<1>"OFF"', section)
-        if count == 1:
-            return b"".join(sections)
-        break
-    raise ValueError("Не найдено однозначное значение режима True Darkness в config/xenon++.toml")
 
 
 def patch_client_moon_phases(target, profile):

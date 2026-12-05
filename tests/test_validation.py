@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -14,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from build_guard import publish_files
+from build import assemble_client, verify_manifest
+from pack_build import base_inventory, curse_replacements, select_additions
 from publish_directory import publish
 from quest_snbt import loads
 from registry_snapshot import fingerprint, read
@@ -22,6 +25,59 @@ from update_instance import migrate_quest_data, upgrade
 from upstream import excluded
 from validate_mods import validate
 from validate_quests import check, read_book
+
+
+class ClientReleaseChecks(unittest.TestCase):
+    def test_client_is_built_from_curated_overrides(self):
+        lock = json.loads((ROOT / "pack/files.lock.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as temp:
+            overrides = assemble_client(Path(temp), lock, [], None, None)
+            self.assertTrue((overrides / "config/ftbquests/quests/chapters/cfa_start.snbt").is_file())
+            self.assertFalse((overrides / "kubejs/assets/ftbquests/lang/ru_ru.json").exists())
+            self.assertFalse((overrides / "config/paxi/datapacks/ImmersiveBunkerItems.zip").exists())
+            self.assertFalse((overrides / "config/paxi/datapacks/TBMG.jar").exists())
+            bcc = tomllib.loads((overrides / "config/bcc-common.toml").read_text(encoding="utf-8"))
+            self.assertEqual(bcc["general"]["modpackVersion"], lock["version"])
+            spore = tomllib.loads((overrides / "config/sporeconfig.toml").read_text(encoding="utf-8"))
+            self.assertEqual(spore["Global Variables"]["Global Damage Modifier"], 0.8)
+
+    def test_gameplay_files_shipped_in_both_profiles(self):
+        release_files = (ROOT / "pack/server-setup-files.txt").read_text(encoding="utf-8").splitlines()
+        kit = "overrides/config/starterkit/kits/Kit_1.txt"
+        self.assertIn(kit, release_files)
+        populated_slots = [line for line in (ROOT / kit).read_text(encoding="utf-8").splitlines()
+                           if not line.endswith(" : '',")]
+        self.assertEqual(populated_slots, ['0 : \'{Count:1b,id:"ftbquests:book"}\','])
+        spawn_file = "overrides/config/incontrol/spawn.json"
+        self.assertIn(spawn_file, release_files)
+        self.assertEqual(json.loads((ROOT / spawn_file).read_text(encoding="utf-8")),
+                         [{"mob": "minecraft:zombie", "mincount": 10, "result": "deny"}])
+        ysns = "overrides/config/ysns/disabled_entities.json5"
+        self.assertIn(ysns, release_files)
+        disabled = json.loads((ROOT / ysns).read_text(encoding="utf-8"))["disabled"]
+        self.assertEqual(disabled, ["minecraft:zombie"])
+
+        items = set(read(ROOT / "pack/quest-registry.json.gz")["items"])
+        loot = ("overrides/config/paxi/datapacks/cfa_bunker_rewards/data/underground_bunkers/"
+                "loot_tables/chests/underground_bunker/underground_bunker_")
+        for tier in ("normal", "supply", "treasure"):
+            path = f"{loot}{tier}.json"
+            self.assertIn(path, release_files)
+            table = json.loads((ROOT / path).read_text(encoding="utf-8"))
+            for pool in table["pools"]:
+                for entry in pool["entries"]:
+                    if entry["type"] == "minecraft:item":
+                        self.assertIn(entry["name"], items)
+
+    def test_manifest_stays_in_sync_without_original_archive(self):
+        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+        lock = json.loads((ROOT / "pack/files.lock.json").read_text(encoding="utf-8"))
+        base = base_inventory(ROOT)
+        replacements = curse_replacements(select_additions(lock))
+        verify_manifest(manifest, lock, base, replacements)
+        manifest["files"].append(manifest["files"][0])
+        with self.assertRaises(ValueError):
+            verify_manifest(manifest, lock, base, replacements)
 
 
 class RegistryFingerprintChecks(unittest.TestCase):

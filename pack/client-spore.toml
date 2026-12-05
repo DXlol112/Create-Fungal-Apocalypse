@@ -1,0 +1,49 @@
+# Параметры сложности CFA для одиночного мира.
+[Spawns]
+"Should mobs be also able to spawn in daytime?" = false
+MobCap = 40
+
+["Despawning system"]
+"Maximum number of regular infected" = 60
+"Maximum number of evolved infected" = 35
+"Maximum number of hyper infected" = 20
+"Maximum number of organoids" = 40
+"Maximum number of scents" = 30
+
+["Global Variables"]
+"Should the infected starve overtime?" = true
+"Hunger in seconds" = 230
+"Global Armor Modifier" = 0.8
+"Global Damage Modifier" = 0.8
+"The amount of needed Proto Hiveminds for the world to change (Proto World Modifier)" = 3
+
+["Targeting Tasks"]
+"Should attack Animals?" = false
+"Should attack other mobs?" = true
+
+["Griefing Parameters"]
+"The block breaking hardness of experiments" = 1
+"The block breaking hardness of hyper evolveds" = 3
+"The block breaking hardness of calamities" = 5
+
+[Mobs.Leaper]
+"Sets Leaper Max health" = 55.0
+
+[Mobs.Plagued]
+"Sets Plagued Max health" = 30.0
+
+[Mobs.Scavenger]
+"Sets Scavenger Max health" = 40.0
+
+[Mobs.Volatile]
+"Sets Volatile Max health" = 60.0
+
+["Weapons and Tools OwO".Mace]
+Damage = 11
+
+[Compatibilities]
+"Should there be a compatibility with FAW?" = false
+"Should there be a compatibility with Sculk Infection?" = false
+
+[Elytron]
+Durability = 500

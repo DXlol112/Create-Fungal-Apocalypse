@@ -1,0 +1,15 @@
+[gun]
+DefaultGunFireSoundDistance = 64
+DefaultGunSilenceSoundDistance = 16
+DefaultGunOtherSoundDistance = 16
+CreativePlayerConsumeAmmo = true
+AutoReloadWhenRespawn = false
+
+[ammo]
+ExplosiveAmmoDestroysBlock = true
+ExplosiveAmmoFire = false
+ExplosiveAmmoKnockBack = true
+DestroyGlass = true
+IgniteBlock = true
+IgniteEntity = true
+GlobalBulletSpeedModifier = 2.0
