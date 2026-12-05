@@ -1,5 +1,7 @@
 # Create: Fungal Apocalypse
 
+> Неофициальная сборка для Minecraft. Mojang и Microsoft не одобряли эту сборку и не связаны с ней.
+
 Кооперативная техническая сборка для Minecraft 1.20.1. Основа — The Fungal Infection v2.1.0, Create 6.0.8 и Fungal Infection: Spore 2.1.9. Профиль разработки `0.2.0-alpha` рассчитан на Java 17 и Forge 47.4.28. [Оригинальный клиент](https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797046) · [Оригинальный сервер](https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797168) · [Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
 
 Книга CFA содержит 22 главы на русском и английском, в том числе семь полевых операций для командной игры. [Полевые операции](docs/QUEST_PROGRESSION.md#полевые-операции)
@@ -29,3 +31,7 @@ python3 CFA-Server-Setup.zip --output ~/create-fungal-apocalypse
 ```
 
 Нужны Python 3.11+, Java 17, Bash, `tmux` и `flock`. В запросе Minecraft EULA введите `r`, чтобы получить ссылку на соглашение, `y`, чтобы принять его и продолжить, или `n`, чтобы отменить установку. Установщик подготовит Forge, запишет согласие в `eula.txt` и выведет команду запуска. [Требования, кеш и первый запуск](docs/BUILD.md#выделенный-сервер)
+
+## Лицензия
+
+Лицензия GPL-3.0 распространяется на собственные материалы CFA, на которые у проекта есть права. Сторонние моды, ресурсы и материалы сохраняют лицензии своих правообладателей. [Полный текст GPL-3.0](LICENSE)

@@ -20,6 +20,8 @@ python tools/build.py --output dist/dev
 
 Оригинальная сборка распространяется автором на CurseForge под All Rights Reserved. Пакеты, созданные сборщиком из её файлов и файлов других авторов, предназначены для личной установки. Перед публикацией составного пакета нужны права на включённые файлы. **bgy_ag by 碧根果Ag**. Сборщик локально применяет баланс к `data/` полного пака с сохранением ресурсов и лицензии. [Автор bgy_ag](https://space.bilibili.com/3546390680570138) · [Страница пака](https://www.curseforge.com/minecraft/customization/tacz-lrtactical-bgyags-consumables)
 
+Для локального клиентского профиля сборщик извлекает страницу справочника Patchouli `upgrades.json` из закреплённого JAR PneumaticCraft и исправляет ссылку на рецепт защиты от радиации на `pneumaticcraft:radiation_shield_mekanism`. Готовая изменённая страница используется в локальном клиентском ZIP. [Лицензия PneumaticCraft: Repressurized](https://github.com/TeamPneumatic/pnc-repressurized/blob/1.20.1/README.md#licensing-information)
+
 ## Клиент
 
 1. Импортируйте `Create-Fungal-Apocalypse-client.zip` в Prism Launcher или другой лаунчер. Лаунчер получит записи CurseForge из манифеста. Если он предложит ручную загрузку файлов отдельных проектов, используйте ссылки, показанные лаунчером.
