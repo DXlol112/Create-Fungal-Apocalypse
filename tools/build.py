@@ -16,12 +16,13 @@ import upstream
 from archive_pack import archive as write_archive
 from archive_pack import write_setup
 from pack_build import (apply_overrides, assemble_server, base_inventory, checked_registry, curse_replacements,
-                        fetch, install_addition, prepare_validation, read_json, required_mods, select_additions,
-                        unpack, write_json)
+                        digest, fetch, install_addition, prepare_validation, read_json, required_mods,
+                        select_additions, unpack, write_json)
 from publish_directory import publish
 from validate_mods import validate
 
 ROOT = Path(__file__).resolve().parents[1]
+SERVER_SETUP_ZIP = "CFA-Server-Setup.zip"
 
 
 def client_manifest(source, lock, curse_files):
@@ -81,14 +82,19 @@ def verify_mods(server, inventory, client_files):
         raise ValueError("Состав клиентского экспорта расходится с обязательными модами")
 
 
-def write_archives(output, client, server, settings):
-    checksums = []
-    for instance, path, required in (("client", client, {"manifest.json", "overrides/options.txt",
-                                                        "overrides/icon.png"}),
-                                     ("server", server, {"manage.sh", "start.sh", "backup.py"})):
-        dest = output / f"Create-Fungal-Apocalypse-{instance}.zip"
-        checksums.append(f"{write_archive(path, dest, required, settings)}  {dest.name}")
-    (output / "SHA256SUMS").write_text("\n".join(checksums) + "\n", encoding="ascii")
+def write_archives(output, client, version, settings):
+    client_zip = output / f"Create Fungal Apocalypse {version}.zip"
+    client_checksum = write_archive(client, client_zip, {"manifest.json", "overrides/options.txt",
+                                                      "overrides/icon.png"}, settings)
+
+    setup_zip = output / SERVER_SETUP_ZIP
+    write_setup(ROOT, setup_zip)
+    setup_checksum = digest(setup_zip)
+    logging.info("%s: CRC OK, SHA-256 %s", setup_zip.name, setup_checksum)
+    (output / "SHA256SUMS").write_text(
+        f"{client_checksum}  {client_zip.name}\n{setup_checksum}  {setup_zip.name}\n",
+        encoding="ascii",
+    )
 
 
 def build(lock, output, cache, settings):
@@ -144,14 +150,14 @@ def build(lock, output, cache, settings):
     server_files = [item.name for item in (server / "mods").glob("*.jar")]
     for role, filenames in (("client", client_download_names), ("server", server_files)):
         (output / f"{role}-files.txt").write_text("\n".join(sorted(filenames, key=str.casefold)) + "\n", encoding="utf-8")
-    write_archives(output, client, server, settings)
+    write_archives(output, client, manifest["version"], settings)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "dist" / "alpha")
     parser.add_argument("--cache", type=Path, default=ROOT / ".cache")
-    parser.add_argument("--server-setup", action="store_true", help="собрать только CFA-Server-Setup.zip")
+    parser.add_argument("--server-setup", action="store_true", help=f"собрать только {SERVER_SETUP_ZIP}")
     args = parser.parse_args()
     output = args.output.absolute()
     output = output.parent.resolve() / output.name
@@ -162,9 +168,9 @@ def main():
         with TemporaryDirectory(prefix="cfa-", dir=output.parent) as temp:
             result = Path(temp) / "setup"
             result.mkdir()
-            write_setup(ROOT, result / "CFA-Server-Setup.zip")
+            write_setup(ROOT, result / SERVER_SETUP_ZIP)
             publish(result, output)
-        print(output / "CFA-Server-Setup.zip")
+        print(output / SERVER_SETUP_ZIP)
         return
 
     cache = args.cache.resolve()
