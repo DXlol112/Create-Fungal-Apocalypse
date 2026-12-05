@@ -1,0 +1,9 @@
+[moon_phase_darkness]
+full_moon = 60
+waning_gibbous = 70
+third_quarter = 80
+waning_crescent = 90
+new_moon = 100
+waxing_crescent = 90
+first_quarter = 80
+waxing_gibbous = 70

@@ -10,19 +10,24 @@ fi
 
 forge_version=$(<forge-version.txt)
 forge_version=${forge_version%$'\r'}
-forge_args="libraries/net/minecraftforge/forge/1.20.1-${forge_version}/unix_args.txt"
+minecraft_version=1.20.1
+if [[ -f minecraft-version.txt ]]; then
+  minecraft_version=$(<minecraft-version.txt)
+  minecraft_version=${minecraft_version%$'\r'}
+fi
+forge_args="libraries/net/minecraftforge/forge/${minecraft_version}-${forge_version}/unix_args.txt"
 if [[ ! -f $forge_args ]]; then
   printf 'Установите Forge %s в эту папку через installer.jar --installServer.\n' "$forge_version" >&2
   exit 1
 fi
 
-if [[ ${1:-} == --check ]]; then
+if [[ ${1:-} == --prechecked ]]; then
+  shift
+else
   python3 tools/validate_mods.py --side server --instance .
   python3 tools/validate_quests.py --instance .
-  exit 0
+  if [[ ${1:-} == --check ]]; then exit 0; fi
 fi
 
-python3 tools/validate_mods.py --side server --instance .
-python3 tools/validate_quests.py --instance .
 exec flock --exclusive --nonblock --no-fork --conflict-exit-code 75 .cfa-runtime.lock \
   "$java_bin" @user_jvm_args.txt "@$forge_args" nogui "$@"

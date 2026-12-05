@@ -1,0 +1,114 @@
+{
+  "filename": "cfa_perimeter",
+  "id": "4CFA020100000000",
+  "group": "0CFA010000000003",
+  "order_index": 0,
+  "icon": "minecraft:cobblestone_wall",
+  "title": "{cfa.field.perimeter.chapter}",
+  "hide_quest_until_deps_complete": true,
+  "quests": [
+    {
+      "id": "4CFA020100000001",
+      "title": "{cfa.field.perimeter.threshold.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.perimeter.threshold.goal}",
+        "",
+        "{cfa.field.perimeter.threshold.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:cobblestone_wall",
+          "count": 8,
+          "id": "4CFA020100000101"
+        },
+        {
+          "type": "item",
+          "item": "minecraft:oak_fence_gate",
+          "id": "4CFA020100000102"
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "4CFA020100000002",
+      "title": "{cfa.field.perimeter.chime.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.perimeter.chime.goal}",
+        "",
+        "{cfa.field.perimeter.chime.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "4CFA020100000001"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:tripwire_hook",
+          "count": 2,
+          "id": "4CFA020100000201"
+        },
+        {
+          "type": "item",
+          "item": "minecraft:string",
+          "id": "4CFA020100000202"
+        }
+      ],
+      "x": 2,
+      "y": -1
+    },
+    {
+      "id": "45A41F1A8771F6C5",
+      "title": "{cfa.field.perimeter.spikes.title}",
+      "subtitle": "{cfa.quest.type.side}",
+      "description": [
+        "{cfa.field.perimeter.spikes.goal}",
+        "",
+        "{cfa.field.perimeter.spikes.hint}"
+      ],
+      "shape": "diamond",
+      "dependencies": [
+        "4CFA020100000001"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "supplementaries:bamboo_spikes",
+          "id": "3858EED9FD1509A8"
+        }
+      ],
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "4CFA020100000004",
+      "title": "{cfa.field.perimeter.walkthrough.title}",
+      "subtitle": "{cfa.quest.type.info}",
+      "description": [
+        "{cfa.field.perimeter.walkthrough.goal}",
+        "",
+        "{cfa.field.perimeter.walkthrough.hint}"
+      ],
+      "shape": "circle",
+      "dependencies": [
+        "4CFA020100000002"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark",
+          "id": "4CFA020100000401"
+        }
+      ],
+      "x": 4,
+      "y": 0
+    }
+  ]
+}

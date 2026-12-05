@@ -1,14 +1,17 @@
 """Stage an upgrade in a new directory from a separately prepared, validated instance."""
 import argparse
 import json
+import os
 import re
 from pathlib import Path
 import shutil
 import tempfile
+from client_options import read_options, without_voice_bindings, write_options
 from validate_mods import validate
-from validate_quests import check, read_book
+from validate_quests import check_saved_report, read_book
 from quest_snbt import loads
 from publish_directory import publish
+from server_world import read_world_name
 
 CLIENT_DATA = ("saves", "servers.dat", "servers.dat_old", "screenshots", "resourcepacks", "shaderpacks",
                "journeymap", "XaeroWaypoints", "XaeroWorldMap", "local", "patchouli_data.json",
@@ -16,6 +19,11 @@ CLIENT_DATA = ("saves", "servers.dat", "servers.dat_old", "screenshots", "resour
                "config/embeddium-options.json", "config/xenon-options.json")
 SERVER_DATA = ("whitelist.json", "ops.json", "banned-ips.json", "banned-players.json", "server.properties",
                "user_jvm_args.txt", "eula.txt", "backup.toml", "backups")
+PROGRESS_FIELD = re.compile(
+    r"""(?<![\w])(?P<quote>["']?)(?P<field>task_progress|started|completed|repeatable|completion_count|"""
+    r"""claimed_rewards|pinned_quests)(?P=quote)\s*:\s*(?P<data>\{[^{}]*\}|\[[^\[\]]*\])"""
+    r"""|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\#[^\n]*"""
+)
 
 
 def copy_path(src, dst):
@@ -30,15 +38,39 @@ def copy_path(src, dst):
         shutil.copy2(src, dst)
 
 
-def settings(path):
-    if not path.is_file():
-        return {}
-    values = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        key, sep, value = line.partition(":")
-        if sep:
-            values[key] = value
-    return values
+def same_objective(before, after):
+    cosmetic = {"id", "icon", "title"}
+    return ({k: v for k, v in before.items() if k not in cosmetic}
+            == {k: v for k, v in after.items() if k not in cosmetic})
+
+
+def remap_progress(source, aliases):
+    def replace(match):
+        field = match["field"]
+        if field is None:
+            return match[0]
+
+        def remap(key):
+            prefix, sep, identifier = key.rpartition(":")
+            return prefix + sep + aliases.get(identifier.upper(), identifier)
+
+        data = loads(match["data"])
+        keys = {key: remap(key) for key in data}
+        if all(key == target for key, target in keys.items()):
+            return match[0]
+        if field == "pinned_quests":
+            result = json.dumps(list(dict.fromkeys(keys.values())))
+        else:
+            merge = min if field in {"started", "completed", "claimed_rewards"} else max
+            migrated = {}
+            for key, value in data.items():
+                target = keys[key]
+                migrated[target] = merge(migrated.get(target, value), value)
+            suffix = "" if field == "completion_count" else "L"
+            result = "{" + ", ".join(f'{json.dumps(key)}: {value}{suffix}' for key, value in migrated.items()) + "}"
+        return match[0][:match.start("data") - match.start()] + result
+
+    return PROGRESS_FIELD.sub(replace, source)
 
 
 def migrate_quest_data(old, stage, worlds):
@@ -54,29 +86,35 @@ def migrate_quest_data(old, stage, worlds):
             after = titled.get(before.get("title"))
             if not after or not after["id"].startswith("4FAD"):
                 continue
+            previous_tasks, tasks = before["tasks"], after["tasks"]
+            if len(previous_tasks) != len(tasks) or not all(
+                same_objective(a, b) for a, b in zip(previous_tasks, tasks)
+            ):
+                continue
             aliases[before["id"]] = after["id"]
             for group in ("tasks", "rewards"):
-                targets = [obj for obj in after.get(group, []) if obj["id"].startswith("4FAD")]
+                targets = after.get(group, [])
                 previous = before.get(group, [])
                 if len(previous) == len(targets):
                     for a, b in zip(previous, targets):
-                        aliases[a["id"]] = b["id"]
-    token = re.compile(r"(?<![A-Fa-f0-9])[A-Fa-f0-9]{16}(?![A-Fa-f0-9])")
+                        if b["id"].startswith("4FAD") and same_objective(a, b):
+                            aliases[a["id"]] = b["id"]
     for world in worlds:
         for path in (world / "ftbquests").rglob("*.snbt"):
             original = path.read_text(encoding="utf-8")
-            updated = token.sub(lambda m: aliases.get(m[0].upper(), m[0]), original)
+            updated = remap_progress(original, aliases)
             if updated != original:
                 loads(updated)
                 path.write_text(updated, encoding="utf-8")
 
 
 def upgrade(old, prepared, output, side):
-    roots = [p.resolve() for p in (old, prepared, output)]
+    output = output.absolute()
+    roots = [old.resolve(), prepared.resolve(), output.parent.resolve() / output.name]
     if any(a.is_relative_to(b) for i, a in enumerate(roots) for j, b in enumerate(roots) if i != j):
         raise ValueError("Исходный, подготовленный и новый профили должны находиться в отдельных каталогах")
     old, prepared, output = roots
-    if output.exists() or not (old / "mods").is_dir():
+    if os.path.lexists(output) or not (old / "mods").is_dir():
         raise ValueError("Нужны существующий профиль и новый каталог назначения")
     inventory = json.loads((prepared / "config/cfa/required-mods.json").read_text(encoding="utf-8"))
     errors = validate(prepared, side, inventory)
@@ -84,12 +122,7 @@ def upgrade(old, prepared, output, side):
         raise ValueError("\n".join(errors))
     paths = list(CLIENT_DATA if side == "client" else SERVER_DATA)
     if side == "server":
-        world = "world"
-        for line in (old / "server.properties").read_text(encoding="utf-8").splitlines():
-            if line.startswith("level-name="):
-                world = line.split("=", 1)[1]
-        if not world or Path(world).name != world or world in (".", "..") or any(c in world for c in "/\\:"):
-            raise ValueError("Некорректное имя мира")
+        world = read_world_name(old)
         paths.append(world)
         if (old / "backup.toml").is_file():
             import tomllib
@@ -108,15 +141,12 @@ def upgrade(old, prepared, output, side):
             if (old / relative).exists():
                 copy_path(old / relative, stage / relative)
         if side == "client":
-            values = settings(stage / "options.txt")
-            for key, value in settings(old / "options.txt").items():
-                if key.startswith("key_key.") and any(s in key for s in ("voice_chat", "voicechat", "push_to_talk", "mute_microphone", "whisper")):
-                    continue
-                values[key] = value
-            (stage / "options.txt").write_text("".join(f"{k}:{v}\n" for k,v in values.items()), encoding="utf-8")
+            options = read_options(stage / "options.txt")
+            options.update(without_voice_bindings(read_options(old / "options.txt")))
+            write_options(stage / "options.txt", options)
         worlds = (stage / "saves").glob("*") if side == "client" else [stage / world]
         migrate_quest_data(old, stage, worlds)
-        check(stage)
+        check_saved_report(stage)
         errors = validate(stage, side, inventory)
         if errors:
             raise ValueError("\n".join(errors))

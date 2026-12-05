@@ -3,42 +3,74 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 import zipfile
 
 
 def assemble(dest, files):
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(dest, "w") as archive:
+    with zipfile.ZipFile(dest, "x") as archive:
         for name, data in sorted(files.items()):
             info = zipfile.ZipInfo(name)
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, data)
+    with zipfile.ZipFile(dest) as archive:
+        if set(archive.namelist()) != files.keys() or archive.testzip() is not None:
+            raise ValueError(f"Ошибка проверки {dest.name}")
+    with dest.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--classpath-file", type=Path, required=True, help="One platform-separated javac classpath")
-    parser.add_argument("--javac", default="javac")
-    args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
-    forge = root / "tools/forge"
-    target = root / "overrides/mods"
+def compile_guard(forge, stage, classpath, javac):
     resources = {p.relative_to(forge / "resources").as_posix(): p.read_bytes()
                  for p in (forge / "resources").rglob("*") if p.is_file()}
     resources["META-INF/MANIFEST.MF"] = b"Manifest-Version: 1.0\r\nMixinConfigs: cfa.client.mixins.json\r\n\r\n"
-    with TemporaryDirectory() as tmp:
-        cp = args.classpath_file.read_text(encoding="utf-8").strip().replace("\\", "/")
-        argument = Path(tmp) / "javac.args"
-        argument.write_text(f'--release 17 -encoding UTF-8 -proc:none -classpath "{cp}"', encoding="utf-8")
-        subprocess.run([args.javac, "@" + str(argument), "-d", tmp, *sorted((forge / "src").rglob("*.java"))], check=True)
-        for file in Path(tmp).rglob("*.class"):
-            resources[file.relative_to(tmp).as_posix()] = file.read_bytes()
-    guard = target / "cfa-validator-1.0.0.jar"
-    assemble(guard, resources)
-    companion = target / "cfa-profile-1.0.0.jar"
-    assemble(companion, {"pack.mcmeta": resources["pack.mcmeta"], "META-INF/mods.toml": b'''modLoader="lowcodefml"
+    classes = stage / "classes"
+    classes.mkdir()
+    argument = stage / "javac.args"
+    argument.write_text(f'--release 17 -encoding UTF-8 -proc:none -classpath "{classpath}"', encoding="utf-8")
+    sources = sorted((forge / "src").rglob("*.java"))
+    subprocess.run([javac, "@" + str(argument), "-d", classes, *sources], check=True)
+    for file in classes.rglob("*.class"):
+        resources[file.relative_to(classes).as_posix()] = file.read_bytes()
+    if "cfa/PackGuard.class" not in resources:
+        raise ValueError("javac не создал класс cfa.PackGuard")
+    return resources
+
+
+def publish_files(stage, destinations):
+    backups = stage / "previous"
+    backups.mkdir()
+    for destination in destinations:
+        if destination.exists():
+            shutil.copy2(destination, backups / destination.name)
+
+    published = []
+    try:
+        for destination in destinations:
+            (stage / destination.name).replace(destination)
+            published.append(destination)
+    except (OSError, KeyboardInterrupt):
+        for destination in reversed(published):
+            backup = backups / destination.name
+            if backup.exists():
+                backup.replace(destination)
+            else:
+                destination.unlink()
+        raise
+
+
+def build_guard(root, classpath, javac):
+    forge = root / "tools/forge"
+    target = root / "overrides/mods"
+    inventory = root / "pack/local-mods.json"
+    with TemporaryDirectory(prefix=".cfa-guard-", dir=root) as tmp:
+        stage = Path(tmp)
+        resources = compile_guard(forge, stage, classpath, javac)
+        guard = target / "cfa-validator-1.0.0.jar"
+        companion = target / "cfa-profile-1.0.0.jar"
+        profile = {"pack.mcmeta": resources["pack.mcmeta"], "META-INF/mods.toml": b'''modLoader="lowcodefml"
 loaderVersion="[47,48)"
 license="See pack license"
 [[mods]]
@@ -51,12 +83,25 @@ mandatory=true
 versionRange="[1.0.0]"
 ordering="AFTER"
 side="BOTH"
-'''})
-    rows = []
-    for path, modid in ((guard, "cfa_validator"), (companion, "cfa_profile")):
-        rows.append(dict(filename=path.name, mod_ids=[modid], version="1.0.0", sides=["client", "server"],
-                         source="tools/forge", sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
-    (root / "pack/local-mods.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+'''}
+        rows = []
+        for path, modid, files in ((guard, "cfa_validator", resources), (companion, "cfa_profile", profile)):
+            checksum = assemble(stage / path.name, files)
+            rows.append(dict(filename=path.name, mod_ids=[modid], version="1.0.0", sides=["client", "server"],
+                             source="tools/forge", sha256=checksum))
+        (stage / inventory.name).write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+        target.mkdir(parents=True, exist_ok=True)
+        publish_files(stage, (guard, companion, inventory))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--classpath-file", type=Path, required=True, help="One platform-separated javac classpath")
+    parser.add_argument("--javac", default="javac")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    classpath = args.classpath_file.read_text(encoding="utf-8").strip().replace("\\", "/")
+    build_guard(root, classpath, args.javac)
 
 
 if __name__ == "__main__":

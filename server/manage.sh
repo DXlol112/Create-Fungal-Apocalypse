@@ -32,7 +32,7 @@ fi
 shift
 
 case "$action" in
-  start|stop|restart|status|console|logs|validate|validate-quests)
+  start|stop|restart|status|console|logs|validate|validate-quests|--backup-scheduler)
     if (( $# )); then usage >&2; exit 2; fi
     ;;
   backup) ;;
@@ -75,12 +75,22 @@ backup_worker() {
 
 start_scheduler() {
   if ! "${mux[@]}" has-session -t '=backups' 2>/dev/null; then
-    "${mux[@]}" new-session -d -s backups -c "$server_root" -- bash "$server_root/backup.sh" --scheduler 9>&-
+    "${mux[@]}" new-session -d -s backups -c "$server_root" -- bash "$server_root/manage.sh" --backup-scheduler 9>&-
   fi
 }
 
 running() {
   "${mux[@]}" has-session -t "=$session" 2>/dev/null
+}
+
+backup_scheduler() {
+  local last=$SECONDS interval
+  while running; do
+    if interval=$(python3 backup.py interval) && (( SECONDS - last >= interval )); then
+      if bash manage.sh backup auto; then last=$SECONDS; fi
+    fi
+    sleep 10
+  done
 }
 
 systemd_running() {
@@ -124,11 +134,9 @@ start_server() {
     return 1
   fi
 
-  if [[ -f $(sed -n 's/^level-name=//p' server.properties | tail -n 1)/level.dat ]]; then
-    backup_worker start
-  fi
+  backup_worker start
   "${mux[@]}" new-session -d -s "$session" -c "$server_root" \
-    -e "JAVA_BIN=$java_bin" -- bash "$server_root/start.sh" 9>&-
+    -e "JAVA_BIN=$java_bin" -- bash "$server_root/start.sh" --prechecked 9>&-
   start_scheduler
   printf 'Запуск начат. Сообщение Done появится в журналах после загрузки мира.\n'
 }
@@ -166,6 +174,7 @@ case "$action" in
   start) start_server ;;
   stop) stop_server ;;
   restart) stop_server restart; start_server ;;
+  --backup-scheduler) backup_scheduler ;;
   status)
     python3 backup.py status
     if "${mux[@]}" has-session -t '=backups' 2>/dev/null; then printf 'Планировщик работает.\n'; fi

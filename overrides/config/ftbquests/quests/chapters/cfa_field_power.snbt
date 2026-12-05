@@ -1,0 +1,131 @@
+{
+  "filename": "cfa_field_power",
+  "id": "4CFA020600000000",
+  "group": "0CFA010000000003",
+  "order_index": 5,
+  "icon": "createaddition:alternator",
+  "title": "{cfa.field.field_power.chapter}",
+  "hide_quest_until_deps_complete": true,
+  "quests": [
+    {
+      "id": "4CFA020600000001",
+      "title": "{cfa.field.field_power.generator.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.field_power.generator.goal}",
+        "",
+        "{cfa.field.field_power.generator.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "3CDEB5CBF2C9270C"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "createaddition:alternator",
+          "id": "4CFA020600000101"
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "4CFA020600000002",
+      "title": "{cfa.field.field_power.buffer.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.field_power.buffer.goal}",
+        "",
+        "{cfa.field.field_power.buffer.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "4CFA020600000001"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "immersiveengineering:capacitor_lv",
+          "id": "4CFA020600000201"
+        },
+        {
+          "type": "item",
+          "item": "immersiveengineering:connector_lv",
+          "count": 2,
+          "id": "4CFA020600000202"
+        }
+      ],
+      "x": 2,
+      "y": -1
+    },
+    {
+      "id": "4CFA020600000003",
+      "title": "{cfa.field.field_power.meter.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.field_power.meter.goal}",
+        "",
+        "{cfa.field.field_power.meter.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "4CFA020600000002"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "immersiveengineering:voltmeter",
+          "id": "4CFA020600000301"
+        }
+      ],
+      "x": 4,
+      "y": -1
+    },
+    {
+      "id": "4CFA020600000004",
+      "title": "{cfa.field.field_power.motor.title}",
+      "subtitle": "{cfa.quest.type.side}",
+      "description": [
+        "{cfa.field.field_power.motor.goal}",
+        "",
+        "{cfa.field.field_power.motor.hint}"
+      ],
+      "shape": "diamond",
+      "dependencies": [
+        "4CFA020600000001"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "createaddition:electric_motor",
+          "id": "4CFA020600000401"
+        }
+      ],
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "4CFA020600000005",
+      "title": "{cfa.field.field_power.shutdown.title}",
+      "subtitle": "{cfa.quest.type.info}",
+      "description": [
+        "{cfa.field.field_power.shutdown.goal}",
+        "",
+        "{cfa.field.field_power.shutdown.hint}"
+      ],
+      "shape": "circle",
+      "dependencies": [
+        "4CFA020600000003"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark",
+          "id": "4CFA020600000501"
+        }
+      ],
+      "x": 6,
+      "y": 0
+    }
+  ]
+}

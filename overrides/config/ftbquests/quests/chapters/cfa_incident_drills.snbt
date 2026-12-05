@@ -1,0 +1,112 @@
+{
+  "filename": "cfa_incident_drills",
+  "id": "4CFA020300000000",
+  "group": "0CFA010000000003",
+  "order_index": 2,
+  "icon": "minecraft:bell",
+  "title": "{cfa.field.incident_drills.chapter}",
+  "hide_quest_until_deps_complete": true,
+  "quests": [
+    {
+      "id": "4CFA020300000001",
+      "title": "{cfa.field.incident_drills.rally.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.incident_drills.rally.goal}",
+        "",
+        "{cfa.field.incident_drills.rally.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "3CBC6D9159838C39"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:white_bed",
+          "id": "4CFA020300000101"
+        },
+        {
+          "type": "item",
+          "item": "minecraft:lantern",
+          "id": "4CFA020300000102"
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "4CFA020300000002",
+      "title": "{cfa.field.incident_drills.water.title}",
+      "subtitle": "{cfa.quest.type.main}",
+      "description": [
+        "{cfa.field.incident_drills.water.goal}",
+        "",
+        "{cfa.field.incident_drills.water.hint}"
+      ],
+      "shape": "square",
+      "dependencies": [
+        "4CFA020300000001"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:cauldron",
+          "id": "4CFA020300000201"
+        },
+        {
+          "type": "item",
+          "item": "minecraft:water_bucket",
+          "id": "4CFA020300000202"
+        }
+      ],
+      "x": 2,
+      "y": -1
+    },
+    {
+      "id": "4CFA020300000003",
+      "title": "{cfa.field.incident_drills.ferry.title}",
+      "subtitle": "{cfa.quest.type.side}",
+      "description": [
+        "{cfa.field.incident_drills.ferry.goal}",
+        "",
+        "{cfa.field.incident_drills.ferry.hint}"
+      ],
+      "shape": "diamond",
+      "dependencies": [
+        "4CFA020300000001"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "item": "minecraft:oak_chest_boat",
+          "id": "4CFA020300000301"
+        }
+      ],
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "4CFA020300000004",
+      "title": "{cfa.field.incident_drills.decision.title}",
+      "subtitle": "{cfa.quest.type.info}",
+      "description": [
+        "{cfa.field.incident_drills.decision.goal}",
+        "",
+        "{cfa.field.incident_drills.decision.hint}"
+      ],
+      "shape": "circle",
+      "dependencies": [
+        "4CFA020300000002"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark",
+          "id": "4CFA020300000401"
+        }
+      ],
+      "x": 4,
+      "y": 0
+    }
+  ]
+}

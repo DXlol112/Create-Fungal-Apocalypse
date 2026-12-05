@@ -15,6 +15,8 @@ def checksum(path):
 
 def validate(instance, side, expected):
     by_hash = {row["sha256"]: row for row in expected["mods"] if side in row["sides"]}
+    if not by_hash:
+        return [f"Пустой список обязательных модов для {side}"]
     excluded = set(expected["excluded_hashes"])
     found = defaultdict(list)
     errors = []

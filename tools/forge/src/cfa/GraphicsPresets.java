@@ -16,6 +16,7 @@ import net.minecraftforge.fml.common.Mod;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.Arrays;
+import java.util.List;
 import com.google.common.collect.ImmutableList;
 import me.jellysquid.mods.sodium.client.gui.options.OptionGroup;
 import me.jellysquid.mods.sodium.client.gui.options.OptionImpl;
@@ -29,7 +30,7 @@ import toni.sodiumdynamiclights.DynamicLightsMode;
 
 @Mod.EventBusSubscriber(modid = "cfa_validator", value = Dist.CLIENT)
 public final class GraphicsPresets {
-    private record Preset(String name, int render, int simulation, GraphicsStatus graphics, CloudStatus clouds,
+    private record Preset(int render, int simulation, GraphicsStatus graphics, CloudStatus clouds,
                           ParticleStatus particles, double entities, int mipmap, boolean shadows, boolean shaders) {
         DynamicLightsMode light() {
             if (render <= 6) return DynamicLightsMode.SLOW;
@@ -71,22 +72,39 @@ public final class GraphicsPresets {
         }
     }
 
-    private static final Preset[] PROFILES = {
-        new Preset("Potato", 4, 5, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.MINIMAL, .5, 0, false, false),
-        new Preset("Low", 6, 5, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.DECREASED, .75, 2, false, false),
-        new Preset("Medium", 8, 6, GraphicsStatus.FANCY, CloudStatus.FAST, ParticleStatus.ALL, 1, 4, true, false),
-        new Preset("High", 12, 8, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 1.25, 4, true, false),
-        new Preset("Very High", 16, 10, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 1.5, 4, true, false),
-        new Preset("Ultra", 24, 12, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 2, 4, true, true)
-    };
+    private enum Choice {
+        Potato(new Preset(4, 5, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.MINIMAL, .5, 0, false, false)),
+        Low(new Preset(6, 5, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.DECREASED, .75, 2, false, false)),
+        Medium(new Preset(8, 6, GraphicsStatus.FANCY, CloudStatus.FAST, ParticleStatus.ALL, 1, 4, true, false)),
+        High(new Preset(12, 8, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 1.25, 4, true, false)),
+        Very_High(new Preset(16, 10, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 1.5, 4, true, false)),
+        Ultra(new Preset(24, 12, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 2, 4, true, true)),
+        Custom(null);
 
-    private static Component label(Options options) {
-        String current = "Custom";
-        for (Preset p : PROFILES) if (p.matches(options)) current = p.name;
-        return Component.m_237110_("cfa.graphics.profile", current);
+        private final Preset preset;
+
+        Choice(Preset preset) {
+            this.preset = preset;
+        }
+
+        String displayName() {
+            return name().replace('_', ' ');
+        }
     }
 
-    private enum Choice { Potato, Low, Medium, High, Very_High, Ultra, Custom }
+    private static final List<Choice> PROFILES = Arrays.stream(Choice.values())
+            .filter(choice -> choice != Choice.Custom).toList();
+
+    private static Choice currentProfile(Options options) {
+        for (Choice choice : PROFILES) {
+            if (choice.preset.matches(options)) return choice;
+        }
+        return Choice.Custom;
+    }
+
+    private static Component label(Options options) {
+        return Component.m_237110_("cfa.graphics.profile", currentProfile(options).displayName());
+    }
 
     @Mod.EventBusSubscriber(modid = "cfa_validator", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
     public static final class XenonSetup {
@@ -97,16 +115,12 @@ public final class GraphicsPresets {
                 var option = OptionImpl.createBuilder(Choice.class, new MinecraftOptionsStorage())
                         .setName(name).setTooltip(Component.m_237115_("cfa.graphics.apply_hint"))
                         .setControl(o -> new CyclingControl<>(o, Choice.class, Arrays.stream(Choice.values())
-                                .map(c -> Component.m_237113_(c.name().replace('_', ' '))).toArray(Component[]::new)))
+                                .map(c -> Component.m_237113_(c.displayName())).toArray(Component[]::new)))
                         .setBinding((options, choice) -> {
                             if (choice == Choice.Custom) return;
-                            try { PROFILES[choice.ordinal()].apply(Minecraft.m_91087_()); }
+                            try { choice.preset.apply(Minecraft.m_91087_()); }
                             catch (IOException e) { throw new UncheckedIOException(e); }
-                        }, options -> {
-                            for (int i = 0; i < PROFILES.length; i++)
-                                if (PROFILES[i].matches(options)) return Choice.values()[i];
-                            return Choice.Custom;
-                        }).build();
+                        }, GraphicsPresets::currentProfile).build();
                 event.addPage(new OptionPage(name, ImmutableList.of(OptionGroup.createBuilder().add(option).build())));
             });
         }
@@ -143,9 +157,10 @@ public final class GraphicsPresets {
         }
         @Override protected void m_7856_() {
             int y = Math.max(2, (f_96544_ - 94) / 2);
-            for (int i = 0; i < PROFILES.length; i++) {
-                Preset p = PROFILES[i];
-                Button button = Button.m_253074_(Component.m_237113_(p.name), b -> {
+            for (int i = 0; i < PROFILES.size(); i++) {
+                Choice choice = PROFILES.get(i);
+                Preset p = choice.preset;
+                Button button = Button.m_253074_(Component.m_237113_(choice.displayName()), b -> {
                     try {
                         p.apply(f_96541_);
                         m_7379_();
