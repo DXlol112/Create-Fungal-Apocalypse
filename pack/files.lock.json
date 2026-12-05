@@ -416,6 +416,46 @@
   "additions": [
     {
       "group": "infection",
+      "project": "The Biomass Must Grow",
+      "platform": "modrinth",
+      "project_id": "nTbQKr0v",
+      "file_id": "NobXiHQ4",
+      "filename": "TBMG.jar",
+      "version": "1.0",
+      "source": "https://modrinth.com/datapack/the-biomass-must-grow/version/NobXiHQ4",
+      "url": "https://cdn.modrinth.com/data/nTbQKr0v/versions/NobXiHQ4/TBMG.jar",
+      "license": "MIT",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "fadb64e4ca32f2f761d3dcf5aa11c07b3cdfba41f8407e6e0d33eb87ad8fe10d",
+      "loader_range": "[40,)",
+      "mod_ids": ["tbmg"],
+      "dependencies": [
+        {
+          "owner": "tbmg",
+          "id": "spore",
+          "range": "[2.1.3,)",
+          "side": "BOTH"
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "filename": "alms_fungal_infection_ammo_crafting-1.20.1_1.0.0.zip",
+      "enabled": true,
+      "platform": "curseforge",
+      "project_id": 1492603,
+      "file_id": 7794525,
+      "side": "client",
+      "target": "config/paxi/datapacks",
+      "source": "https://www.curseforge.com/minecraft/data-packs/alms-fungal-infection-ammo-crafting-additions/files/7794525",
+      "url": "https://mediafilez.forgecdn.net/files/7794/525/alms_fungal_infection_ammo_crafting-1.20.1_1.0.0.zip",
+      "sha256": "31b4014d97df29626449b7e6ac6fd9c6d5e56e0cf83fe5382b61261b323e0a2f",
+      "virus_check_required": false
+    },
+    {
+      "group": "infection",
       "project": "Spore: Infestation Expansion",
       "platform": "curseforge",
       "project_id": 1418940,

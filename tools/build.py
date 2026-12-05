@@ -1,4 +1,4 @@
-"""Assemble a local client export and dedicated server from pinned files."""
+"""Build the client release and the standalone server installer."""
 
 import argparse
 import json
@@ -7,7 +7,6 @@ import os
 import shutil
 import sys
 import tomllib
-import zipfile
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -15,77 +14,88 @@ from tempfile import TemporaryDirectory
 import upstream
 from archive_pack import archive as write_archive
 from archive_pack import write_setup
-from pack_build import (apply_overrides, assemble_server, base_inventory, checked_registry, curse_replacements,
-                        digest, fetch, install_addition, prepare_validation, read_json, required_mods,
-                        select_additions, unpack, write_json)
+from client_options import write_options
+from pack_build import (base_inventory, curse_replacements, digest, fetch, install_addition,
+                        prepare_validation, read_json, required_mods, select_additions, write_json)
 from publish_directory import publish
-from validate_mods import validate
+from registry_snapshot import read as read_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER_SETUP_ZIP = "CFA-Server-Setup.zip"
+CLIENT_CONFIGS = ("overrides/config/jei_plus_plus-client.toml", "overrides/config/vd-client.toml")
+CLIENT_BUNDLED_MODS = {"TBMG.jar"}
+CLIENT_LICENSES = ("licenses/LGPL-3.0.txt", "licenses/MIT-TBMG.txt")
+CLIENT_ASSETS = {
+    ("config/paxi/datapacks", "alms_fungal_infection_ammo_crafting-1.20.1_1.0.0.zip"),
+    ("mods", "pneumaticcraft-repressurized-6.0.20+mc1.20.1.jar"),
+    ("tacz", "bgy_ag_v1.0.0.zip"),
+} | {("mods", name) for name in CLIENT_BUNDLED_MODS}
 
 
-def client_manifest(source, lock, curse_files):
-    with zipfile.ZipFile(source) as archive:
-        manifest = json.loads(archive.read("manifest.json"))
-
+def verify_manifest(manifest, lock, base_files, curse_files):
     removed_ids = {row["project_id"] for row in lock["removed"]}
-    reused = [row for row in manifest["files"] if row["projectID"] not in removed_ids | curse_files.keys()]
-    reused.extend({"projectID": pid, "fileID": file["file_id"], "required": True}
-                  for pid, (entry, file) in curse_files.items() if entry["side"] != "server")
-    manifest.update(name="Create: Fungal Apocalypse", author="DXlol112", version=lock["version"], files=reused)
-    manifest["minecraft"]["modLoaders"][0]["id"] = f"forge-{lock['forge']}"
-    return manifest
-
-
-def assemble_client(source, client, lock, selected, files, curse_client_filenames, medical_report):
-    client.mkdir(parents=True)
-    logging.info("Распаковка и очистка исходных настроек")
-    unpack(source, client, {"overrides"}, {row["filename"] for row in lock["removed"]})
-    overrides = client / "overrides"
-    apply_overrides(ROOT, overrides, lock["version"])
-    xenon_config = overrides / "config/xenon++.toml"
-    xenon_config.write_bytes(upstream.without_xenon_darkness(xenon_config.read_bytes()))
-    upstream.patch_client_moon_phases(overrides, ROOT / "pack/client-moon-phases.toml")
-    branding = ROOT / "pack" / "branding"
-    menu = overrides / "config" / "fancymenu"
-    window_icons = menu / "assets" / "icons"
-    window_icons.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / "pack/fancymenu-options.txt", menu / "options.txt")
-    shutil.copyfile(branding / "icon.png", overrides / "icon.png")
-    for name in ("icon-16.png", "icon-32.png", "icon.icns"):
-        shutil.copyfile(branding / name, window_icons / name)
-    shutil.copyfile(overrides / "config/yosby/options.txt", overrides / "options.txt")
-
-    for entry in selected:
-        if "pneumaticcraft" in entry.get("mod_ids", []):
-            upstream.fix_pneumaticcraft_guide(files[entry["filename"]], overrides)
-        if entry["side"] != "server" and entry["filename"] not in curse_client_filenames:
-            install_addition(ROOT, entry, files[entry["filename"]], overrides, medical_report)
-    return overrides
-
-
-def verify_manifest(manifest, committed):
-    if ({(x["projectID"], x["fileID"], x["required"]) for x in committed["files"]} !=
-            {(x["projectID"], x["fileID"], x["required"]) for x in manifest["files"]} or
-            committed["version"] != manifest["version"] or committed["minecraft"] != manifest["minecraft"]):
+    expected = {(pid, int(row["fileID"]), True) for pid, row in base_files.items()
+                if pid not in removed_ids | curse_files.keys()}
+    expected.update((pid, file["file_id"], True) for pid, (entry, file) in curse_files.items()
+                    if entry["side"] != "server")
+    actual = {(row["projectID"], row["fileID"], row["required"]) for row in manifest["files"]}
+    loaders = [{"id": f"forge-{lock['forge']}", "primary": True}]
+    if (actual != expected or len(actual) != len(manifest["files"]) or manifest["overrides"] != "overrides"
+            or manifest["version"] != lock["version"] or manifest["minecraft"]["version"] != lock["minecraft"]
+            or manifest["minecraft"]["modLoaders"] != loaders):
         raise ValueError("manifest.json расходится с закреплённым профилем")
 
 
-def verify_mods(server, inventory, client_files):
-    logging.info("Проверка модов выделенного сервера")
-    errors = validate(server, "server", inventory)
-    if errors:
-        raise ValueError("\n".join(errors))
-    expected_client = {row["filename"] for row in inventory["mods"] if "client" in row["sides"]}
-    if expected_client != {n for n in client_files if n.endswith(".jar")}:
-        raise ValueError("Состав клиентского экспорта расходится с обязательными модами")
+def assemble_client(client, lock, assets, cache, progress_interval):
+    overrides = client / "overrides"
+    shared = (ROOT / "pack/server-setup-files.txt").read_text(encoding="utf-8").splitlines()
+    for name in [*(name for name in shared if name.startswith("overrides/")), *CLIENT_CONFIGS]:
+        source = (ROOT / name).resolve()
+        target = (client / name).resolve()
+        if not source.is_relative_to(ROOT / "overrides") or not target.is_relative_to(overrides.resolve()):
+            raise ValueError(f"Недопустимый путь файла клиента: {name}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+
+    config = overrides / "config"
+    (config / "bcc-common.toml").write_text(
+        '[general]\n'
+        'modpackProjectID = 1207025\n'
+        'modpackName = "Create: Fungal Apocalypse"\n'
+        f'modpackVersion = {json.dumps(lock["version"])}\n'
+        'useMetadata = false\n', encoding="utf-8")
+    (config / "xenon++.toml").write_text('[xenonextras.quality.darkness]\nmode = "OFF"\n', encoding="utf-8")
+    (config / "oculus.properties").write_text("enableShaders=false\n", encoding="utf-8")
+    (config / "sodiumdynamiclights-client.toml").write_text('mode = "FAST"\n', encoding="utf-8")
+    shutil.copyfile(ROOT / "pack/client-spore.toml", config / "sporeconfig.toml")
+    upstream.patch_client_moon_phases(overrides, ROOT / "pack/client-moon-phases.toml")
+    write_options(overrides / "options.txt", read_json(ROOT / "pack/client-options.json"))
+
+    for entry in assets:
+        source = fetch(entry, cache, progress_interval=progress_interval)
+        logging.info("SHA-256 совпадает: %s", source.name)
+        if "pneumaticcraft" in entry.get("mod_ids", []):
+            upstream.fix_pneumaticcraft_guide(source, overrides)
+        else:
+            install_addition(ROOT, entry, source, overrides, {})
+    return overrides
 
 
 def write_archives(output, client, version, settings):
+    shutil.copyfile(ROOT / "LICENSE", client / "LICENSE")
+    shutil.copyfile(ROOT / "pack/client-credits.md", client / "THIRD_PARTY_NOTICES.md")
+    (client / "licenses").mkdir()
+    for name in CLIENT_LICENSES:
+        shutil.copyfile(ROOT / "pack" / name, client / name)
+    source = client / "cfa-source"
+    shutil.copytree(ROOT / "tools/forge", source / "tools/forge")
+    shutil.copyfile(ROOT / "LICENSE", source / "LICENSE")
+    shutil.copyfile(ROOT / "tools/build_guard.py", source / "tools/build_guard.py")
+    (source / "pack").mkdir()
+    shutil.copyfile(ROOT / "pack/bunker-placement.json", source / "pack/bunker-placement.json")
     client_zip = output / f"Create Fungal Apocalypse {version}.zip"
-    client_checksum = write_archive(client, client_zip, {"manifest.json", "overrides/options.txt",
-                                                      "overrides/icon.png"}, settings)
+    required = {"manifest.json", "overrides/options.txt", "THIRD_PARTY_NOTICES.md", "LICENSE", *CLIENT_LICENSES}
+    client_checksum = write_archive(client, client_zip, required, settings)
 
     setup_zip = output / SERVER_SETUP_ZIP
     write_setup(ROOT, setup_zip)
@@ -98,58 +108,41 @@ def write_archives(output, client, version, settings):
 
 
 def build(lock, output, cache, settings):
-    base = lock["base"]
     selected = select_additions(lock)
     curse_files = curse_replacements(selected)
-    curse_client_filenames = {entry["filename"]: file.get("filename", entry["filename"])
-                             for entry, file in curse_files.values() if entry["side"] != "server"}
+    base_files = base_inventory(ROOT)
+    manifest = read_json(ROOT / "manifest.json")
+    verify_manifest(manifest, lock, base_files, curse_files)
+    inventory = required_mods(ROOT, lock, base_files, selected, curse_files)
+    assets = [entry for entry in selected if (entry["target"], entry["filename"]) in CLIENT_ASSETS]
+    if {(entry["target"], entry["filename"]) for entry in assets} != CLIENT_ASSETS:
+        raise ValueError("В закреплённом профиле отсутствует файл, указанный в условиях релиза")
 
-    total = 2 + len(selected)
     logging_settings = settings["logging"]
     progress_interval = logging_settings["progress_refresh_seconds" if sys.stdout.isatty()
                                          else "non_interactive_log_interval_seconds"]
-
-    def fetch_input(entry, index):
-        file = fetch(entry, cache, progress_interval=progress_interval)
-        logging.info("SHA-256 совпадает [%d/%d]: %s", index, total, file.name)
-        return file
-
-    logging.info("Проверка SHA-256 исходных пакетов и файлов профиля (всего файлов — %d)", total)
-    client_zip = fetch_input(base["client"], 1)
-    server_zip = fetch_input(base["server"], 2)
-    manifest = client_manifest(client_zip, lock, curse_files)
-    verify_manifest(manifest, read_json(ROOT / "manifest.json"))
-    files = {entry["filename"]: fetch_input(entry, index) for index, entry in enumerate(selected, 3)}
-    files[base["server"]["filename"]] = server_zip
-    logging.info("Проверка SHA-256 завершена")
-
-    output.mkdir(parents=True, exist_ok=True)
     client = output / "client"
-    server = output / "server"
-    medical_report = {}
-    assemble_server(ROOT, lock, server, files, selected, medical_report)
-    overrides = assemble_client(client_zip, client, lock, selected, files,
-                                curse_client_filenames, medical_report)
-    placement = overrides / upstream.BUNKER_DATAPACK
-    placement.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(server / upstream.BUNKER_DATAPACK, placement)
+    overrides = assemble_client(client, lock, assets, cache, progress_interval)
     write_json(client / "manifest.json", manifest)
-    write_json(output / "medical-changes.json", medical_report)
 
-    base_files = base_inventory(ROOT)
-    client_files = [curse_files[row["projectID"]][0]["filename"] if row["projectID"] in curse_files
-                    else base_files[row["projectID"]]["filename"] for row in manifest["files"]]
-    client_files.extend(item.name for item in (overrides / "mods").glob("*.jar"))
-    inventory = required_mods(ROOT, lock, base_files, selected, curse_files)
-    verify_mods(server, inventory, client_files)
-    registry = checked_registry(ROOT, server)
-    for target in (overrides, server):
-        prepare_validation(ROOT, target, inventory, registry)
+    embedded = {row["filename"]: row["sha256"] for row in read_json(ROOT / "pack/local-mods.json")}
+    embedded.update((row["filename"], row["sha256"]) for row in assets if row["filename"] in CLIENT_BUNDLED_MODS)
+    packaged = {item.name: digest(item) for item in (overrides / "mods").iterdir()}
+    if packaged != embedded:
+        raise ValueError("Встроенные JAR не совпадают с перечнем и SHA-256 релизного профиля")
 
-    client_download_names = [curse_client_filenames.get(name, name) for name in client_files]
-    server_files = [item.name for item in (server / "mods").glob("*.jar")]
-    for role, filenames in (("client", client_download_names), ("server", server_files)):
-        (output / f"{role}-files.txt").write_text("\n".join(sorted(filenames, key=str.casefold)) + "\n", encoding="utf-8")
+    downloads = [curse_files[pid] if pid in curse_files else (base_files[pid], base_files[pid])
+                 for pid in (row["projectID"] for row in manifest["files"])]
+    expected_client = {row["filename"] for row in inventory["mods"] if "client" in row["sides"]}
+    manifest_mods = {entry["filename"] for entry, _ in downloads if entry["filename"].endswith(".jar")}
+    if (manifest_mods | embedded.keys()) != expected_client:
+        raise ValueError("Состав клиентского экспорта расходится с обязательными модами")
+
+    registry = read_registry(ROOT / "pack/quest-registry.json.gz")
+    prepare_validation(ROOT, overrides, inventory, registry, cfa_texts_only=True)
+    filenames = sorted([*embedded, *(file.get("filename", entry["filename"]) for entry, file in downloads)],
+                       key=str.casefold)
+    (output / "client-files.txt").write_text("\n".join(filenames) + "\n", encoding="utf-8")
     write_archives(output, client, manifest["version"], settings)
 
 

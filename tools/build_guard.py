@@ -68,11 +68,14 @@ def build_guard(root, classpath, javac):
     with TemporaryDirectory(prefix=".cfa-guard-", dir=root) as tmp:
         stage = Path(tmp)
         resources = compile_guard(forge, stage, classpath, javac)
+        resources["cfa/bunker-placement.json"] = (root / "pack/bunker-placement.json").read_bytes()
+        resources["LICENSE"] = (root / "LICENSE").read_bytes()
         guard = target / "cfa-validator-1.0.0.jar"
         companion = target / "cfa-profile-1.0.0.jar"
-        profile = {"pack.mcmeta": resources["pack.mcmeta"], "META-INF/mods.toml": b'''modLoader="lowcodefml"
+        profile = {"pack.mcmeta": resources["pack.mcmeta"], "LICENSE": resources["LICENSE"],
+                   "META-INF/mods.toml": b'''modLoader="lowcodefml"
 loaderVersion="[47,48)"
-license="See pack license"
+license="GPL-3.0-only"
 [[mods]]
 modId="cfa_profile"
 version="1.0.0"

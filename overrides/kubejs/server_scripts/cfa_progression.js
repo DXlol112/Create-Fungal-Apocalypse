@@ -1,4 +1,16 @@
 ServerEvents.recipes(event => {
+  const stoneToolIngredients = { C: 'minecraft:cobblestone', S: 'minecraft:stick' };
+  const stoneTools = [
+    ['stone_axe', ['CC', 'SC', 'S '], 'axe_fix_1'],
+    ['stone_axe', ['CC', 'CS', ' S'], 'axe_fix_2'],
+    ['stone_pickaxe', ['CCC', ' S ', ' S '], 'pickaxe_fix'],
+    ['stone_shovel', ['C', 'S', 'S'], 'shovel_fix'],
+  ];
+  ['stone_axe', 'stone_pickaxe', 'stone_shovel'].forEach(tool => event.remove({ id: 'minecraft:' + tool }));
+  stoneTools.forEach(([tool, pattern, id]) => {
+    event.shaped('minecraft:' + tool, pattern, stoneToolIngredients).id('spore_infection_modpack:' + id);
+  });
+
   if (Platform.isLoaded('create_quarry')) {
     event.replaceInput({ id: 'create_quarry:quarry' }, 'create:brass_casing', 'create:precision_mechanism');
   }

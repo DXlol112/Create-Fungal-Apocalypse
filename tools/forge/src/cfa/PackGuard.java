@@ -50,6 +50,7 @@ public final class PackGuard {
             }
             for (String file : missing.values()) errors.add("Missing required mod: " + file);
             if (!errors.isEmpty()) throw new IOException(String.join("\n", errors));
+            BunkerPlacement.prepare(instance);
             Files.writeString(log, side + " OK\n");
         } catch (Exception failure) {
             Files.writeString(log, failure.toString() + "\n");

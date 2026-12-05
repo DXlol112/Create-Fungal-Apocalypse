@@ -1,0 +1,14 @@
+[general]
+maxPFRangeSense = 64
+awareness_Light_OnlyZombies = true
+sightRange = 6
+omniscient = false
+seeThroughWalls = false
+scentStrength = 60
+soundStrength = 60
+zombieRandSpeedBoost = 0.3
+noisyZombiesReinforceOddsTo1 = 5
+blockBreakEvent_Active = true
+blockHittingEvent_Active = true
+blockHittingEvent_OddsTo1 = 20
+blockBreakEvent_PlayersOnly = false

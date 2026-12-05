@@ -8,7 +8,7 @@
 
 ## Build and Run
 
-- Run `python tools/build.py --output dist/dev` from the root with Python 3.11+. It verifies pinned SHA-256 hashes and produces the client ZIP, `CFA-Server-Setup.zip`, and an unpacked `server/` directory. Use a fresh output directory for each build.
+- Run `python tools/build.py --output dist/dev` from the root with Python 3.11+. It checks pinned SHA-256 hashes and produces the public client ZIP, `CFA-Server-Setup.zip`, and `SHA256SUMS`. Use a fresh output directory for each build.
 - Import `Create Fungal Apocalypse <version>.zip` into Prism Launcher and select Java 17. For a dedicated server, run `CFA-Server-Setup.zip` on Linux as described in [README.md](README.md). Run `bash manage.sh start` in the prepared server directory with `tmux` and `flock` available.
 
 ## Style and Naming

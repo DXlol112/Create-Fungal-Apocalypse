@@ -5,35 +5,19 @@ import zipfile
 from client_options import read_options, without_voice_bindings, write_options
 
 
-BUNKER_JAR = "UndergroundBunkers-1.0.5-1.20.x-forge.jar"
-BUNKER_ENTRY = "data/underground_bunkers/worldgen/structure_set/minor_structures.json"
-BUNKER_DATAPACK = f"config/paxi/datapacks/cfa_bunkers/{BUNKER_ENTRY}"
 UPSTREAM_GUI_PACK = "TheFungalInfectionResources.zip"
 EXCLUDED = (
     "config/voicechat/", "config/voicechat-client.toml", "config/bhmenu-client.toml",
     "config/fancy_hotbar.json5", "config/drippyloadingscreen/", "config/jei/world/",
     "config/fancymenu/", f"config/paxi/resourcepacks/{UPSTREAM_GUI_PACK}",
     "config/ftbquests/quests/",
+    "config/paxi/datapacks/ImmersiveBunkerItems.zip", "config/paxi/datapacks/TBMG.jar",
 )
 
 
 def excluded(path):
     name = path.removeprefix("overrides/")
     return any(name.startswith(rule) if rule.endswith("/") else name == rule for rule in EXCLUDED)
-
-
-def without_xenon_darkness(config):
-    # Vulcan's flashlight needs the scene's ambient light to brighten unlit surfaces.
-    sections = re.split(rb"(?m)^(?=[ \t]*\[)", config)
-    for index, section in enumerate(sections):
-        if section.partition(b"\n")[0].strip() != b"[xenonextras.quality.darkness]":
-            continue
-        sections[index], count = re.subn(rb'(?m)^([ \t]*mode[ \t]*=[ \t]*)"[A-Z_]+"',
-                                         rb'\g<1>"OFF"', section)
-        if count == 1:
-            return b"".join(sections)
-        break
-    raise ValueError("Не найдено однозначное значение режима True Darkness в config/xenon++.toml")
 
 
 def patch_client_moon_phases(target, profile):
@@ -96,14 +80,3 @@ def patch_bcc(instance, version):
     content = re.sub(r'(?m)^([ \t]*modpackVersion[ \t]*=[ \t]*).+$',
                      lambda match: match[1] + json.dumps(version), content)
     config.write_text(content, encoding="utf-8")
-
-
-def write_bunker_datapack(root, server):
-    with zipfile.ZipFile(server / "mods" / BUNKER_JAR) as archive:
-        structures = json.loads(archive.read(BUNKER_ENTRY))
-    settings = json.loads((root / "pack/bunker-placement.json").read_text(encoding="utf-8"))
-    placement = structures["placement"]
-    structures["placement"] = {"type": placement["type"], **placement, **settings}
-    destination = server / BUNKER_DATAPACK
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(structures, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -252,7 +252,6 @@ def assemble_server(root, lock, target, files, additions, medical_report):
         if entry["side"] != "client":
             logging.info("Установка на сервер: %s", entry["filename"])
             install_addition(root, entry, files[entry["filename"]], target, medical_report)
-    upstream.write_bunker_datapack(root, target)
     for name in SERVER_FILES:
         (target / name).write_text((root / "server" / name).read_text(encoding="utf-8"),
                                    encoding="utf-8", newline="\n")

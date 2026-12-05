@@ -1,0 +1,10 @@
+[general]
+awareness_Sound = true
+awareness_Scent = false
+awareness_Light = true
+awareness_Sound_OverworldOnly = false
+noisyZombies = true
+noisyPistons = true
+wanderingHordes = false
+soundAlerts = false
+soundInvestigates = true
