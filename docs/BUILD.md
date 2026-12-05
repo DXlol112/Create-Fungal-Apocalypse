@@ -30,6 +30,8 @@ python tools/build.py --output dist/dev
 
 См. [назначения клавиш](GAMEPLAY.md#управление) и [графические профили](GAMEPLAY.md#графические-профили).
 
+Чтобы видеть скины на сервере с `online-mode=false`, каждому игроку нужен клиент с OfflineSkins. Лаунчер загрузит мод при импорте сборки. Если скин игрока не загрузился автоматически, положите PNG с именем `<ник>.png` в папку `cachedImages/skins` внутри папки Minecraft своего экземпляра Prism. Пользовательские PNG загружаются локально на каждом клиенте. [OfflineSkins для Forge 1.20.1](https://www.curseforge.com/minecraft/mc-mods/offlineskins/files/4592954)
+
 ### Обновление клиента
 
 Из корня репозитория выполните `python tools/update_instance.py --side client --old OLD --prepared NEW --output RESULT`. Укажите старый профиль, новый полностью импортированный профиль и отдельный выходной каталог. Скрипт переносит текущий язык, назначения клавиш, графику, сохранения и закладки JEI.

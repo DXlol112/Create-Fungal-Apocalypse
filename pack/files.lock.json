@@ -2529,6 +2529,37 @@
       "base_file": null,
       "enabled": true,
       "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "multiplayer",
+      "project": "OfflineSkins",
+      "platform": "curseforge",
+      "project_id": 241420,
+      "file_id": 4592954,
+      "filename": "offlineskins-1.20.1-v1.jar",
+      "version": "1.20.1-v1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/offlineskins/files/4592954",
+      "url": "https://mediafilez.forgecdn.net/files/4592/954/offlineskins-1.20.1-v1.jar",
+      "side": "client",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "ac4eb2a373b83a0383cd89e5dbb763f61776415ccb6371ec168365a8ea1bcddf",
+      "license": "MIT License",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "offlineskins"
+      ],
+      "dependencies": [
+        {
+          "owner": "offlineskins",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "metadata-only"
     }
   ]
 }
