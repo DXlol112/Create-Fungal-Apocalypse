@@ -5,9 +5,6 @@ import zipfile
 from client_options import read_options, without_voice_bindings, write_options
 
 
-BUNKER_JAR = "UndergroundBunkers-1.0.5-1.20.x-forge.jar"
-BUNKER_ENTRY = "data/underground_bunkers/worldgen/structure_set/minor_structures.json"
-BUNKER_DATAPACK = f"config/paxi/datapacks/cfa_bunkers/{BUNKER_ENTRY}"
 UPSTREAM_GUI_PACK = "TheFungalInfectionResources.zip"
 EXCLUDED = (
     "config/voicechat/", "config/voicechat-client.toml", "config/bhmenu-client.toml",
@@ -96,14 +93,3 @@ def patch_bcc(instance, version):
     content = re.sub(r'(?m)^([ \t]*modpackVersion[ \t]*=[ \t]*).+$',
                      lambda match: match[1] + json.dumps(version), content)
     config.write_text(content, encoding="utf-8")
-
-
-def write_bunker_datapack(root, server):
-    with zipfile.ZipFile(server / "mods" / BUNKER_JAR) as archive:
-        structures = json.loads(archive.read(BUNKER_ENTRY))
-    settings = json.loads((root / "pack/bunker-placement.json").read_text(encoding="utf-8"))
-    placement = structures["placement"]
-    structures["placement"] = {"type": placement["type"], **placement, **settings}
-    destination = server / BUNKER_DATAPACK
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(structures, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

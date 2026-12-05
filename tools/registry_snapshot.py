@@ -6,6 +6,9 @@ import json
 import zipfile
 from pathlib import Path
 
+RUNTIME_BUNKER_PLACEMENT = ("config/paxi/datapacks/cfa_bunkers/data/underground_bunkers/"
+                            "worldgen/structure_set/minor_structures.json")
+
 
 def zip_contents_digest(path):
     with zipfile.ZipFile(path) as archive:
@@ -27,6 +30,9 @@ def fingerprint(instance):
                     "cfa-validator-1.0.0.jar", "cfa-profile-1.0.0.jar"}:
                 continue
             name = path.relative_to(instance).as_posix()
+            if name == RUNTIME_BUNKER_PLACEMENT:
+                # This generated override affects structure placement, outside the quest export.
+                continue
             if path.suffix == ".zip":
                 # The local BgyAg build uses the host ZIP implementation.
                 checksum = zip_contents_digest(path)

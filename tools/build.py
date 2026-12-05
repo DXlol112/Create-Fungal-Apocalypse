@@ -83,9 +83,16 @@ def verify_mods(server, inventory, client_files):
 
 
 def write_archives(output, client, version, settings):
+    shutil.copyfile(ROOT / "LICENSE", client / "LICENSE")
+    source = client / "cfa-source"
+    shutil.copytree(ROOT / "tools/forge", source / "tools/forge")
+    shutil.copyfile(ROOT / "LICENSE", source / "LICENSE")
+    shutil.copyfile(ROOT / "tools/build_guard.py", source / "tools/build_guard.py")
+    (source / "pack").mkdir()
+    shutil.copyfile(ROOT / "pack/bunker-placement.json", source / "pack/bunker-placement.json")
     client_zip = output / f"Create Fungal Apocalypse {version}.zip"
     client_checksum = write_archive(client, client_zip, {"manifest.json", "overrides/options.txt",
-                                                      "overrides/icon.png"}, settings)
+                                                        "overrides/icon.png", "LICENSE"}, settings)
 
     setup_zip = output / SERVER_SETUP_ZIP
     write_setup(ROOT, setup_zip)
@@ -130,9 +137,6 @@ def build(lock, output, cache, settings):
     assemble_server(ROOT, lock, server, files, selected, medical_report)
     overrides = assemble_client(client_zip, client, lock, selected, files,
                                 curse_client_filenames, medical_report)
-    placement = overrides / upstream.BUNKER_DATAPACK
-    placement.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(server / upstream.BUNKER_DATAPACK, placement)
     write_json(client / "manifest.json", manifest)
     write_json(output / "medical-changes.json", medical_report)
 

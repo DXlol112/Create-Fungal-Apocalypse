@@ -17,6 +17,7 @@ python tools/build.py --output dist/dev
 В выходном каталоге находятся `Create Fungal Apocalypse <версия>.zip` для импорта в Prism или другой лаунчер с поддержкой CurseForge, `CFA-Server-Setup.zip` для установки выделенного сервера на Linux, распакованные профили `client/` и `server/`, списки файлов и сравнение медицинских рецептов. `SHA256SUMS` содержит контрольные суммы обоих ZIP. В Linux проверьте их командой `sha256sum -c SHA256SUMS`. В PowerShell используйте `Get-FileHash *.zip`.
 
 Служебные JAR собираются из [Java-исходников](../tools/forge) командой `python tools/build_guard.py --classpath-file CP.txt`. Файл содержит одну строку classpath с установленными SRG Minecraft/Forge и зависимостями этого профиля. Нужен javac с поддержкой `--release 17`. Команда обновляет JAR и `pack/local-mods.json`. Изменение серверных игровых модов или скриптов требует свежего [экспорта реестров](QUEST_PROGRESSION.md#проверка-квестов).
+Клиентский ZIP содержит `LICENSE` и исходники обоих служебных JAR с параметрами размещения бункеров и скриптом сборки в `cfa-source/`.
 
 Оригинальная сборка распространяется автором на CurseForge под All Rights Reserved. Пакеты, созданные сборщиком из её файлов и файлов других авторов, предназначены для личной установки. Перед публикацией составного пакета нужны права на включённые файлы. **bgy_ag by 碧根果Ag**. Сборщик локально применяет баланс к `data/` полного пака с сохранением ресурсов и лицензии. [Автор bgy_ag](https://space.bilibili.com/3546390680570138) · [Страница пака](https://www.curseforge.com/minecraft/customization/tacz-lrtactical-bgyags-consumables)
 
@@ -86,7 +87,7 @@ python tools/build.py --server-setup --output dist/server-setup
 | `bcc-common.toml` | Установщик обновляет имя и версию профиля в исходной конфигурации BCC. |
 | `ImmersiveBunkerItems.zip`, `alms_fungal_infection_ammo_crafting-1.20.1_1.0.0.zip`, `TBMG.jar` в `config/paxi/datapacks/` | Исходные данные бункеров, рецептов боеприпасов и других настроек Paxi распаковываются из серверного архива. |
 | `config/paxi/resourcepacks/TheFungalInfectionResources.zip` и ресурсы FancyMenu | Оформление исходного клиента. Профиль CFA исключает эти ресурсы при распаковке. |
-| `minor_structures.json` для `cfa_bunkers` | Правило спавна бункеров создаётся локально из закреплённого JAR Underground Bunkers с изменённой частотой. |
+| `minor_structures.json` для `cfa_bunkers` | При запуске Minecraft `cfa-validator` читает файл из установленного Underground Bunkers, применяет параметры CFA и записывает датапак для Paxi до загрузки мира. |
 | `bgy_ag_v1.0.0.zip` и остальные сторонние JAR из [files.lock.json](../pack/files.lock.json) | Обязательные дополнения загружаются с CurseForge или Modrinth. Баланс BgyAg применяется локально с сохранением лицензии пака. |
 | `forge-1.20.1-47.4.28-installer.jar` и файлы из `forge_dependencies` | Официальный установщик, его библиотеки, сервер Minecraft и таблица сопоставления имён загружаются с Forge и Mojang. |
 | `ru_ru.json` в пространствах имён `create_quarry`, `ftbchunks`, `ftbfiltersystem`, `ftblibrary`, `ftbquests`, `ftbteams` и `vfl` | Дополнительные переводы интерфейса для локальной сборки клиента. |

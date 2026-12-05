@@ -92,6 +92,7 @@ tools/client_options.py
 tools/forge/resources/META-INF/mods.toml
 tools/forge/resources/cfa.client.mixins.json
 tools/forge/resources/pack.mcmeta
+tools/forge/src/cfa/BunkerPlacement.java
 tools/forge/src/cfa/GraphicsPresets.java
 tools/forge/src/cfa/PackGuard.java
 tools/forge/src/cfa/QuestGuard.java

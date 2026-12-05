@@ -1,11 +1,11 @@
 modLoader="javafml"
 loaderVersion="[47,48)"
-license="See pack license"
+license="GPL-3.0-only"
 [[mods]]
 modId="cfa_validator"
 version="1.0.0"
 displayName="Create: Fungal Apocalypse"
-description="Pack integrity, physical key labels, inventory controls and graphics presets."
+description="Pack integrity, bunker placement, physical key labels, inventory controls and graphics presets."
 [[dependencies.cfa_validator]]
 modId="forge"
 mandatory=true
