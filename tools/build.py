@@ -15,21 +15,21 @@ import upstream
 from archive_pack import archive as write_archive
 from archive_pack import write_setup
 from client_options import write_options
-from pack_build import (base_inventory, curse_replacements, digest, fetch, install_addition,
+from pack_build import (base_inventory, check_download_url, curse_replacements, digest, fetch, install_addition,
                         prepare_validation, read_json, required_mods, select_additions, write_json)
 from publish_directory import publish
 from registry_snapshot import read as read_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER_SETUP_ZIP = "CFA-Server-Setup.zip"
-CLIENT_CONFIGS = ("overrides/config/jei_plus_plus-client.toml", "overrides/config/vd-client.toml")
-CLIENT_BUNDLED_MODS = {"TBMG.jar"}
+CLIENT_CONFIGS = ("overrides/config/jei_plus_plus-client.toml", "overrides/config/supplementaries-client.toml",
+                  "overrides/config/vd-client.toml")
 CLIENT_LICENSES = ("licenses/LGPL-3.0.txt", "licenses/MIT-TBMG.txt")
 CLIENT_ASSETS = {
     ("config/paxi/datapacks", "alms_fungal_infection_ammo_crafting-1.20.1_1.0.0.zip"),
     ("mods", "pneumaticcraft-repressurized-6.0.20+mc1.20.1.jar"),
     ("tacz", "bgy_ag_v1.0.0.zip"),
-} | {("mods", name) for name in CLIENT_BUNDLED_MODS}
+}
 
 
 def verify_manifest(manifest, lock, base_files, curse_files):
@@ -58,15 +58,29 @@ def assemble_client(client, lock, assets, cache, progress_interval):
         shutil.copyfile(source, target)
 
     config = overrides / "config"
+    branding = ROOT / "pack/branding"
+    shutil.copyfile(branding / "icon.png", client / "icon.png")
+    fancy_menu = config / "fancymenu"
+    window_icons = fancy_menu / "assets/icons"
+    window_icons.mkdir(parents=True)
+    shutil.copyfile(ROOT / "pack/fancymenu-options.txt", fancy_menu / "options.txt")
+    for name in ("icon-16.png", "icon-32.png", "icon.icns"):
+        shutil.copyfile(branding / name, window_icons / name)
+
     (config / "bcc-common.toml").write_text(
         '[general]\n'
         'modpackProjectID = 1207025\n'
         'modpackName = "Create: Fungal Apocalypse"\n'
         f'modpackVersion = {json.dumps(lock["version"])}\n'
         'useMetadata = false\n', encoding="utf-8")
-    (config / "xenon++.toml").write_text('[xenonextras.quality.darkness]\nmode = "OFF"\n', encoding="utf-8")
+    (config / "xenon++.toml").write_text(
+        '[xenonextras.general]\n'
+        'fpsDisplay = "OFF"\n\n'
+        '[xenonextras.quality.darkness]\n'
+        'mode = "OFF"\n', encoding="utf-8")
     (config / "oculus.properties").write_text("enableShaders=false\n", encoding="utf-8")
-    (config / "sodiumdynamiclights-client.toml").write_text('mode = "FAST"\n', encoding="utf-8")
+    (config / "sodiumdynamiclights-client.toml").write_text(
+        '[sodiumdynamiclights]\nmode = "FAST"\n', encoding="utf-8")
     shutil.copyfile(ROOT / "pack/client-spore.toml", config / "sporeconfig.toml")
     upstream.patch_client_moon_phases(overrides, ROOT / "pack/client-moon-phases.toml")
     write_options(overrides / "options.txt", read_json(ROOT / "pack/client-options.json"))
@@ -77,7 +91,7 @@ def assemble_client(client, lock, assets, cache, progress_interval):
         if "pneumaticcraft" in entry.get("mod_ids", []):
             upstream.fix_pneumaticcraft_guide(source, overrides)
         else:
-            install_addition(ROOT, entry, source, overrides, {})
+            install_addition(ROOT, entry, source, overrides)
     return overrides
 
 
@@ -94,7 +108,8 @@ def write_archives(output, client, version, settings):
     (source / "pack").mkdir()
     shutil.copyfile(ROOT / "pack/bunker-placement.json", source / "pack/bunker-placement.json")
     client_zip = output / f"Create Fungal Apocalypse {version}.zip"
-    required = {"manifest.json", "overrides/options.txt", "THIRD_PARTY_NOTICES.md", "LICENSE", *CLIENT_LICENSES}
+    required = {"manifest.json", "icon.png", "overrides/options.txt", "overrides/config/fancymenu/options.txt",
+                "overrides/config/supplementaries-client.toml", "THIRD_PARTY_NOTICES.md", "LICENSE", *CLIENT_LICENSES}
     client_checksum = write_archive(client, client_zip, required, settings)
 
     setup_zip = output / SERVER_SETUP_ZIP
@@ -114,6 +129,18 @@ def build(lock, output, cache, settings):
     manifest = read_json(ROOT / "manifest.json")
     verify_manifest(manifest, lock, base_files, curse_files)
     inventory = required_mods(ROOT, lock, base_files, selected, curse_files)
+
+    downloads = [curse_files[pid] if pid in curse_files else (base_files[pid], base_files[pid])
+                 for pid in (row["projectID"] for row in manifest["files"])]
+    manifest_mods = {entry["filename"] for entry, _ in downloads if entry["filename"].endswith(".jar")}
+    client_datapacks = [entry for entry in selected if entry["target"] == "mods"
+                        and entry["mod_ids"] == ["tbmg"] and entry["side"] != "server"
+                        and entry["filename"] not in manifest_mods]
+    if client_datapacks:
+        tbmg, = client_datapacks
+        check_download_url(tbmg["url"])
+        inventory["client_tbmg"] = {key: tbmg[key] for key in ("url", "sha256")}
+
     assets = [entry for entry in selected if (entry["target"], entry["filename"]) in CLIENT_ASSETS]
     if {(entry["target"], entry["filename"]) for entry in assets} != CLIENT_ASSETS:
         raise ValueError("В закреплённом профиле отсутствует файл, указанный в условиях релиза")
@@ -126,21 +153,19 @@ def build(lock, output, cache, settings):
     write_json(client / "manifest.json", manifest)
 
     embedded = {row["filename"]: row["sha256"] for row in read_json(ROOT / "pack/local-mods.json")}
-    embedded.update((row["filename"], row["sha256"]) for row in assets if row["filename"] in CLIENT_BUNDLED_MODS)
     packaged = {item.name: digest(item) for item in (overrides / "mods").iterdir()}
     if packaged != embedded:
         raise ValueError("Встроенные JAR не совпадают с перечнем и SHA-256 релизного профиля")
 
-    downloads = [curse_files[pid] if pid in curse_files else (base_files[pid], base_files[pid])
-                 for pid in (row["projectID"] for row in manifest["files"])]
     expected_client = {row["filename"] for row in inventory["mods"] if "client" in row["sides"]}
-    manifest_mods = {entry["filename"] for entry, _ in downloads if entry["filename"].endswith(".jar")}
-    if (manifest_mods | embedded.keys()) != expected_client:
+    download_mods = manifest_mods | {entry["filename"] for entry in client_datapacks}
+    if download_mods & embedded.keys() or (download_mods | embedded.keys()) != expected_client:
         raise ValueError("Состав клиентского экспорта расходится с обязательными модами")
 
     registry = read_registry(ROOT / "pack/quest-registry.json.gz")
     prepare_validation(ROOT, overrides, inventory, registry, cfa_texts_only=True)
-    filenames = sorted([*embedded, *(file.get("filename", entry["filename"]) for entry, file in downloads)],
+    filenames = sorted([*embedded, *(file.get("filename", entry["filename"]) for entry, file in downloads),
+                        *(entry["filename"] for entry in client_datapacks)],
                        key=str.casefold)
     (output / "client-files.txt").write_text("\n".join(filenames) + "\n", encoding="utf-8")
     write_archives(output, client, manifest["version"], settings)
@@ -148,11 +173,14 @@ def build(lock, output, cache, settings):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "dist" / "alpha")
+    parser.add_argument("--output", type=Path,
+                        help="новый каталог вывода (dist/<версия> или dist/server-setup по умолчанию)")
     parser.add_argument("--cache", type=Path, default=ROOT / ".cache")
     parser.add_argument("--server-setup", action="store_true", help=f"собрать только {SERVER_SETUP_ZIP}")
     args = parser.parse_args()
-    output = args.output.absolute()
+    lock = read_json(ROOT / "pack/files.lock.json")
+    default_output = ROOT / "dist" / ("server-setup" if args.server_setup else lock["version"])
+    output = (args.output or default_output).absolute()
     output = output.parent.resolve() / output.name
     if os.path.lexists(output):
         parser.error("укажите новый каталог вывода")
@@ -180,7 +208,7 @@ def main():
                         handlers=[logging.FileHandler(logfile, encoding="utf-8"), logging.StreamHandler(sys.stdout)])
     with TemporaryDirectory(prefix="cfa-", dir=output.parent) as temp:
         result = Path(temp) / "build"
-        build(read_json(ROOT / "pack" / "files.lock.json"), result, cache, settings)
+        build(lock, result, cache, settings)
         publish(result, output)
     print(output)
 

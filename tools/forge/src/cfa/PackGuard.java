@@ -3,6 +3,7 @@ package cfa;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import java.io.InputStream;
@@ -11,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.DigestInputStream;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HexFormat;
@@ -18,7 +20,15 @@ import java.util.Map;
 
 @Mod("cfa_validator")
 public final class PackGuard {
-    public PackGuard() throws Exception {
+    static String sha256(Path path) throws IOException, NoSuchAlgorithmException {
+        var digest = MessageDigest.getInstance("SHA-256");
+        try (InputStream input = new DigestInputStream(Files.newInputStream(path), digest)) {
+            input.transferTo(java.io.OutputStream.nullOutputStream());
+        }
+        return HexFormat.of().formatHex(digest.digest());
+    }
+
+    public PackGuard(FMLJavaModLoadingContext context) throws Exception {
         Path instance = FMLPaths.GAMEDIR.get();
         String side = FMLEnvironment.dist.isClient() ? "client" : "server";
         Path log = instance.resolve("logs/cfa-mod-validation.log");
@@ -39,17 +49,17 @@ public final class PackGuard {
             var errors = new ArrayList<String>();
             try (var jars = Files.newDirectoryStream(instance.resolve("mods"), "*.jar")) {
                 for (Path jar : jars) {
-                    var digest = MessageDigest.getInstance("SHA-256");
-                    try (InputStream input = new DigestInputStream(Files.newInputStream(jar), digest)) {
-                        input.transferTo(java.io.OutputStream.nullOutputStream());
-                    }
-                    if (missing.remove(HexFormat.of().formatHex(digest.digest())) == null) {
+                    if (missing.remove(sha256(jar)) == null) {
                         errors.add("Unexpected, duplicate or modified JAR: " + jar.getFileName());
                     }
                 }
             }
+            JsonObject tbmg = inventory.getAsJsonObject("client_tbmg");
+            boolean loadTbmg = side.equals("client") && tbmg != null
+                    && missing.remove(tbmg.get("sha256").getAsString()) != null;
             for (String file : missing.values()) errors.add("Missing required mod: " + file);
             if (!errors.isEmpty()) throw new IOException(String.join("\n", errors));
+            if (loadTbmg) TbmgDataPack.prepare(instance, tbmg, context.getModEventBus());
             BunkerPlacement.prepare(instance);
             Files.writeString(log, side + " OK\n");
         } catch (Exception failure) {

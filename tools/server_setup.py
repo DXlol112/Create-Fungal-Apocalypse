@@ -147,7 +147,7 @@ def install(archive_path, output, cache, downloads):
         with zipfile.ZipFile(archive_path) as bundle:
             bundle.extractall(root)
         stage = work / "server"
-        assemble_server(root, lock, stage, files, additions, {})
+        assemble_server(root, lock, stage, files, additions)
         inventory = required_mods(root, lock, base_inventory(root), additions, curse_replacements(additions))
         prepare_validation(root, stage, inventory, checked_registry(root, stage), cfa_texts_only=True)
         install_forge(java, stage, lock, files, work)

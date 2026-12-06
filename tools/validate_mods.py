@@ -29,6 +29,10 @@ def validate(instance, side, expected):
             errors.append(f"Посторонний JAR или неверная версия: {path.name}")
         elif not zipfile.is_zipfile(path):
             errors.append(f"Повреждённый архив: {path.name}")
+    if side == "client" and (pin := expected.get("client_tbmg")) and pin["sha256"] not in found:
+        cache = instance / "config/cfa/downloads/TBMG.jar"
+        if cache.is_file() and checksum(cache) == pin["sha256"] and zipfile.is_zipfile(cache):
+            found[pin["sha256"]].append(cache.name)
     for digest, row in by_hash.items():
         if digest not in found:
             errors.append(f"Отсутствует: {row['filename']} ({digest})")
