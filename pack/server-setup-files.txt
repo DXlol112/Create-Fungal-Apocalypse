@@ -26,6 +26,7 @@ overrides/config/ftbquests/quests/chapters/cfa_start.snbt
 overrides/config/ftbquests/quests/chapters/cfa_tactics.snbt
 overrides/config/ftbquests/quests/data.snbt
 overrides/config/incontrol/spawn.json
+overrides/config/lithium.properties
 overrides/config/paxi/datapacks/cfa_bunkers/pack.mcmeta
 overrides/config/paxi/datapacks/cfa_bunker_rewards/data/underground_bunkers/loot_tables/chests/underground_bunker/underground_bunker_normal.json
 overrides/config/paxi/datapacks/cfa_bunker_rewards/data/underground_bunkers/loot_tables/chests/underground_bunker/underground_bunker_supply.json
@@ -91,7 +92,6 @@ pack/files.lock.json
 pack/local-mods.json
 pack/quest-id-migration.json
 pack/quest-registry.json.gz
-pack/server-setup-files.txt
 server/backup.py
 server/backup.toml
 server/manage.sh
@@ -108,6 +108,7 @@ tools/forge/src/cfa/BunkerPlacement.java
 tools/forge/src/cfa/GraphicsPresets.java
 tools/forge/src/cfa/PackGuard.java
 tools/forge/src/cfa/QuestGuard.java
+tools/forge/src/cfa/TbmgDataPack.java
 tools/forge/src/cfa/mixin/KeyNames.java
 tools/forge/src/cfa/mixin/Sidebar.java
 tools/pack_build.py

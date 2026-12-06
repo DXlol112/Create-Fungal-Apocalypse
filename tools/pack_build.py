@@ -128,7 +128,7 @@ def unpack(file, target, roots, excluded):
                 shutil.copyfileobj(source, destination)
 
 
-def pack_medical(source, target, report, root):
+def pack_medical(source, target, root):
     changes = read_json(root / "pack" / "bgyag-balance.json")
     edits = {}
     with zipfile.ZipFile(source) as original:
@@ -137,8 +137,6 @@ def pack_medical(source, target, report, root):
             index_path = f"data/bgy_ag/index/consumable/{name}.json"
             recipe = json.loads(original.read(recipe_path))
             index = json.loads(original.read(index_path))
-            before_recipe = json.loads(original.read(recipe_path))
-            before_stats = json.loads(original.read(index_path))["data"]
             if "ingredients" in change:
                 previous = {v["item"]["item"]: v["count"] for v in recipe["materials"] if "item" in v["item"]}
                 for ingredient, count in change["ingredients"].items():
@@ -154,22 +152,8 @@ def pack_medical(source, target, report, root):
             if "output" in change:
                 recipe["result"]["item"]["count"] = change["output"]
             index["data"].update(change.get("stats", {}))
-            report[name] = {"before": {"recipe": before_recipe, "stats": before_stats},
-                            "after": {"recipe": recipe, "stats": index["data"]}}
             edits[recipe_path] = recipe
             edits[index_path] = index
-
-        for path in original.namelist():
-            if not path.startswith("data/bgy_ag/index/consumable/") or not path.endswith(".json"):
-                continue
-            name = PurePosixPath(path).stem
-            if name in report:
-                continue
-            unchanged = {
-                "recipe": json.loads(original.read(f"data/bgy_ag/recipes/consumable/{name}.json")),
-                "stats": json.loads(original.read(path))["data"],
-            }
-            report[name] = {"before": unchanged, "after": unchanged}
 
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as result:
             for entry in original.infolist():
@@ -179,6 +163,16 @@ def pack_medical(source, target, report, root):
                     data = original.read(entry)
                 result.writestr(entry, data)
             result.writestr(zipfile.ZipInfo("CFA-CREDITS.txt"), "Based on bgy_ag by 碧根果Ag\nhttps://space.bilibili.com/3546390680570138\n")
+            if "README.md" not in original.namelist():
+                result.writestr(zipfile.ZipInfo("README.md"), """# BgyAg's Consumables 1.0.0 in Create Fungal Apocalypse
+
+Based on bgy_ag by 碧根果Ag (https://space.bilibili.com/3546390680570138).
+This edition adjusts the recipes and balance in `data/` for CFA.
+Keep this ZIP intact in the `tacz/` folder of the modpack or server.
+
+The original license is in `LICENSE.md`.
+[Original release](https://www.curseforge.com/minecraft/customization/tacz-lrtactical-bgyags-consumables)
+""")
 
 
 def select_additions(lock):
@@ -234,16 +228,16 @@ def apply_overrides(root, target, version):
     upstream.patch_bcc(target, version)
 
 
-def install_addition(root, entry, source, target, medical_report):
+def install_addition(root, entry, source, target):
     path = target / entry["target"] / entry["filename"]
     path.parent.mkdir(parents=True, exist_ok=True)
     if entry["filename"] == "bgy_ag_v1.0.0.zip":
-        pack_medical(source, path, medical_report, root)
+        pack_medical(source, path, root)
     else:
         shutil.copyfile(source, path)
 
 
-def assemble_server(root, lock, target, files, additions, medical_report):
+def assemble_server(root, lock, target, files, additions):
     target.mkdir()
     unpack(files[lock["base"]["server"]["filename"]], target, {"config", "defaultconfigs", "mods", "schematics"},
            {row["filename"] for row in lock["removed"]})
@@ -251,7 +245,7 @@ def assemble_server(root, lock, target, files, additions, medical_report):
     for entry in additions:
         if entry["side"] != "client":
             logging.info("Установка на сервер: %s", entry["filename"])
-            install_addition(root, entry, files[entry["filename"]], target, medical_report)
+            install_addition(root, entry, files[entry["filename"]], target)
     for name in SERVER_FILES:
         (target / name).write_text((root / "server" / name).read_text(encoding="utf-8"),
                                    encoding="utf-8", newline="\n")

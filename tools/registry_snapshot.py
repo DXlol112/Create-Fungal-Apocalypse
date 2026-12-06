@@ -14,9 +14,10 @@ def zip_contents_digest(path):
     with zipfile.ZipFile(path) as archive:
         records = []
         for member in sorted(archive.infolist(), key=lambda entry: entry.filename):
-            if not member.is_dir():
-                with archive.open(member) as stream:
-                    records.append((member.filename, hashlib.file_digest(stream, "sha256").hexdigest()))
+            if member.is_dir() or (path.name == "bgy_ag_v1.0.0.zip" and member.filename == "README.md"):
+                continue
+            with archive.open(member) as stream:
+                records.append((member.filename, hashlib.file_digest(stream, "sha256").hexdigest()))
     return hashlib.sha256(json.dumps(records, separators=(",", ":")).encode()).hexdigest()
 
 
