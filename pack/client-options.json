@@ -9,7 +9,7 @@
   "entityDistanceScaling": "1.0",
   "entityShadows": "true",
   "mipmapLevels": "4",
-  "resourcePacks": "[\"vanilla\",\"mod_resources\",\"file/Pixelated_v1.3.4_EnhancedVisuals(nox_cgt).zip\"]",
+  "resourcePacks": "[\"vanilla\",\"mod_resources\",\"file/FreshAnimations_v1.10.4.zip\"]",
   "key_key.tacz.fire_select.desc": "key.keyboard.b",
   "key_key.tacz.reload.desc": "key.keyboard.r",
   "key_key.tacz.inspect.desc": "key.keyboard.h",

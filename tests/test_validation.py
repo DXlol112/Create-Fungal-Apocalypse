@@ -48,6 +48,8 @@ class ClientReleaseChecks(unittest.TestCase):
             }
             options = read_options(overrides / "options.txt")
             self.assertEqual({key: options[key] for key in medium}, medium)
+            self.assertEqual(json.loads(options["resourcePacks"]),
+                             ["vanilla", "mod_resources", "file/FreshAnimations_v1.10.4.zip"])
             config = overrides / "config"
             lights = tomllib.loads((config / "sodiumdynamiclights-client.toml").read_text(encoding="utf-8"))
             self.assertEqual(lights["sodiumdynamiclights"]["mode"], "FAST")
