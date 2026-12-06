@@ -27,6 +27,7 @@ overrides/config/ftbquests/quests/chapters/cfa_tactics.snbt
 overrides/config/ftbquests/quests/data.snbt
 overrides/config/incontrol/spawn.json
 overrides/config/lithium.properties
+overrides/config/lmft.json
 overrides/config/paxi/datapacks/cfa_bunkers/pack.mcmeta
 overrides/config/paxi/datapacks/cfa_bunker_rewards/data/underground_bunkers/loot_tables/chests/underground_bunker/underground_bunker_normal.json
 overrides/config/paxi/datapacks/cfa_bunker_rewards/data/underground_bunkers/loot_tables/chests/underground_bunker/underground_bunker_supply.json
