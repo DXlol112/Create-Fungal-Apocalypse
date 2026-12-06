@@ -73,9 +73,14 @@ def assemble_client(client, lock, assets, cache, progress_interval):
         'modpackName = "Create: Fungal Apocalypse"\n'
         f'modpackVersion = {json.dumps(lock["version"])}\n'
         'useMetadata = false\n', encoding="utf-8")
-    (config / "xenon++.toml").write_text('[xenonextras.quality.darkness]\nmode = "OFF"\n', encoding="utf-8")
+    (config / "xenon++.toml").write_text(
+        '[xenonextras.general]\n'
+        'fpsDisplay = "OFF"\n\n'
+        '[xenonextras.quality.darkness]\n'
+        'mode = "OFF"\n', encoding="utf-8")
     (config / "oculus.properties").write_text("enableShaders=false\n", encoding="utf-8")
-    (config / "sodiumdynamiclights-client.toml").write_text('mode = "FAST"\n', encoding="utf-8")
+    (config / "sodiumdynamiclights-client.toml").write_text(
+        '[sodiumdynamiclights]\nmode = "FAST"\n', encoding="utf-8")
     shutil.copyfile(ROOT / "pack/client-spore.toml", config / "sporeconfig.toml")
     upstream.patch_client_moon_phases(overrides, ROOT / "pack/client-moon-phases.toml")
     write_options(overrides / "options.txt", read_json(ROOT / "pack/client-options.json"))

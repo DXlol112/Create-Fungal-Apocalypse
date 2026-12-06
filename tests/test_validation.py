@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from build_guard import publish_files
 from build import assemble_client, verify_manifest
+from client_options import read_options
 from pack_build import base_inventory, curse_replacements, select_additions
 from publish_directory import publish
 from quest_snbt import loads
@@ -40,6 +41,19 @@ class ClientReleaseChecks(unittest.TestCase):
             self.assertEqual(bcc["general"]["modpackVersion"], lock["version"])
             spore = tomllib.loads((overrides / "config/sporeconfig.toml").read_text(encoding="utf-8"))
             self.assertEqual(spore["Global Variables"]["Global Damage Modifier"], 0.8)
+            medium = {
+                "renderDistance": "8", "simulationDistance": "6", "graphicsMode": "1",
+                "renderClouds": '"fast"', "particles": "0", "entityDistanceScaling": "1.0",
+                "entityShadows": "true", "mipmapLevels": "4",
+            }
+            options = read_options(overrides / "options.txt")
+            self.assertEqual({key: options[key] for key in medium}, medium)
+            config = overrides / "config"
+            lights = tomllib.loads((config / "sodiumdynamiclights-client.toml").read_text(encoding="utf-8"))
+            self.assertEqual(lights["sodiumdynamiclights"]["mode"], "FAST")
+            xenon = tomllib.loads((config / "xenon++.toml").read_text(encoding="utf-8"))
+            self.assertEqual(xenon["xenonextras"]["general"]["fpsDisplay"], "OFF")
+            self.assertIn("enableShaders=false", (config / "oculus.properties").read_text(encoding="utf-8").splitlines())
 
     def test_gameplay_files_shipped_in_both_profiles(self):
         release_files = (ROOT / "pack/server-setup-files.txt").read_text(encoding="utf-8").splitlines()
