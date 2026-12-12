@@ -29,6 +29,8 @@ public final class PackGuard {
     }
 
     public PackGuard(FMLJavaModLoadingContext context) throws Exception {
+        if (FMLEnvironment.dist.isClient()) DarknessProfiles.register(context);
+        SporeCombat.register(context);
         Path instance = FMLPaths.GAMEDIR.get();
         String side = FMLEnvironment.dist.isClient() ? "client" : "server";
         Path log = instance.resolve("logs/cfa-mod-validation.log");

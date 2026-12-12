@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "cfa.mixin",
   "compatibilityLevel": "JAVA_17",
-  "client": ["KeyNames", "Sidebar"],
+  "client": ["KeyNames", "Sidebar", "OculusPipeline", "DarknessPass", "OreVeinOverlay"],
   "injectors": {"defaultRequire": 1}
 }

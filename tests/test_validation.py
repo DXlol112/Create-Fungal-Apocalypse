@@ -21,6 +21,7 @@ from pack_build import base_inventory, curse_replacements, select_additions
 from publish_directory import publish
 from quest_snbt import loads
 from registry_snapshot import fingerprint, read
+from server_questions import escape_value, heap_options
 from server_world import read_world_name
 from update_instance import migrate_quest_data, upgrade
 from upstream import excluded
@@ -34,6 +35,8 @@ class ClientReleaseChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             overrides = assemble_client(Path(temp), lock, [], None, None)
             self.assertTrue((overrides / "config/ftbquests/quests/chapters/cfa_start.snbt").is_file())
+            self.assertTrue((overrides / "shaderpacks/Insanity-Shader-Universal-v1.650.zip.txt").is_file())
+            self.assertTrue((overrides / "shaderpacks/Hysteria-Shader-RemainsOfChaos-Edition-v1.0.0.zip.txt").is_file())
             self.assertFalse((overrides / "kubejs/assets/ftbquests/lang/ru_ru.json").exists())
             self.assertFalse((overrides / "config/paxi/datapacks/ImmersiveBunkerItems.zip").exists())
             self.assertFalse((overrides / "config/paxi/datapacks/TBMG.jar").exists())
@@ -222,13 +225,20 @@ class ModChecks(unittest.TestCase):
 
 
 class ServerWorldChecks(unittest.TestCase):
+    def test_java_heap_options_ignore_quoted_property_values(self):
+        jvm = '-Dtest="-Xmx2M"\n"-Xms4G"\n-Xmx10G # -Xmx1M\n'
+        self.assertEqual(heap_options(jvm), {"s": ("-Xms4G", 4 << 30), "x": ("-Xmx10G", 10 << 30)})
+
     def test_default_custom_and_overridden_world(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.assertEqual(read_world_name(root), "world")
             properties = "level-name=initial\n# level-name=ignored\nlevel-name = custom world  \n"
             (root / "server.properties").write_text(properties, encoding="utf-8")
-            self.assertEqual(read_world_name(root), "custom world")
+            self.assertEqual(read_world_name(root), "custom world  ")
+            name = " Мир = 🌙"
+            (root / "server.properties").write_text("level-name=" + escape_value(name), encoding="ascii")
+            self.assertEqual(read_world_name(root), name)
             self.assertEqual(read_world_name(root, override="backup world"), "backup world")
             with self.assertRaises(ValueError):
                 read_world_name(root, override="../outside")

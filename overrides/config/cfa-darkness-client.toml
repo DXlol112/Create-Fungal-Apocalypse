@@ -1,0 +1,3 @@
+# Прибавка к яркости тёмных пикселей после расчёта Vulcan's Darkness, в процентах.
+with_shaders_percent = 17.0
+without_shaders_percent = 27.0

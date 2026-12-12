@@ -2,6 +2,12 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 
+# Java 17 uses the process locale when encoding Unix paths, including level-name.
+case "$(locale charmap)" in
+  UTF-8|utf8) ;;
+  *) export LC_ALL=C.UTF-8 ;;
+esac
+
 java_bin=${JAVA_BIN:-java}
 if ! java_version=$("$java_bin" -version 2>&1) || ! grep -Eq 'version "17([.+"]|$)' <<<"$java_version"; then
   printf 'Для запуска укажите Java 17 в JAVA_BIN.\n' >&2
