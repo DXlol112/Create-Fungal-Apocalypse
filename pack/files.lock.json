@@ -1,5 +1,5 @@
 {
-  "version": "0.3.2-alpha",
+  "version": "0.3.3-alpha",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "java": 17,
@@ -430,7 +430,9 @@
       "virus_check_required": false,
       "sha256": "fadb64e4ca32f2f761d3dcf5aa11c07b3cdfba41f8407e6e0d33eb87ad8fe10d",
       "loader_range": "[40,)",
-      "mod_ids": ["tbmg"],
+      "mod_ids": [
+        "tbmg"
+      ],
       "dependencies": [
         {
           "owner": "tbmg",
@@ -2594,6 +2596,160 @@
           "owner": "offlineskins",
           "id": "forge",
           "range": "[47,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "multiplayer",
+      "project": "JourneyMap",
+      "platform": "curseforge",
+      "project_id": 32274,
+      "file_id": 9743452,
+      "filename": "journeymap-forge-1.20.1-6.0.8.jar",
+      "version": "1.20.1-6.0.8",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/journeymap/files/9743452",
+      "url": "https://mediafilez.forgecdn.net/files/9743/452/journeymap-forge-1.20.1-6.0.8.jar",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "8339f7215bfb7de44f90cac02dafdbb65d0cf2e0cc024638e1db1afcdfa591bd",
+      "license": "All rights reserved",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "journeymap"
+      ],
+      "dependencies": [
+        {
+          "owner": "journeymap",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "journeymap",
+          "id": "commonnetworking",
+          "range": "[1.0.5,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "multiplayer",
+      "project": "JourneyMap Shared Maps",
+      "platform": "curseforge",
+      "project_id": 1643123,
+      "file_id": 9317654,
+      "filename": "jmsharedmaps-1.8-1.20.1-forge.jar",
+      "version": "1.8",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/journeymap-shared-maps/files/9317654",
+      "url": "https://mediafilez.forgecdn.net/files/9317/654/jmsharedmaps-1.8-1.20.1-forge.jar",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "c7cc3e128cc08375cf844a1eda5799c9680ed8f02fdc289a81ea54a649b80415",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "jmsharedmaps"
+      ],
+      "dependencies": [
+        {
+          "owner": "jmsharedmaps",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "jmsharedmaps",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "jmsharedmaps",
+          "id": "journeymap",
+          "range": "[1.20.1-6.0.0,)",
+          "side": "CLIENT"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "multiplayer",
+      "project": "JourneyMap Teams",
+      "platform": "curseforge",
+      "project_id": 923833,
+      "file_id": 9955020,
+      "filename": "JourneyMap-Teams-forge-1.20.1-1.3.1.jar",
+      "version": "1.3.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/journeymap-teams/files/9955020",
+      "url": "https://mediafilez.forgecdn.net/files/9955/20/JourneyMap-Teams-forge-1.20.1-1.3.1.jar",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "f77491d53645a142dbf4bef235fa8a37d470457773ffcbd609a1240e50e6d27d",
+      "license": "Apache 2.0",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "journeymapteams"
+      ],
+      "dependencies": [
+        {
+          "owner": "journeymapteams",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "journeymapteams",
+          "id": "minecraft",
+          "range": "[1.20.1, 1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "journeymapteams",
+          "id": "journeymap",
+          "range": "[1.20.1-6.0.0,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "crafting",
+      "project": "Just Gunpowder",
+      "platform": "curseforge",
+      "project_id": 1269425,
+      "file_id": 7563491,
+      "filename": "just_gunpowder-1.2.3-forge-1.20.1.jar",
+      "version": "1.2.3",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/just-gunpowder/files/7563491",
+      "url": "https://mediafilez.forgecdn.net/files/7563/491/just_gunpowder-1.2.3-forge-1.20.1.jar",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "92919c82577d17d7b7b52ca9650c2edf77f1f894961e7df3153b098bc9fa008f",
+      "license": "Not specified",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "just_gunpowder"
+      ],
+      "dependencies": [
+        {
+          "owner": "just_gunpowder",
+          "id": "minecraft",
+          "range": "[1.20.1]",
           "side": "BOTH"
         }
       ],

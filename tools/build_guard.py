@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import tomllib
 from tempfile import TemporaryDirectory
 import zipfile
 
@@ -25,7 +26,8 @@ def assemble(dest, files):
 def compile_guard(forge, stage, classpath, javac):
     resources = {p.relative_to(forge / "resources").as_posix(): p.read_bytes()
                  for p in (forge / "resources").rglob("*") if p.is_file()}
-    resources["META-INF/MANIFEST.MF"] = b"Manifest-Version: 1.0\r\nMixinConfigs: cfa.client.mixins.json\r\n\r\n"
+    resources["META-INF/MANIFEST.MF"] = (b"Manifest-Version: 1.0\r\n"
+                                         b"MixinConfigs: cfa.client.mixins.json,cfa.spore.mixins.json\r\n\r\n")
     classes = stage / "classes"
     classes.mkdir()
     argument = stage / "javac.args"
@@ -68,6 +70,14 @@ def build_guard(root, classpath, javac):
     with TemporaryDirectory(prefix=".cfa-guard-", dir=root) as tmp:
         stage = Path(tmp)
         resources = compile_guard(forge, stage, classpath, javac)
+        template = (root / "overrides/defaultconfigs/cfa-spore-combat.toml").read_text(encoding="utf-8")
+        comments = {}
+        lines = template.splitlines()
+        for previous, line in zip(lines, lines[1:]):
+            if previous.startswith("# ") and "=" in line and not line.startswith("#"):
+                comments[line.partition("=")[0].strip()] = previous[2:]
+        schema = {"mobs": tomllib.loads(template)["mobs"], "comments": comments}
+        resources["cfa/spore-defaults.json"] = json.dumps(schema, sort_keys=True).encode()
         resources["cfa/bunker-placement.json"] = (root / "pack/bunker-placement.json").read_bytes()
         resources["LICENSE"] = (root / "LICENSE").read_bytes()
         guard = target / "cfa-validator-1.0.0.jar"

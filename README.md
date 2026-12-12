@@ -2,7 +2,7 @@
 
 > Неофициальная сборка для Minecraft. Mojang и Microsoft не одобряли эту сборку и не связаны с ней.
 
-Кооперативная техническая сборка для Minecraft 1.20.1. Основа — The Fungal Infection v2.1.0, Create 6.0.8 и Fungal Infection: Spore 2.1.9. Версия `0.3.2-alpha` рассчитана на Java 17 и Forge 47.4.28. [Оригинальный клиент](https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797046) · [Оригинальный сервер](https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797168) · [Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
+Кооперативная техническая сборка для Minecraft 1.20.1. Основа — The Fungal Infection v2.1.0, Create 6.0.8 и Fungal Infection: Spore 2.1.9. Версия `0.3.3-alpha` рассчитана на Java 17 и Forge 47.4.28. [Оригинальный клиент](https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797046) · [Оригинальный сервер](https://www.curseforge.com/minecraft/modpacks/the-fungal-infection-coop/files/7797168) · [Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
 
 Книга CFA содержит 22 главы на русском и английском, в том числе семь полевых операций для командной игры. [Полевые операции](docs/QUEST_PROGRESSION.md#полевые-операции)
 
@@ -16,11 +16,11 @@
 
 ## Быстрый старт
 
-Из корня проекта запустите `python tools/build.py` с Python 3.11 или новее. В `dist/0.3.2-alpha/` появятся клиентский ZIP для Prism, `CFA-Server-Setup.zip` и `SHA256SUMS` для релиза GitHub. Для повторной сборки той же версии укажите новый каталог через `--output`. [Изменения в 0.3.2-alpha](docs/TESTING.md#032-alpha)
+Из корня проекта запустите `python tools/build.py --version 0.3.3-alpha` с Python 3.11 или новее. В `dist/0.3.3-alpha/` появятся клиентский ZIP для Prism, `CFA-Server-Setup.zip` и `SHA256SUMS`. Для повторной сборки укажите новый каталог через `--output`. [Изменения в 0.3.3-alpha](docs/TESTING.md#обновление-033-alpha)
 
 ### Windows
 
-Импортируйте `Create Fungal Apocalypse 0.3.2-alpha.zip` в Prism Launcher, выберите Java 17 и выделите 8–12 ГБ ОЗУ. При первом запуске с интернетом встроенный мод CFA скачает The Biomass Must Grow 1.0 с Modrinth и подключит его как датапак. [Установка и обновление клиента](docs/BUILD.md#клиент)
+Импортируйте `Create Fungal Apocalypse 0.3.3-alpha.zip` в Prism Launcher, выберите Java 17 и выделите 8–12 ГБ ОЗУ. При первом запуске с интернетом встроенный мод CFA скачает The Biomass Must Grow 1.0 с Modrinth и подключит его как датапак. [Установка и обновление клиента](docs/BUILD.md#клиент)
 
 ### Установка сервера на Linux
 
@@ -30,7 +30,13 @@
 python3 CFA-Server-Setup.zip --output ~/create-fungal-apocalypse
 ```
 
-Нужны Python 3.11+, Java 17, Bash, `tmux` и `flock`. В запросе Minecraft EULA введите `r`, чтобы получить ссылку на соглашение, `y`, чтобы принять его и продолжить, или `n`, чтобы отменить установку. Установщик подготовит Forge, запишет согласие в `eula.txt` и выведет команду запуска. [Требования, кеш и первый запуск](docs/BUILD.md#выделенный-сервер)
+Нужны Python 3.11+, Java 17, Bash, `tmux` и `flock`. В запросе Minecraft EULA введите `r`, чтобы получить ссылку на соглашение, `y`, чтобы принять его и продолжить, или `n`, чтобы отменить установку. После согласия установщик спросит параметры мира и сервера. Enter выбирает значение в квадратных скобках. В конце установки появится команда запуска. [Требования, кеш и первый запуск](docs/BUILD.md#выделенный-сервер)
+
+## Карта отряда
+
+Откройте JourneyMap клавишей `J`. Для обмена картой вступите в один отряд через меню FTB Teams. Карта привата FTB Chunks открывается клавишей `M`. Задания отряда по-прежнему находятся в книге FTB Quests.
+
+Включайте и выключайте шейдеры клавишей `F8`.
 
 ## Лицензия
 

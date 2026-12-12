@@ -127,9 +127,12 @@ def install(archive_path, output, cache, downloads):
     from pack_build import (assemble_server, base_inventory, checked_registry, curse_replacements, fetch,
                             prepare_validation, required_mods, select_additions)
     from publish_directory import publish
+    from server_questions import configure
 
     with zipfile.ZipFile(archive_path) as bundle:
         lock = json.loads(bundle.read("pack/files.lock.json"))
+        properties, jvm = configure(bundle.read("server/server.properties").decode("utf-8"),
+                                    bundle.read("server/user_jvm_args.txt").decode("utf-8"))
     java = check_tools(lock["java"])
     additions = select_additions(lock)
     installer = lock["forge_installer"]
@@ -151,6 +154,8 @@ def install(archive_path, output, cache, downloads):
         inventory = required_mods(root, lock, base_inventory(root), additions, curse_replacements(additions))
         prepare_validation(root, stage, inventory, checked_registry(root, stage), cfa_texts_only=True)
         install_forge(java, stage, lock, files, work)
+        (stage / "server.properties").write_text(properties, encoding="utf-8", newline="\n")
+        (stage / "user_jvm_args.txt").write_text(jvm, encoding="utf-8", newline="\n")
         for action in ("validate", "validate-quests"):
             subprocess.run(["bash", "manage.sh", action], cwd=stage, check=True)
         (stage / "eula.txt").write_text("eula=true\n", encoding="ascii")

@@ -12,6 +12,8 @@
 | Промышленность | Immersive Engineering `10.2.0-183`, Diesel Generators `1.3.9` из базы, Metallurgy `1.0.1`, Create Connected `1.2.3`, New Age `1.2.0`, Crafts & Additions `1.3.3`, Immersive Petroleum `4.3.1-36b` | New Age встраивает ESL `1.1.3`. Petroleum требует Forge от `47.4.6`. Энергетические цепочки, производительность и совместная работа требуют игровых замеров. |
 | Высокие технологии | Mekanism, Generators и Tools `10.4.16.80`, AE2 `15.4.12` с GuideME `20.1.14`, MEGA Cells `2.4.6`, PneumaticCraft `6.0.20` | Общий профиль. Sophisticated Storage `1.4.25` отложен после ошибок рецептов Quark и достижений Chipped. Исходные Sophisticated Backpacks и Core остаются. |
 | Командная игра | FTB Quests `2001.4.18`, Library `2001.2.12`, Teams `2001.3.2`, FTB Chunks `2001.3.8`, Lootr `0.7.35.94`, Chunky `1.3.146`, Spark | Chunky установлен на сервере. Эффект привата на заражение ещё нужно подтвердить. |
+| Карта отряда | JourneyMap `6.0.8`, JourneyMap Shared Maps `1.8`, JourneyMap Teams `1.3.1` | Разведка и дальний радар ограничены участниками одного отряда FTB Teams. |
+| Порох | Just Gunpowder `1.2.3` | Рецепт переплавки серной пыли проверен через Prism на выделенном сервере. |
 | Конфигурация и руководства | Paxi `4.0`, Patchouli `84.1`, KubeJS `2001.6.5-build.26`, Rhino `2001.2.3-build.10`, LootJS `2.13.1` | Новые квесты используют библиотеку FTB, командную систему и локализации `ru_ru` и `en_us`. |
 
 Тег `tbmg:raw_meat` в CFA содержит сырое мясо из Minecraft и Farmer’s Delight. Это позволяет рецепту переработки мяса и желчи работать в текущем составе модов.

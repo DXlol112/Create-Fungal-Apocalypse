@@ -23,7 +23,9 @@ from registry_snapshot import read as read_registry
 ROOT = Path(__file__).resolve().parents[1]
 SERVER_SETUP_ZIP = "CFA-Server-Setup.zip"
 CLIENT_CONFIGS = ("overrides/config/jei_plus_plus-client.toml", "overrides/config/supplementaries-client.toml",
-                  "overrides/config/vd-client.toml")
+                  "overrides/config/vd-client.toml", "overrides/config/cfa-darkness-client.toml",
+                  "overrides/shaderpacks/Insanity-Shader-Universal-v1.650.zip.txt",
+                  "overrides/shaderpacks/Hysteria-Shader-RemainsOfChaos-Edition-v1.0.0.zip.txt")
 CLIENT_LICENSES = ("licenses/LGPL-3.0.txt", "licenses/MIT-TBMG.txt")
 CLIENT_ASSETS = {
     ("config/paxi/datapacks", "alms_fungal_infection_ammo_crafting-1.20.1_1.0.0.zip"),
@@ -108,6 +110,9 @@ def write_archives(output, client, version, settings):
     shutil.copyfile(ROOT / "tools/build_guard.py", source / "tools/build_guard.py")
     (source / "pack").mkdir()
     shutil.copyfile(ROOT / "pack/bunker-placement.json", source / "pack/bunker-placement.json")
+    combat_template = Path("overrides/defaultconfigs/cfa-spore-combat.toml")
+    (source / combat_template.parent).mkdir(parents=True)
+    shutil.copyfile(ROOT / combat_template, source / combat_template)
     client_zip = output / f"Create Fungal Apocalypse {version}.zip"
     required = {"manifest.json", "icon.png", "overrides/options.txt", "overrides/config/fancymenu/options.txt",
                 "overrides/config/supplementaries-client.toml", "THIRD_PARTY_NOTICES.md", "LICENSE", *CLIENT_LICENSES}
@@ -123,11 +128,10 @@ def write_archives(output, client, version, settings):
     )
 
 
-def build(lock, output, cache, settings):
+def build(lock, manifest, output, cache, settings):
     selected = select_additions(lock)
     curse_files = curse_replacements(selected)
     base_files = base_inventory(ROOT)
-    manifest = read_json(ROOT / "manifest.json")
     verify_manifest(manifest, lock, base_files, curse_files)
     inventory = required_mods(ROOT, lock, base_files, selected, curse_files)
 
@@ -169,18 +173,25 @@ def build(lock, output, cache, settings):
                         *(entry["filename"] for entry in client_datapacks)],
                        key=str.casefold)
     (output / "client-files.txt").write_text("\n".join(filenames) + "\n", encoding="utf-8")
-    write_archives(output, client, manifest["version"], settings)
+    write_archives(output, client, lock["version"], settings)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", help="ожидаемая версия из manifest.json и pack/files.lock.json")
     parser.add_argument("--output", type=Path,
                         help="новый каталог вывода (dist/<версия> или dist/server-setup по умолчанию)")
     parser.add_argument("--cache", type=Path, default=ROOT / ".cache")
     parser.add_argument("--server-setup", action="store_true", help=f"собрать только {SERVER_SETUP_ZIP}")
     args = parser.parse_args()
     lock = read_json(ROOT / "pack/files.lock.json")
-    default_output = ROOT / "dist" / ("server-setup" if args.server_setup else lock["version"])
+    manifest = read_json(ROOT / "manifest.json")
+    version = lock["version"]
+    if manifest["version"] != version:
+        parser.error(f"версия manifest.json ({manifest['version']}) расходится с pack/files.lock.json ({version})")
+    if args.version is not None and args.version != version:
+        parser.error(f"запрошена версия {args.version}, в профиле закреплена {version}")
+    default_output = ROOT / "dist" / ("server-setup" if args.server_setup else version)
     output = (args.output or default_output).absolute()
     output = output.parent.resolve() / output.name
     if os.path.lexists(output):
@@ -209,7 +220,7 @@ def main():
                         handlers=[logging.FileHandler(logfile, encoding="utf-8"), logging.StreamHandler(sys.stdout)])
     with TemporaryDirectory(prefix="cfa-", dir=output.parent) as temp:
         result = Path(temp) / "build"
-        build(lock, result, cache, settings)
+        build(lock, manifest, result, cache, settings)
         publish(result, output)
     print(output)
 

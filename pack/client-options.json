@@ -1,6 +1,7 @@
 {
   "version": "3465",
   "lang": "ru_ru",
+  "gamma": "1.0",
   "renderDistance": "8",
   "simulationDistance": "6",
   "graphicsMode": "1",
@@ -22,6 +23,9 @@
   "key_key.warborn.open_backpack": "key.keyboard.b:CONTROL",
   "key_key.ftbquests.quests": "key.keyboard.n",
   "key_key.ftbchunks.map": "key.keyboard.m",
+  "key_key.journeymap.map_toggle_alt": "key.keyboard.j",
+  "key_key.journeymap.fullscreen_waypoints": "key.keyboard.unknown",
+  "key_iris.keybind.toggleShaders": "key.keyboard.f8",
   "key_key.vfl.toggle_flashlight": "key.keyboard.l",
   "key_key.vfl.toggle_helmet": "key.keyboard.l:ALT",
   "key_key.advancements": "key.keyboard.l:CONTROL",
