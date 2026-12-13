@@ -2,7 +2,7 @@
 
 ## Project Structure
 
-- `tools/release/` builds the pack and installs the server. `tools/instance/` handles profile updates, `tools/validation/` checks profiles and quests, and `tools/forge/` contains the Java sources and their build script. `tests/` contains the Python tests and the bunker placement sampler. `pack/` holds the upstream mod inventory, pinned downloads and SHA-256 hashes, and BgyAg balance data. `manifest.json` tracks the upstream CurseForge client manifest.
+- `tools/release/` builds the pack and installs the server. `tools/instance/` handles profile updates, `tools/validation/` contains quest data helpers, and `tools/forge/` contains the Java sources and their build script. `tests/` contains the Python tests and the bunker placement sampler. `tests/validation/` contains the mod, quest and localization checks shipped with the profiles. `pack/` holds the upstream mod inventory, pinned downloads and SHA-256 hashes, and BgyAg balance data. `manifest.json` tracks the upstream CurseForge client manifest.
 - `overrides/` contains the files shipped with the pack. Edit KubeJS recipes in `overrides/kubejs/server_scripts/`, localization and Patchouli pages in `overrides/kubejs/assets/cfa/`, and FTB Quests chapters and Paxi datapacks in `overrides/config/`.
 - `server/` contains Bash launch, management, and backup scripts plus server defaults. `docs/` records gameplay, mod compatibility, and integration checks. Keep generated `dist/` output and `.cache/` downloads out of Git.
 

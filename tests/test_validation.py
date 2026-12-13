@@ -16,6 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(ROOT))
 
+from tests.validation import validate_quests
+from tests.validation.validate_mods import validate
+from tests.validation.validate_quests import check, read_book
 from tools.forge.build_guard import publish_files
 from tools.instance.client_options import read_options
 from tools.instance.publish_directory import publish
@@ -25,11 +28,8 @@ from tools.release.build import assemble_client, verify_manifest, write_setup_zi
 from tools.release.pack_build import base_inventory, curse_replacements, prepare_validation, select_additions
 from tools.release.server_questions import escape_value, heap_options
 from tools.release.upstream import excluded
-from tools.validation import validate_quests
 from tools.validation.quest_snbt import loads
 from tools.validation.registry_snapshot import fingerprint, read
-from tools.validation.validate_mods import validate
-from tools.validation.validate_quests import check, read_book
 
 
 class ClientReleaseChecks(unittest.TestCase):
@@ -122,11 +122,21 @@ class ToolPackagingChecks(unittest.TestCase):
             instance = Path(temp)
             shutil.copytree(ROOT / "overrides", instance, dirs_exist_ok=True)
             registry = read(ROOT / "pack/quest-registry.json.gz")
-            prepare_validation(ROOT, instance, {}, registry, cfa_texts_only=True)
-            subprocess.run(
-                [sys.executable, "-E", "-m", "tools.validation.validate_quests", "--instance", "."],
-                cwd=instance, check=True, capture_output=True,
-            )
+            mods = json.loads((ROOT / "pack/local-mods.json").read_text(encoding="utf-8"))
+            inventory = {"mods": mods, "excluded_hashes": []}
+            prepare_validation(ROOT, instance, inventory, registry, cfa_texts_only=True)
+            for module, *args in (
+                ("validate_mods", "--side", "server"),
+                ("validate_quests",),
+                ("check_localization", "--cfa-texts-only"),
+            ):
+                with self.subTest(module=module):
+                    result = subprocess.run(
+                        [sys.executable, "-E", "-X", "utf8", "-m", f"tests.validation.{module}",
+                         "--instance", ".", *args],
+                        cwd=instance, capture_output=True, encoding="utf-8",
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
 
 class RegistryFingerprintChecks(unittest.TestCase):

@@ -1,1 +1,1 @@
-"""Profile, quest and localization checks."""
+"""Quest data, registry snapshots and documentation helpers."""

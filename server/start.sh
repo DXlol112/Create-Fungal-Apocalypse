@@ -30,8 +30,8 @@ fi
 if [[ ${1:-} == --prechecked ]]; then
   shift
 else
-  python3 -m tools.validation.validate_mods --side server --instance .
-  python3 -m tools.validation.validate_quests --instance .
+  python3 -m tests.validation.validate_mods --side server --instance .
+  python3 -m tests.validation.validate_quests --instance .
   if [[ ${1:-} == --check ]]; then exit 0; fi
 fi
 

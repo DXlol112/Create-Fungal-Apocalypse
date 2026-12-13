@@ -104,6 +104,11 @@ server/manage.sh
 server/server.properties
 server/start.sh
 server/user_jvm_args.txt
+tests/__init__.py
+tests/validation/__init__.py
+tests/validation/check_localization.py
+tests/validation/validate_mods.py
+tests/validation/validate_quests.py
 tools/__init__.py
 tools/forge/build_guard.py
 tools/forge/resources/META-INF/mods.toml
@@ -138,8 +143,5 @@ tools/release/server_questions.py
 tools/release/server_setup.py
 tools/release/upstream.py
 tools/validation/__init__.py
-tools/validation/check_localization.py
 tools/validation/quest_snbt.py
 tools/validation/registry_snapshot.py
-tools/validation/validate_mods.py
-tools/validation/validate_quests.py

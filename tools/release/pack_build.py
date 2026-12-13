@@ -12,25 +12,27 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from tempfile import NamedTemporaryFile
 
+from tests.validation.check_localization import check as check_localization
+from tests.validation.validate_quests import check as check_quests
 from tools.release import upstream
 from tools.validation import registry_snapshot
-from tools.validation.check_localization import check as check_localization
-from tools.validation.validate_quests import check as check_quests
 
 
-RUNTIME_TOOLS = (
-    "__init__.py",
-    "instance/__init__.py",
-    "instance/client_options.py",
-    "instance/publish_directory.py",
-    "instance/server_world.py",
-    "instance/update_instance.py",
-    "validation/__init__.py",
-    "validation/check_localization.py",
-    "validation/quest_snbt.py",
-    "validation/registry_snapshot.py",
-    "validation/validate_mods.py",
-    "validation/validate_quests.py",
+RUNTIME_PYTHON_FILES = (
+    "tests/__init__.py",
+    "tests/validation/__init__.py",
+    "tests/validation/check_localization.py",
+    "tests/validation/validate_mods.py",
+    "tests/validation/validate_quests.py",
+    "tools/__init__.py",
+    "tools/instance/__init__.py",
+    "tools/instance/client_options.py",
+    "tools/instance/publish_directory.py",
+    "tools/instance/server_world.py",
+    "tools/instance/update_instance.py",
+    "tools/validation/__init__.py",
+    "tools/validation/quest_snbt.py",
+    "tools/validation/registry_snapshot.py",
 )
 SERVER_FILES = (
     "backup.py", "backup.toml", "cfa-console.xml", "manage.sh", "server.properties",
@@ -277,10 +279,10 @@ def prepare_validation(root, target, inventory, registry, *, cfa_texts_only=Fals
     write_json(folder / "required-mods.json", inventory)
     for name in ("quest-registry.json.gz", "quest-id-migration.json"):
         shutil.copyfile(root / "pack" / name, folder / name)
-    for name in RUNTIME_TOOLS:
-        destination = target / "tools" / name
+    for name in RUNTIME_PYTHON_FILES:
+        destination = target / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(root / "tools" / name, destination)
+        shutil.copyfile(root / name, destination)
     report = check_quests(target, registry)
     report["localization_keys"] = check_localization(target, cfa_texts_only=cfa_texts_only)
     write_json(folder / "quest-validation.json", report)
