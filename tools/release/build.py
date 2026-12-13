@@ -6,21 +6,23 @@ import logging
 import os
 import shutil
 import sys
+import time
 import tomllib
+import zipfile
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 
-import upstream
-from archive_pack import archive as write_archive
-from archive_pack import write_setup
-from client_options import write_options
-from pack_build import (base_inventory, check_download_url, curse_replacements, digest, fetch, install_addition,
-                        prepare_validation, read_json, required_mods, select_additions, write_json)
-from publish_directory import publish
-from registry_snapshot import read as read_registry
+from tools.instance.client_options import write_options
+from tools.instance.publish_directory import publish
+from tools.release import upstream
+from tools.release.pack_build import (
+    base_inventory, check_download_url, curse_replacements, digest, fetch, install_addition,
+    prepare_validation, read_json, required_mods, select_additions, write_json,
+)
+from tools.validation.registry_snapshot import read as read_registry
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SERVER_SETUP_ZIP = "CFA-Server-Setup.zip"
 CLIENT_CONFIGS = ("overrides/config/jei_plus_plus-client.toml", "overrides/config/supplementaries-client.toml",
                   "overrides/config/vd-client.toml", "overrides/config/cfa-darkness-client.toml",
@@ -98,6 +100,77 @@ def assemble_client(client, lock, assets, cache, progress_interval):
     return overrides
 
 
+def write_client_zip(root, dest, required, settings):
+    files = sorted(p for p in root.rglob("*") if p.is_file())
+    total = sum(p.stat().st_size for p in files)
+    size = 0
+    milestone = 10
+    start = last = time.monotonic()
+    cadence = settings["logging"]["progress_refresh_seconds" if sys.stdout.isatty()
+                                  else "non_interactive_log_interval_seconds"]
+    part = dest.with_suffix(".zip.part")
+    level = settings["archive"]["compression_level"]
+    if not 0 <= level <= 9 or cadence <= 0:
+        raise ValueError("Недопустимый уровень сжатия или интервал журнала")
+    logging.info("%s: 0%%, %d файлов, %d байт", dest.name, len(files), total)
+    try:
+        with zipfile.ZipFile(part, "x", zipfile.ZIP_DEFLATED, compresslevel=level) as out:
+            for index, file in enumerate(files, 1):
+                name = file.relative_to(root).as_posix()
+                info = zipfile.ZipInfo(name)
+                info.compress_type = (zipfile.ZIP_STORED if file.suffix.lower() in {".jar", ".zip", ".png", ".jpg"}
+                                      or level == 0 else zipfile.ZIP_DEFLATED)
+                info._compresslevel = level
+                info.external_attr = (0o100755 if file.suffix == ".sh" else 0o100644) << 16
+                with file.open("rb") as src, out.open(info, "w", force_zip64=True) as dst:
+                    while chunk := src.read(1024 * 1024):
+                        dst.write(chunk)
+                        size += len(chunk)
+                        now = time.monotonic()
+                        percent = 100 * size / total
+                        if now - last >= cadence or percent >= milestone:
+                            speed = size / max(now - start, .001)
+                            logging.info("%s: %.1f%% (%d/%d), %d/%d, %.1f MiB/s, ETA %.1fs, %s", dest.name,
+                                         min(99.9, percent), size, total, index, len(files), speed / 2**20,
+                                         (total - size) / speed, name)
+                            milestone = 10 * (int(percent) // 10 + 1)
+                            last = now
+        with zipfile.ZipFile(part) as check:
+            if required - set(check.namelist()) or check.testzip() is not None:
+                raise ValueError(f"Ошибка проверки {dest.name}")
+        checksum = digest(part)
+        part.replace(dest)
+        logging.info("%s: 100%%, CRC OK, %d байт, %.1f с, SHA-256 %s",
+                     dest.name, dest.stat().st_size, time.monotonic() - start, checksum)
+        return checksum
+    finally:
+        part.unlink(missing_ok=True)
+
+
+def write_setup_zip(root, destination):
+    listed = (root / "pack/server-setup-files.txt").read_text(encoding="utf-8").splitlines()
+    if (len(listed) != len(set(listed)) or "tools/release/server_setup.py" not in listed
+            or "__main__.py" in listed):
+        raise ValueError("Некорректный список файлов установщика")
+    with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name in sorted(listed):
+            path = PurePosixPath(name)
+            source = root / path
+            if (path.is_absolute() or ".." in path.parts or path.as_posix() != name
+                    or not source.resolve().is_relative_to(root) or not source.is_file()):
+                raise ValueError(f"Недопустимый файл установщика: {name}")
+            data = source.read_bytes()
+            if source.suffix == ".sh":
+                data = data.replace(b"\r\n", b"\n")
+            archive.writestr(zipfile.ZipInfo(name), data, compress_type=zipfile.ZIP_DEFLATED)
+        archive.writestr(zipfile.ZipInfo("__main__.py"),
+                         "from tools.release.server_setup import main\n\nmain()\n",
+                         compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(destination) as archive:
+        if corrupt := archive.testzip():
+            raise ValueError(f"Повреждён файл в ZIP: {corrupt}")
+
+
 def write_archives(output, client, version, settings):
     shutil.copyfile(ROOT / "LICENSE", client / "LICENSE")
     shutil.copyfile(ROOT / "pack/client-credits.md", client / "THIRD_PARTY_NOTICES.md")
@@ -105,9 +178,8 @@ def write_archives(output, client, version, settings):
     for name in CLIENT_LICENSES:
         shutil.copyfile(ROOT / "pack" / name, client / name)
     source = client / "cfa-source"
-    shutil.copytree(ROOT / "tools/forge", source / "tools/forge")
+    shutil.copytree(ROOT / "tools/forge", source / "tools/forge", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copyfile(ROOT / "LICENSE", source / "LICENSE")
-    shutil.copyfile(ROOT / "tools/build_guard.py", source / "tools/build_guard.py")
     (source / "pack").mkdir()
     shutil.copyfile(ROOT / "pack/bunker-placement.json", source / "pack/bunker-placement.json")
     combat_template = Path("overrides/defaultconfigs/cfa-spore-combat.toml")
@@ -116,10 +188,10 @@ def write_archives(output, client, version, settings):
     client_zip = output / f"Create Fungal Apocalypse {version}.zip"
     required = {"manifest.json", "icon.png", "overrides/options.txt", "overrides/config/fancymenu/options.txt",
                 "overrides/config/supplementaries-client.toml", "THIRD_PARTY_NOTICES.md", "LICENSE", *CLIENT_LICENSES}
-    client_checksum = write_archive(client, client_zip, required, settings)
+    client_checksum = write_client_zip(client, client_zip, required, settings)
 
     setup_zip = output / SERVER_SETUP_ZIP
-    write_setup(ROOT, setup_zip)
+    write_setup_zip(ROOT, setup_zip)
     setup_checksum = digest(setup_zip)
     logging.info("%s: CRC OK, SHA-256 %s", setup_zip.name, setup_checksum)
     (output / "SHA256SUMS").write_text(
@@ -201,7 +273,7 @@ def main():
         with TemporaryDirectory(prefix="cfa-", dir=output.parent) as temp:
             result = Path(temp) / "setup"
             result.mkdir()
-            write_setup(ROOT, result / SERVER_SETUP_ZIP)
+            write_setup_zip(ROOT, result / SERVER_SETUP_ZIP)
             publish(result, output)
         print(output / SERVER_SETUP_ZIP)
         return

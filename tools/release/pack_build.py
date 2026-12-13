@@ -12,18 +12,28 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from tempfile import NamedTemporaryFile
 
-import registry_snapshot
-import upstream
-from check_localization import check as check_localization
-from validate_quests import check as check_quests
+from tools.release import upstream
+from tools.validation import registry_snapshot
+from tools.validation.check_localization import check as check_localization
+from tools.validation.validate_quests import check as check_quests
 
 
 RUNTIME_TOOLS = (
-    "validate_mods.py", "validate_quests.py", "check_localization.py", "client_options.py", "quest_snbt.py",
-    "update_instance.py", "registry_snapshot.py", "publish_directory.py", "server_world.py",
+    "__init__.py",
+    "instance/__init__.py",
+    "instance/client_options.py",
+    "instance/publish_directory.py",
+    "instance/server_world.py",
+    "instance/update_instance.py",
+    "validation/__init__.py",
+    "validation/check_localization.py",
+    "validation/quest_snbt.py",
+    "validation/registry_snapshot.py",
+    "validation/validate_mods.py",
+    "validation/validate_quests.py",
 )
 SERVER_FILES = (
-    "backup.py", "backup.toml", "manage.sh", "server.properties",
+    "backup.py", "backup.toml", "cfa-console.xml", "manage.sh", "server.properties",
     "start.sh", "user_jvm_args.txt",
 )
 DOWNLOAD_HOSTS = {
@@ -267,9 +277,10 @@ def prepare_validation(root, target, inventory, registry, *, cfa_texts_only=Fals
     write_json(folder / "required-mods.json", inventory)
     for name in ("quest-registry.json.gz", "quest-id-migration.json"):
         shutil.copyfile(root / "pack" / name, folder / name)
-    (target / "tools").mkdir(exist_ok=True)
     for name in RUNTIME_TOOLS:
-        shutil.copyfile(root / "tools" / name, target / "tools" / name)
+        destination = target / "tools" / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / "tools" / name, destination)
     report = check_quests(target, registry)
     report["localization_keys"] = check_localization(target, cfa_texts_only=cfa_texts_only)
     write_json(folder / "quest-validation.json", report)

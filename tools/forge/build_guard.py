@@ -112,7 +112,7 @@ def main():
     parser.add_argument("--classpath-file", type=Path, required=True, help="One platform-separated javac classpath")
     parser.add_argument("--javac", default="javac")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     classpath = args.classpath_file.read_text(encoding="utf-8").strip().replace("\\", "/")
     build_guard(root, classpath, args.javac)
 

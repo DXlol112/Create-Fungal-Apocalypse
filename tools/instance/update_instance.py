@@ -6,12 +6,12 @@ import re
 from pathlib import Path
 import shutil
 import tempfile
-from client_options import read_options, without_voice_bindings, write_options
-from validate_mods import validate
-from validate_quests import check_saved_report, read_book
-from quest_snbt import loads
-from publish_directory import publish
-from server_world import read_world_name
+from tools.instance.client_options import read_options, without_voice_bindings, write_options
+from tools.instance.publish_directory import publish
+from tools.instance.server_world import read_world_name
+from tools.validation.quest_snbt import loads
+from tools.validation.validate_mods import validate
+from tools.validation.validate_quests import check_saved_report, read_book
 
 CLIENT_DATA = ("saves", "servers.dat", "servers.dat_old", "screenshots", "resourcepacks", "shaderpacks",
                "journeymap", "XaeroWaypoints", "XaeroWorldMap", "local", "patchouli_data.json",

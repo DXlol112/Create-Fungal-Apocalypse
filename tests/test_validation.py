@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import tomllib
@@ -12,21 +13,23 @@ from unittest.mock import patch
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(ROOT))
 
-from build_guard import publish_files
-from build import assemble_client, verify_manifest
-from client_options import read_options
-from pack_build import base_inventory, curse_replacements, select_additions
-from publish_directory import publish
-from quest_snbt import loads
-from registry_snapshot import fingerprint, read
-from server_questions import escape_value, heap_options
-from server_world import read_world_name
-from update_instance import migrate_quest_data, upgrade
-from upstream import excluded
-from validate_mods import validate
-from validate_quests import check, read_book
+from tools.forge.build_guard import publish_files
+from tools.instance.client_options import read_options
+from tools.instance.publish_directory import publish
+from tools.instance.server_world import read_world_name
+from tools.instance.update_instance import migrate_quest_data, upgrade
+from tools.release.build import assemble_client, verify_manifest, write_setup_zip
+from tools.release.pack_build import base_inventory, curse_replacements, prepare_validation, select_additions
+from tools.release.server_questions import escape_value, heap_options
+from tools.release.upstream import excluded
+from tools.validation import validate_quests
+from tools.validation.quest_snbt import loads
+from tools.validation.registry_snapshot import fingerprint, read
+from tools.validation.validate_mods import validate
+from tools.validation.validate_quests import check, read_book
 
 
 class ClientReleaseChecks(unittest.TestCase):
@@ -99,6 +102,33 @@ class ClientReleaseChecks(unittest.TestCase):
             verify_manifest(manifest, lock, base, replacements)
 
 
+class ToolPackagingChecks(unittest.TestCase):
+    def test_installer_starts_outside_checkout(self):
+        with tempfile.TemporaryDirectory() as temp:
+            archive = Path(temp) / "CFA-Server-Setup.zip"
+            write_setup_zip(ROOT, archive)
+            result = subprocess.run(
+                [sys.executable, "-I", "-X", "utf8", str(archive), "--help"],
+                cwd=temp, capture_output=True, encoding="utf-8",
+            )
+            if sys.platform == "linux":
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("--output", result.stdout)
+            else:
+                self.assertEqual(result.stderr.strip(), "Для установки требуются Linux и Python 3.11 или новее.")
+
+    def test_packaged_validation_runs_from_instance_root(self):
+        with tempfile.TemporaryDirectory() as temp:
+            instance = Path(temp)
+            shutil.copytree(ROOT / "overrides", instance, dirs_exist_ok=True)
+            registry = read(ROOT / "pack/quest-registry.json.gz")
+            prepare_validation(ROOT, instance, {}, registry, cfa_texts_only=True)
+            subprocess.run(
+                [sys.executable, "-E", "-m", "tools.validation.validate_quests", "--instance", "."],
+                cwd=instance, check=True, capture_output=True,
+            )
+
+
 class RegistryFingerprintChecks(unittest.TestCase):
     def test_tacz_fingerprint_uses_contents(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -130,7 +160,7 @@ class QuestChecks(unittest.TestCase):
     def rejects(self, change):
         book = copy.deepcopy(self.book)
         change(book)
-        with patch("validate_quests.read_book", return_value=book), self.assertRaises((ValueError, CycleError)):
+        with patch.object(validate_quests, "read_book", return_value=book), self.assertRaises((ValueError, CycleError)):
             check(ROOT / "overrides", self.registry)
 
     def test_published_book(self):
@@ -146,13 +176,13 @@ class QuestChecks(unittest.TestCase):
     def test_missing_chapter(self):
         chapters = self.book.copy()
         del chapters["cfa_start"]
-        with patch("validate_quests.read_book", return_value=chapters), self.assertRaisesRegex(ValueError, "cfa_start"):
+        with patch.object(validate_quests, "read_book", return_value=chapters), self.assertRaisesRegex(ValueError, "cfa_start"):
             check(ROOT / "overrides", self.registry)
 
     def test_unexpected_chapter(self):
         chapters = self.book.copy()
         chapters["eflesh_and_bones"] = {"id": "1234567890ABCDEF", "quests": []}
-        with patch("validate_quests.read_book", return_value=chapters):
+        with patch.object(validate_quests, "read_book", return_value=chapters):
             with self.assertRaisesRegex(ValueError, "eflesh_and_bones"):
                 check(ROOT / "overrides", self.registry)
 

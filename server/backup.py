@@ -18,11 +18,11 @@ import tomllib
 import uuid
 import zipfile
 
-TOOLS = Path(__file__).resolve().parent / "tools"
-if not (TOOLS / "server_world.py").is_file():
-    TOOLS = TOOLS.parent.parent / "tools"
-sys.path.insert(0, str(TOOLS))
-from server_world import read_world_name
+SCRIPT_ROOT = Path(__file__).resolve().parent
+if not (SCRIPT_ROOT / "tools/instance/server_world.py").is_file():
+    SCRIPT_ROOT = SCRIPT_ROOT.parent
+sys.path.insert(0, str(SCRIPT_ROOT))
+from tools.instance.server_world import read_world_name
 
 ROOT = Path.cwd()
 CONFIG = ROOT / "backup.toml"

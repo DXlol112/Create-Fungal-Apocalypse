@@ -5,8 +5,8 @@ from graphlib import TopologicalSorter
 import json
 from pathlib import Path
 import re
-import registry_snapshot
-from quest_snbt import loads
+from tools.validation import registry_snapshot
+from tools.validation.quest_snbt import loads
 
 MAIN = "start mechanical mining industry digital atomic infection final".split()
 SIDE = "defense bunker_exploration medicine ground sea_air lighting tactics".split()

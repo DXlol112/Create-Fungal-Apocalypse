@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 import zipfile
-from quest_snbt import loads
+from tools.validation.quest_snbt import loads
 
 
 def placeholders(text):

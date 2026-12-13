@@ -16,7 +16,7 @@
 
 ## Быстрый старт
 
-Из корня проекта запустите `python tools/build.py --version 0.3.3-alpha` с Python 3.11 или новее. В `dist/0.3.3-alpha/` появятся клиентский ZIP для Prism, `CFA-Server-Setup.zip` и `SHA256SUMS`. Для повторной сборки укажите новый каталог через `--output`. [Изменения в 0.3.3-alpha](docs/TESTING.md#обновление-033-alpha)
+Из корня проекта запустите `python -m tools.release.build --version 0.3.3-alpha` с Python 3.11 или новее. В `dist/0.3.3-alpha/` появятся клиентский ZIP для Prism, `CFA-Server-Setup.zip` и `SHA256SUMS`. Для повторной сборки укажите новый каталог через `--output`. [Изменения в 0.3.3-alpha](docs/TESTING.md#обновление-033-alpha)
 
 ### Windows
 

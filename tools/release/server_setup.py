@@ -15,6 +15,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from tools.instance.publish_directory import publish
+from tools.release.pack_build import (
+    assemble_server, base_inventory, checked_registry, curse_replacements, digest, fetch,
+    prepare_validation, required_mods, select_additions, write_json,
+)
+from tools.release.server_questions import configure
+
 
 def confirm_eula():
     while True:
@@ -78,8 +85,6 @@ def resolve_downloads(entries, cache, downloads, fetch):
 
 
 def install_forge(java, server, lock, files, work):
-    from pack_build import digest, write_json
-
     installer = files[lock["forge_installer"]["filename"]]
     jar = work / installer.name
     shutil.copyfile(installer, jar)
@@ -124,11 +129,6 @@ def install(archive_path, output, cache, downloads):
 
     confirm_eula()
 
-    from pack_build import (assemble_server, base_inventory, checked_registry, curse_replacements, fetch,
-                            prepare_validation, required_mods, select_additions)
-    from publish_directory import publish
-    from server_questions import configure
-
     with zipfile.ZipFile(archive_path) as bundle:
         lock = json.loads(bundle.read("pack/files.lock.json"))
         properties, jvm = configure(bundle.read("server/server.properties").decode("utf-8"),
@@ -170,7 +170,6 @@ def main():
     if sys.version_info < (3, 11) or sys.platform != "linux":
         sys.exit("Для установки требуются Linux и Python 3.11 или новее.")
     archive_path = Path(sys.argv[0]).resolve()
-    sys.path.insert(0, f"{archive_path}/tools")
     xdg_cache = Path(os.environ.get("XDG_CACHE_HOME", ""))
     default_cache = xdg_cache if xdg_cache.is_absolute() else Path.home() / ".cache"
     parser = argparse.ArgumentParser(description="Установка выделенного сервера Create: Fungal Apocalypse")

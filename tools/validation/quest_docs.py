@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 import re
 
-from validate_quests import read_book
+from tools.validation.validate_quests import read_book
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 TABLE = re.compile(r"^(<!-- quest-table:(cfa_[a-z_]+) -->)\n\n(?:\|[^\n]*\n)+", re.MULTILINE)
 
 
@@ -47,7 +47,7 @@ def main():
     updated = refresh(current, read_book(overrides), language)
     if updated != current:
         if args.check:
-            parser.exit(1, "Таблицы квестов устарели. Выполните python tools/quest_docs.py.\n")
+            parser.exit(1, "Таблицы квестов устарели. Выполните python -m tools.validation.quest_docs.\n")
         guide.write_text(updated, encoding="utf-8")
 
 

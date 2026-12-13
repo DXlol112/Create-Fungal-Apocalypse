@@ -46,11 +46,11 @@ case "$action" in
 esac
 
 case "$action" in
-  validate) exec python3 tools/validate_mods.py --instance . --side server ;;
+  validate) exec python3 -m tools.validation.validate_mods --instance . --side server ;;
   validate-quests)
     args=()
     [[ ! -f local/cfa-quest-registry.json ]] || args+=(--registry local/cfa-quest-registry.json)
-    exec python3 tools/validate_quests.py --instance . "${args[@]}" ;;
+    exec python3 -m tools.validation.validate_quests --instance . "${args[@]}" ;;
 esac
 
 if ! command -v tmux >/dev/null; then

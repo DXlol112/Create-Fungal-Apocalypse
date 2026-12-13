@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+  <Properties>
+    <Property name="cfaConsoleColors">FATAL=bold magenta, ERROR=red, WARN=yellow, INFO=cyan, DEBUG=white, TRACE=white, ALL=white, OFF=white</Property>
+  </Properties>
+  <Appenders>
+    <TerminalConsole name="Console">
+      <PatternLayout>
+        <LoggerNamePatternSelector defaultPattern="%highlightForge{[%d{HH:mm:ss}] [%t/%level] [%c{2.}/%markerSimpleName]: %minecraftFormatting{%msg{nolookup}}%n%tEx}{${cfaConsoleColors}}">
+          <PatternMatch key="net.minecraft." pattern="%highlightForge{[%d{HH:mm:ss}] [%t/%level] [minecraft/%logger{1}]: %minecraftFormatting{%msg{nolookup}}%n%tEx}{${cfaConsoleColors}}"/>
+          <PatternMatch key="com.mojang." pattern="%highlightForge{[%d{HH:mm:ss}] [%t/%level] [mojang/%logger{1}]: %minecraftFormatting{%msg{nolookup}}%n%tEx}{${cfaConsoleColors}}"/>
+        </LoggerNamePatternSelector>
+      </PatternLayout>
+    </TerminalConsole>
+  </Appenders>
+</Configuration>

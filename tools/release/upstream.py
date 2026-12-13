@@ -2,7 +2,7 @@
 import json
 import re
 import zipfile
-from client_options import read_options, without_voice_bindings, write_options
+from tools.instance.client_options import read_options, without_voice_bindings, write_options
 
 
 UPSTREAM_GUI_PACK = "TheFungalInfectionResources.zip"
