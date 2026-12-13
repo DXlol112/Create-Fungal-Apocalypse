@@ -335,7 +335,8 @@ def main():
             temp.write(updated)
         Path(temp.name).replace(CONFIG)
     elif action == "interval":
-        print(cfg["backup"]["interval_minutes"] * 60)
+        backup = cfg["backup"]
+        print(backup["interval_minutes"] * 60 if backup["enabled"] else 0)
     elif action != "reload":
         raise ValueError(f"Неизвестная команда: {action}")
 

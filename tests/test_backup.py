@@ -1,7 +1,10 @@
 from contextlib import contextmanager, redirect_stdout
 import io
+import os
 from pathlib import Path
 import runpy
+import shutil
+import subprocess
 import tempfile
 import tomllib
 import unittest
@@ -10,6 +13,54 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@unittest.skipUnless(shutil.which("bash") and shutil.which("sha256sum"), "Requires Bash and sha256sum")
+class BackupSchedulerChecks(unittest.TestCase):
+    def run_scheduler(self, interval):
+        with tempfile.TemporaryDirectory() as test_directory:
+            shell_setup = Path(test_directory) / "scheduler.sh"
+            shell_setup.write_text("""\
+unset SECONDS
+SECONDS=0
+tmux() { (( SECONDS <= 7320 )); }
+python3() { printf '%s\\n' "$TEST_BACKUP_INTERVAL"; }
+bash() {
+  printf '%s %s\\n' "$SECONDS" "$*"
+  if (( SECONDS == 3600 )); then
+    SECONDS=3720
+    return 1
+  fi
+}
+sleep() {
+  case $SECONDS in
+    0) SECONDS=3530 ;;
+    3540) SECONDS=3590 ;;
+    3610|3730) SECONDS=7250 ;;
+    7260) SECONDS=7310 ;;
+    *) SECONDS=$((SECONDS + $1)) ;;
+  esac
+}
+""", encoding="utf-8", newline="\n")
+            result = subprocess.run(
+                ["bash", (ROOT / "server/manage.sh").as_posix(), "--backup-scheduler"],
+                env={**os.environ, "BASH_ENV": shell_setup.as_posix(), "TEST_BACKUP_INTERVAL": str(interval)},
+                capture_output=True, encoding="utf-8", timeout=15, check=True,
+            )
+
+        return result.stdout.splitlines()
+
+    def test_failed_attempt_waits_an_hour_from_completion(self):
+        notice = "manage.sh command say Автоматический бэкап начнётся через 1 минуту."
+        self.assertEqual(self.run_scheduler(3600), [
+            f"3540 {notice}",
+            "3600 manage.sh backup auto",
+            f"7260 {notice}",
+            "7320 manage.sh backup auto",
+        ])
+
+    def test_disabled_scheduler_skips_notice_and_backup(self):
+        self.assertEqual(self.run_scheduler(0), [])
 
 
 class OnlineBackupChecks(unittest.TestCase):

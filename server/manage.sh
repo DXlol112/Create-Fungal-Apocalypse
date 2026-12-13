@@ -84,10 +84,21 @@ running() {
 }
 
 backup_scheduler() {
-  local last=$SECONDS interval
+  local last=$SECONDS interval announced_at announced_interval=0
   while running; do
-    if interval=$(python3 backup.py interval) && (( SECONDS - last >= interval )); then
-      if bash manage.sh backup auto; then last=$SECONDS; fi
+    if interval=$(python3 backup.py interval) && (( interval > 0 && SECONDS - last >= interval - 60 )); then
+      if (( announced_interval != interval )); then
+        if bash manage.sh command say 'Автоматический бэкап начнётся через 1 минуту.'; then
+          announced_at=$SECONDS
+          announced_interval=$interval
+        fi
+      elif (( SECONDS - announced_at >= 60 )); then
+        bash manage.sh backup auto || true
+        last=$SECONDS
+        announced_interval=0
+      fi
+    else
+      announced_interval=0
     fi
     sleep 10
   done
