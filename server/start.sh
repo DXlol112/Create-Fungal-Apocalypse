@@ -30,10 +30,11 @@ fi
 if [[ ${1:-} == --prechecked ]]; then
   shift
 else
-  python3 tools/validate_mods.py --side server --instance .
-  python3 tools/validate_quests.py --instance .
+  python3 -m tests.validation.validate_mods --side server --instance .
+  python3 -m tests.validation.validate_quests --instance .
   if [[ ${1:-} == --check ]]; then exit 0; fi
 fi
 
 exec flock --exclusive --nonblock --no-fork --conflict-exit-code 75 .cfa-runtime.lock \
-  "$java_bin" @user_jvm_args.txt "@$forge_args" nogui "$@"
+  "$java_bin" -Dlog4j2.configurationFile=classpath:log4j2.xml,cfa-console.xml \
+  @user_jvm_args.txt "@$forge_args" nogui "$@"

@@ -1,7 +1,7 @@
-"""Interactive setup using the exact templates shipped in the Linux installer."""
+"""Interactive setup using the exact templates shipped in the installer."""
 import re
 
-from server_world import properties_lines, validate_world_name
+from tools.instance.server_world import properties_lines, validate_world_name
 
 
 def ask(label, default, parse=str, *, display=None, preserve_spaces=False):

@@ -1,9 +1,10 @@
-"""Assemble pinned CFA files for the local build and Linux installer."""
+"""Assemble pinned CFA files for the local build and server installer."""
 
 import csv
 import hashlib
 import json
 import logging
+import os
 import shutil
 import time
 import urllib.parse
@@ -12,19 +13,32 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from tempfile import NamedTemporaryFile
 
-import registry_snapshot
-import upstream
-from check_localization import check as check_localization
-from validate_quests import check as check_quests
+from tests.validation.check_localization import check as check_localization
+from tests.validation.validate_quests import check as check_quests
+from tools.instance.server_world import configure_servercore
+from tools.release import upstream
+from tools.validation import registry_snapshot
 
 
-RUNTIME_TOOLS = (
-    "validate_mods.py", "validate_quests.py", "check_localization.py", "client_options.py", "quest_snbt.py",
-    "update_instance.py", "registry_snapshot.py", "publish_directory.py", "server_world.py",
+RUNTIME_PYTHON_FILES = (
+    "tests/__init__.py",
+    "tests/validation/__init__.py",
+    "tests/validation/check_localization.py",
+    "tests/validation/validate_mods.py",
+    "tests/validation/validate_quests.py",
+    "tools/__init__.py",
+    "tools/instance/__init__.py",
+    "tools/instance/client_options.py",
+    "tools/instance/publish_directory.py",
+    "tools/instance/server_world.py",
+    "tools/instance/update_instance.py",
+    "tools/validation/__init__.py",
+    "tools/validation/quest_snbt.py",
+    "tools/validation/registry_snapshot.py",
 )
 SERVER_FILES = (
-    "backup.py", "backup.toml", "manage.sh", "server.properties",
-    "start.sh", "user_jvm_args.txt",
+    "backup.py", "backup.toml", "cfa-console.xml", "server.properties", "user_jvm_args.txt",
+    *(("manage.bat", "manage.py", "start.py") if os.name == "nt" else ("manage.sh", "start.sh")),
 )
 DOWNLOAD_HOSTS = {
     "mediafilez.forgecdn.net", "cdn.modrinth.com", "maven.minecraftforge.net",
@@ -237,6 +251,19 @@ def install_addition(root, entry, source, target):
         shutil.copyfile(source, path)
 
 
+def configure_server_mods(instance):
+    config = instance / "config"
+    upstream.patch_mob_caps(config)
+    configure_servercore(instance)
+    # Chunky resumes this task on startup and records completion in the same file.
+    task = config / "chunky/tasks/minecraft/overworld.properties"
+    task.parent.mkdir(parents=True, exist_ok=True)
+    write_json(config / "chunky/config.json", {"version": 2, "continueOnRestart": True})
+    task.write_text("world=minecraft:overworld\ncancelled=false\ncenter-x=0\ncenter-z=0\n"
+                    "radius=4000\nshape=circle\npattern=region\nchunks=0\ntime=0\n",
+                    encoding="ascii", newline="\n")
+
+
 def assemble_server(root, lock, target, files, additions):
     target.mkdir()
     unpack(files[lock["base"]["server"]["filename"]], target, {"config", "defaultconfigs", "mods", "schematics"},
@@ -248,7 +275,7 @@ def assemble_server(root, lock, target, files, additions):
             install_addition(root, entry, files[entry["filename"]], target)
     for name in SERVER_FILES:
         (target / name).write_text((root / "server" / name).read_text(encoding="utf-8"),
-                                   encoding="utf-8", newline="\n")
+                                   encoding="utf-8", newline="\r\n" if name.endswith(".bat") else "\n")
     for key in ("minecraft", "forge"):
         (target / f"{key}-version.txt").write_text(f"{lock[key]}\n", encoding="ascii", newline="\n")
 
@@ -267,9 +294,10 @@ def prepare_validation(root, target, inventory, registry, *, cfa_texts_only=Fals
     write_json(folder / "required-mods.json", inventory)
     for name in ("quest-registry.json.gz", "quest-id-migration.json"):
         shutil.copyfile(root / "pack" / name, folder / name)
-    (target / "tools").mkdir(exist_ok=True)
-    for name in RUNTIME_TOOLS:
-        shutil.copyfile(root / "tools" / name, target / "tools" / name)
+    for name in RUNTIME_PYTHON_FILES:
+        destination = target / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / name, destination)
     report = check_quests(target, registry)
     report["localization_keys"] = check_localization(target, cfa_texts_only=cfa_texts_only)
     write_json(folder / "quest-validation.json", report)

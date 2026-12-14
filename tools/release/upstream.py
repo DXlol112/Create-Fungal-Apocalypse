@@ -2,7 +2,7 @@
 import json
 import re
 import zipfile
-from client_options import read_options, without_voice_bindings, write_options
+from tools.instance.client_options import read_options, without_voice_bindings, write_options
 
 
 UPSTREAM_GUI_PACK = "TheFungalInfectionResources.zip"
@@ -18,6 +18,22 @@ EXCLUDED = (
 def excluded(path):
     name = path.removeprefix("overrides/")
     return any(name.startswith(rule) if rule.endswith("/") else name == rule for rule in EXCLUDED)
+
+
+def patch_mob_caps(config):
+    # Keep upstream comments and all settings outside the selected sections.
+    for name, caps in {
+        "sporeconfig.toml": {40: 35},
+        "fight_or_die_config.toml": {60: 45},
+        "dotf_config.toml": {60: 45, 50: 35},
+    }.items():
+        path = config / name
+        text = path.read_text(encoding="utf-8")
+        for old, new in caps.items():
+            text, count = re.subn(rf"(?m)^([ \t]*)MobCap = {old}$", rf"\g<1>MobCap = {new}", text)
+            if count != 1:
+                raise ValueError(f"{name}: ожидался один MobCap = {old}")
+        path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def patch_client_moon_phases(target, profile):

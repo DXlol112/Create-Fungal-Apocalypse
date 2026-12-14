@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import tomllib
@@ -12,21 +13,25 @@ from unittest.mock import patch
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(ROOT))
 
-from build_guard import publish_files
-from build import assemble_client, verify_manifest
-from client_options import read_options
-from pack_build import base_inventory, curse_replacements, select_additions
-from publish_directory import publish
-from quest_snbt import loads
-from registry_snapshot import fingerprint, read
-from server_questions import escape_value, heap_options
-from server_world import read_world_name
-from update_instance import migrate_quest_data, upgrade
-from upstream import excluded
-from validate_mods import validate
-from validate_quests import check, read_book
+from tests.validation import validate_quests
+from tests.validation.validate_mods import validate
+from tests.validation.validate_quests import check, read_book
+from tools.forge.build_guard import publish_files
+from tools.instance.client_options import read_options
+from tools.instance.publish_directory import publish
+from tools.instance.server_world import properties_lines, read_world_name
+from tools.instance.update_instance import migrate_quest_data, upgrade
+from tools.release.build import assemble_client, verify_manifest, write_setup_zip
+from tools.release.pack_build import (
+    base_inventory, configure_server_mods, curse_replacements, prepare_validation, select_additions,
+)
+from tools.release.server_questions import escape_value, heap_options
+from tools.release.upstream import excluded
+from tools.validation.quest_snbt import loads
+from tools.validation.registry_snapshot import fingerprint, read
 
 
 class ClientReleaseChecks(unittest.TestCase):
@@ -99,6 +104,43 @@ class ClientReleaseChecks(unittest.TestCase):
             verify_manifest(manifest, lock, base, replacements)
 
 
+class ToolPackagingChecks(unittest.TestCase):
+    def test_installer_starts_outside_checkout(self):
+        with tempfile.TemporaryDirectory() as temp:
+            archive = Path(temp) / "CFA-Server-Setup.zip"
+            write_setup_zip(ROOT, archive)
+            result = subprocess.run(
+                [sys.executable, "-I", "-X", "utf8", str(archive), "--help"],
+                cwd=temp, capture_output=True, encoding="utf-8",
+            )
+            if sys.platform in ("linux", "win32"):
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("--output", result.stdout)
+            else:
+                self.assertEqual(result.stderr.strip(), "Для установки требуются Linux или Windows и Python 3.11 или новее.")
+
+    def test_packaged_validation_runs_from_instance_root(self):
+        with tempfile.TemporaryDirectory() as temp:
+            instance = Path(temp)
+            shutil.copytree(ROOT / "overrides", instance, dirs_exist_ok=True)
+            registry = read(ROOT / "pack/quest-registry.json.gz")
+            mods = json.loads((ROOT / "pack/local-mods.json").read_text(encoding="utf-8"))
+            inventory = {"mods": mods, "excluded_hashes": []}
+            prepare_validation(ROOT, instance, inventory, registry, cfa_texts_only=True)
+            for module, *args in (
+                ("validate_mods", "--side", "server"),
+                ("validate_quests",),
+                ("check_localization", "--cfa-texts-only"),
+            ):
+                with self.subTest(module=module):
+                    result = subprocess.run(
+                        [sys.executable, "-E", "-X", "utf8", "-m", f"tests.validation.{module}",
+                         "--instance", ".", *args],
+                        cwd=instance, capture_output=True, encoding="utf-8",
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+
 class RegistryFingerprintChecks(unittest.TestCase):
     def test_tacz_fingerprint_uses_contents(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -130,7 +172,7 @@ class QuestChecks(unittest.TestCase):
     def rejects(self, change):
         book = copy.deepcopy(self.book)
         change(book)
-        with patch("validate_quests.read_book", return_value=book), self.assertRaises((ValueError, CycleError)):
+        with patch.object(validate_quests, "read_book", return_value=book), self.assertRaises((ValueError, CycleError)):
             check(ROOT / "overrides", self.registry)
 
     def test_published_book(self):
@@ -146,13 +188,13 @@ class QuestChecks(unittest.TestCase):
     def test_missing_chapter(self):
         chapters = self.book.copy()
         del chapters["cfa_start"]
-        with patch("validate_quests.read_book", return_value=chapters), self.assertRaisesRegex(ValueError, "cfa_start"):
+        with patch.object(validate_quests, "read_book", return_value=chapters), self.assertRaisesRegex(ValueError, "cfa_start"):
             check(ROOT / "overrides", self.registry)
 
     def test_unexpected_chapter(self):
         chapters = self.book.copy()
         chapters["eflesh_and_bones"] = {"id": "1234567890ABCDEF", "quests": []}
-        with patch("validate_quests.read_book", return_value=chapters):
+        with patch.object(validate_quests, "read_book", return_value=chapters):
             with self.assertRaisesRegex(ValueError, "eflesh_and_bones"):
                 check(ROOT / "overrides", self.registry)
 
@@ -224,7 +266,47 @@ class ModChecks(unittest.TestCase):
             self.assertTrue(validate(root, "server", manifest))
 
 
+def write_servercore(config):
+    core = config / "servercore/config.yml"
+    core.parent.mkdir()
+    core.write_text("dynamic:\n  enabled: false\n  target-mspt: 35\n  dynamic-settings:\n"
+                    "    - setting: 'MOBCAP_PERCENTAGE'\n      max: 100\n      min: 30\n"
+                    "    - setting: 'SIMULATION_DISTANCE'\n      max: 10\n      min: 2\n"
+                    "    - setting: 'VIEW_DISTANCE'\n      max: 10\n      min: 2\n"
+                    "breeding-cap:\n  enabled: false\n")
+    return core
+
+
 class ServerWorldChecks(unittest.TestCase):
+    def test_server_limits_and_first_start_task(self):
+        properties = (ROOT / "server/server.properties").read_text(encoding="ascii")
+        for line in ("view-distance=6", "simulation-distance=4", "entity-broadcast-range-percentage=75",
+                     "network-compression-threshold=512", "sync-chunk-writes=false"):
+            self.assertIn(line, properties.splitlines())
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp) / "config"
+            config.mkdir()
+            (Path(tmp) / "server.properties").write_text(properties)
+            for name, caps in (("sporeconfig", [40]), ("fight_or_die_config", [60]), ("dotf_config", [60, 50])):
+                (config / f"{name}.toml").write_text("".join(f"\tMobCap = {cap}\n" for cap in caps))
+            core = write_servercore(config)
+            configure_server_mods(Path(tmp))
+            self.assertEqual((config / "sporeconfig.toml").read_text().strip(), "MobCap = 35")
+            self.assertEqual((config / "fight_or_die_config.toml").read_text().strip(), "MobCap = 45")
+            self.assertEqual((config / "dotf_config.toml").read_text(), "\tMobCap = 45\n\tMobCap = 35\n")
+            result = core.read_text()
+            self.assertIn("dynamic:\n  enabled: true\n  target-mspt: 35", result)
+            self.assertIn("breeding-cap:\n  enabled: false", result)
+            for key, high, low in (("MOBCAP_PERCENTAGE", 100, 50), ("SIMULATION_DISTANCE", 4, 3),
+                                   ("VIEW_DISTANCE", 6, 5)):
+                self.assertIn(f"setting: '{key}'\n      max: {high}\n      min: {low}", result)
+            self.assertTrue(json.loads((config / "chunky/config.json").read_text())["continueOnRestart"])
+            task = (config / "chunky/tasks/minecraft/overworld.properties").read_text()
+            self.assertEqual(dict(line.split("=") for line in task.splitlines()), {
+                "world": "minecraft:overworld", "shape": "circle", "radius": "4000", "pattern": "region",
+                "center-x": "0", "center-z": "0", "cancelled": "false", "chunks": "0", "time": "0",
+            })
+
     def test_java_heap_options_ignore_quoted_property_values(self):
         jvm = '-Dtest="-Xmx2M"\n"-Xms4G"\n-Xmx10G # -Xmx1M\n'
         self.assertEqual(heap_options(jvm), {"s": ("-Xms4G", 4 << 30), "x": ("-Xmx10G", 10 << 30)})
@@ -235,7 +317,12 @@ class ServerWorldChecks(unittest.TestCase):
             self.assertEqual(read_world_name(root), "world")
             properties = "level-name=initial\n# level-name=ignored\nlevel-name = custom world  \n"
             (root / "server.properties").write_text(properties, encoding="utf-8")
-            self.assertEqual(read_world_name(root), "custom world  ")
+            self.assertEqual(list(properties_lines(properties))[2][2], "custom world  ")
+            if sys.platform == "win32":
+                with self.assertRaises(ValueError):
+                    read_world_name(root)
+            else:
+                self.assertEqual(read_world_name(root), "custom world  ")
             name = " Мир = 🌙"
             (root / "server.properties").write_text("level-name=" + escape_value(name), encoding="ascii")
             self.assertEqual(read_world_name(root), name)
@@ -301,23 +388,62 @@ class UpgradeChecks(unittest.TestCase):
             migrate_quest_data(root / "old", root, [world])
             self.assertEqual(team.read_text(encoding="utf-8"), saved)
 
+    def prepare_profile(self, root, side):
+        prepared = root / "prepared"
+        (prepared / "mods").mkdir(parents=True)
+        shutil.copytree(ROOT / "overrides/config/ftbquests", prepared / "config/ftbquests")
+        config = prepared / "config/cfa"
+        config.mkdir()
+        shutil.copyfile(ROOT / "pack/quest-registry.json.gz", config / "quest-registry.json.gz")
+        (config / "quest-id-migration.json").write_text("{}", encoding="utf-8")
+        jar = prepared / "mods/example.jar"
+        with zipfile.ZipFile(jar, "w") as archive:
+            archive.writestr("payload", "example")
+        mod = {"filename": jar.name, "sha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "sides": [side]}
+        inventory = {"mods": [mod], "excluded_hashes": []}
+        (config / "required-mods.json").write_text(json.dumps(inventory), encoding="utf-8")
+        return prepared, config
+
+    def test_server_upgrade_preserves_distances_and_chunky_tasks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            prepared, config = self.prepare_profile(root, "server")
+            report = dict(check(prepared), localization_keys=1)
+            (config / "quest-validation.json").write_text(json.dumps(report), encoding="utf-8")
+            write_servercore(prepared / "config")
+            (prepared / "server.properties").write_text("view-distance=6\nsimulation-distance=4\n")
+            tasks = Path("config/chunky/tasks")
+            template = prepared / tasks / "minecraft/overworld.properties"
+            template.parent.mkdir(parents=True)
+            template.write_bytes(b"chunks=0")
+            for case, saved in (("missing", None), ("empty", {}), ("nether", {"the_nether": b"chunks=383"}),
+                                ("paused", {"overworld": b"chunks=549\ncancelled=true"})):
+                with self.subTest(case=case):
+                    old = root / f"old-{case}"
+                    (old / "mods").mkdir(parents=True)
+                    (old / "server.properties").write_text("view-distance=8\nsimulation-distance=5\n")
+                    if saved is not None:
+                        (old / tasks).mkdir(parents=True)
+                        for name, data in saved.items():
+                            (old / tasks / "minecraft").mkdir(exist_ok=True)
+                            (old / tasks / f"minecraft/{name}.properties").write_bytes(data)
+                    output = root / case
+                    upgrade(old, prepared, output, "server")
+                    core = (output / "config/servercore/config.yml").read_text()
+                    self.assertIn("setting: 'VIEW_DISTANCE'\n      max: 8", core)
+                    self.assertIn("setting: 'SIMULATION_DISTANCE'\n      max: 5", core)
+                    self.assertTrue((output / tasks).is_dir())
+                    actual = {f.stem: f.read_bytes() for f in (output / tasks).rglob("*.properties")}
+                    self.assertEqual(actual, {"overworld": b"chunks=0"} if saved is None else saved)
+                    self.assertEqual(template.read_bytes(), b"chunks=0")
+
     def test_report_and_client_settings(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            old, prepared, output = (root / name for name in ("old", "prepared", "output"))
+            prepared, config = self.prepare_profile(root, "client")
+            old = root / "old"
             (old / "mods").mkdir(parents=True)
-            (prepared / "mods").mkdir(parents=True)
-            shutil.copytree(ROOT / "overrides/config/ftbquests", prepared / "config/ftbquests")
-            config = prepared / "config/cfa"
-            config.mkdir()
-            shutil.copyfile(ROOT / "pack/quest-registry.json.gz", config / "quest-registry.json.gz")
-            (config / "quest-id-migration.json").write_text("{}", encoding="utf-8")
-            jar = prepared / "mods/example.jar"
-            with zipfile.ZipFile(jar, "w") as archive:
-                archive.writestr("payload", "example")
-            mod = {"filename": jar.name, "sha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "sides": ["client"]}
-            inventory = {"mods": [mod], "excluded_hashes": []}
-            (config / "required-mods.json").write_text(json.dumps(inventory), encoding="utf-8")
+            output = root / "output"
             old_options = "lang:ru_ru\nkey_key.jump:key.keyboard.j\nkey_key.voice_chat:key.keyboard.v\n"
             (old / "options.txt").write_text(old_options, encoding="utf-8")
             (prepared / "options.txt").write_text("lang:en_us\nrenderDistance:8\n", encoding="utf-8")

@@ -6,19 +6,20 @@ import re
 from pathlib import Path
 import shutil
 import tempfile
-from client_options import read_options, without_voice_bindings, write_options
-from validate_mods import validate
-from validate_quests import check_saved_report, read_book
-from quest_snbt import loads
-from publish_directory import publish
-from server_world import read_world_name
+from tests.validation.validate_mods import validate
+from tests.validation.validate_quests import check_saved_report, read_book
+from tools.instance.client_options import read_options, without_voice_bindings, write_options
+from tools.instance.publish_directory import publish
+from tools.instance.server_world import configure_servercore, read_world_name
+from tools.validation.quest_snbt import loads
 
 CLIENT_DATA = ("saves", "servers.dat", "servers.dat_old", "screenshots", "resourcepacks", "shaderpacks",
                "journeymap", "XaeroWaypoints", "XaeroWorldMap", "local", "patchouli_data.json",
                "config/jei/world", "config/ftbchunks-client.snbt", "config/oculus.properties",
                "config/embeddium-options.json", "config/xenon-options.json")
+CHUNKY_TASKS = "config/chunky/tasks"
 SERVER_DATA = ("whitelist.json", "ops.json", "banned-ips.json", "banned-players.json", "server.properties",
-               "user_jvm_args.txt", "eula.txt", "backup.toml", "backups")
+               "user_jvm_args.txt", "eula.txt", "backup.toml", "backups", CHUNKY_TASKS)
 PROGRESS_FIELD = re.compile(
     r"""(?<![\w])(?P<quote>["']?)(?P<field>task_progress|started|completed|repeatable|completion_count|"""
     r"""claimed_rewards|pinned_quests)(?P=quote)\s*:\s*(?P<data>\{[^{}]*\}|\[[^\[\]]*\])"""
@@ -26,13 +27,14 @@ PROGRESS_FIELD = re.compile(
 )
 
 
-def copy_path(src, dst):
+def copy_path(src, dst, *, skip=None):
     if src.is_symlink() or getattr(src, "is_junction", lambda: False)():
         raise ValueError(f"Ссылка требует отдельного переноса: {src}")
     if src.is_dir():
         dst.mkdir(parents=True, exist_ok=True)
         for child in src.iterdir():
-            copy_path(child, dst / child.name)
+            if child != skip:
+                copy_path(child, dst / child.name, skip=skip)
     elif src.is_file():
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
@@ -136,7 +138,9 @@ def upgrade(old, prepared, output, side):
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".cfa-update-") as tmp:
         stage = Path(tmp) / "instance"
-        copy_path(prepared, stage)
+        # An empty task directory also means the first-start task must stay absent.
+        skip = prepared / CHUNKY_TASKS if side == "server" and (old / CHUNKY_TASKS).is_dir() else None
+        copy_path(prepared, stage, skip=skip)
         for relative in dict.fromkeys(paths):
             if (old / relative).exists():
                 copy_path(old / relative, stage / relative)
@@ -144,6 +148,8 @@ def upgrade(old, prepared, output, side):
             options = read_options(stage / "options.txt")
             options.update(without_voice_bindings(read_options(old / "options.txt")))
             write_options(stage / "options.txt", options)
+        else:
+            configure_servercore(stage)
         worlds = (stage / "saves").glob("*") if side == "client" else [stage / world]
         migrate_quest_data(old, stage, worlds)
         check_saved_report(stage)

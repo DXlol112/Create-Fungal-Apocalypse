@@ -1,4 +1,4 @@
-"""Backup worker for manage.sh. All modifying calls are serialized by flock."""
+"""Backup worker for the Linux and Windows server managers."""
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -18,11 +18,11 @@ import tomllib
 import uuid
 import zipfile
 
-TOOLS = Path(__file__).resolve().parent / "tools"
-if not (TOOLS / "server_world.py").is_file():
-    TOOLS = TOOLS.parent.parent / "tools"
-sys.path.insert(0, str(TOOLS))
-from server_world import read_world_name
+SCRIPT_ROOT = Path(__file__).resolve().parent
+if not (SCRIPT_ROOT / "tools/instance/server_world.py").is_file():
+    SCRIPT_ROOT = SCRIPT_ROOT.parent
+sys.path.insert(0, str(SCRIPT_ROOT))
+from tools.instance.server_world import read_world_name
 
 ROOT = Path.cwd()
 CONFIG = ROOT / "backup.toml"
@@ -47,7 +47,7 @@ def settings():
 
 def world_name():
     name = read_world_name(ROOT, override=os.environ.get("WORLD_DIR"))
-    if name in FILES or name in {"mods", "tools", "logs", "libraries", "backup.toml"}:
+    if os.path.normcase(name) in {*FILES, "mods", "tools", "logs", "libraries"}:
         raise ValueError("Каталог мира совпадает со служебным каталогом")
     return name
 
@@ -84,6 +84,9 @@ def sha(path):
 
 
 def command(text):
+    if sys.platform == "win32":
+        from manage import send_command
+        return send_command(text)
     mux = os.environ["CFA_TMUX_SOCKET"]
     subprocess.run(["tmux", "-L", mux, "send-keys", "-t", "minecraft:0.0", "-l", text,
                     ";", "send-keys", "-t", "minecraft:0.0", "Enter"], check=True, timeout=10)
@@ -113,7 +116,8 @@ def frozen(cfg):
         marker.write_text(token, encoding="ascii")
         subprocess.Popen([sys.executable, __file__, "--watch-save", token, str(cfg["max_save_pause_seconds"])],
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                         close_fds=True, start_new_session=os.name == "posix")
+                         close_fds=True, start_new_session=os.name == "posix",
+                         creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
         try:
             command("save-off")
             command("save-all flush")
@@ -149,7 +153,7 @@ def verify(path, world, sidecar=True):
             raise ValueError("В архиве отсутствует level.dat или повреждены данные")
 
 
-def create(cfg, directory, world, kind):
+def create(cfg, directory, world, kind, *, defer_prune=False):
     if not (ROOT / world / "level.dat").is_file():
         raise ValueError(f"Не найден {world}/level.dat")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -228,7 +232,8 @@ def create(cfg, directory, world, kind):
         temp.replace(dest)
         logging.info("Готова копия %s (%d байт, %d файлов, %.1f с)", dest.name, dest.stat().st_size,
                      files, time.monotonic() - started)
-        prune(directory, cfg["retention"])
+        if not defer_prune:
+            prune(directory, cfg["retention"])
         print(dest)
     finally:
         temp.unlink(missing_ok=True)
@@ -252,7 +257,8 @@ def restore(cfg, directory, world, path):
         raise ValueError("Для восстановления остановите сервер")
     verify(path, world)
     if (ROOT / world).exists():
-        create(cfg, directory, world, "pre-restore")
+        # A pre-restore copy can push the selected source out of the retention window.
+        create(cfg, directory, world, "pre-restore", defer_prune=True)
     with tempfile.TemporaryDirectory(prefix=".cfa-restore-", dir=ROOT) as temp:
         stage = Path(temp)
         with zipfile.ZipFile(path) as archive:
@@ -276,6 +282,7 @@ def restore(cfg, directory, world, path):
             raise
         shutil.rmtree(old)
     print("Восстановлено", path.name)
+    prune(directory, cfg["retention"])
 
 
 def main():
@@ -294,7 +301,7 @@ def main():
         raise ValueError("Недопустимое расположение каталога резервных копий")
     directory.mkdir(parents=True, exist_ok=True)
     (ROOT / "logs").mkdir(exist_ok=True)
-    logging.basicConfig(filename=ROOT / "logs/cfa-backup.log", level=logging.INFO,
+    logging.basicConfig(filename=ROOT / "logs/cfa-backup.log", level=logging.INFO, encoding="utf-8",
                         format="%(asctime)s %(levelname)s %(message)s")
     if action in KINDS:
         if action != "manual" and (not cfg["backup"]["enabled"] or (action in ("start", "stop", "restart")
@@ -335,7 +342,8 @@ def main():
             temp.write(updated)
         Path(temp.name).replace(CONFIG)
     elif action == "interval":
-        print(cfg["backup"]["interval_minutes"] * 60)
+        backup = cfg["backup"]
+        print(backup["interval_minutes"] * 60 if backup["enabled"] else 0)
     elif action != "reload":
         raise ValueError(f"Неизвестная команда: {action}")
 

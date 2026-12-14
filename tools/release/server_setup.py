@@ -1,11 +1,10 @@
-"""Install the pinned CFA server on Linux from an executable ZIP."""
+"""Install the pinned CFA server on Linux or Windows from an executable ZIP."""
 
 import argparse
 import hashlib
 import json
 import logging
 import os
-import re
 import shlex
 import shutil
 import subprocess
@@ -14,6 +13,14 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from server.start import find_java, forge_arguments
+from tools.instance.publish_directory import publish
+from tools.release.pack_build import (
+    assemble_server, base_inventory, checked_registry, configure_server_mods, curse_replacements, digest, fetch,
+    prepare_validation, required_mods, select_additions, write_json,
+)
+from tools.release.server_questions import configure
 
 
 def confirm_eula():
@@ -33,6 +40,8 @@ def confirm_eula():
 
 
 def check_tools(java_version):
+    if sys.platform == "win32":
+        return find_java(java_version)
     packages = {"bash": "Bash 4.4+", "python3": "Python 3.11+", "tmux": "tmux",
                 "flock": "util-linux", "grep": "grep", "sed": "sed",
                 **dict.fromkeys(("dirname", "sha256sum", "tail", "cat", "env", "sleep"), "GNU coreutils")}
@@ -43,15 +52,7 @@ def check_tools(java_version):
         raise ValueError("Установите Python 3.11 или новее как python3")
     if subprocess.run(["bash", "-c", "(( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 404 ))"]).returncode:
         raise ValueError("Установите Bash 4.4 или новее")
-    local_java = Path.home() / ".local/opt/cfa-java17/bin/java"
-    requested = os.environ.get("JAVA_BIN") or (str(local_java) if os.access(local_java, os.X_OK) else "java")
-    java = shutil.which(requested)
-    if java:
-        java = os.path.abspath(java)
-        version = subprocess.run([java, "-version"], capture_output=True, text=True)
-        if version.returncode == 0 and re.search(rf'version "{java_version}(?:[.+"]|$)', version.stderr + version.stdout):
-            return java
-    raise ValueError(f"Установите Java {java_version} и укажите её в JAVA_BIN. Проверено: {requested}")
+    return find_java(java_version)
 
 
 def resolve_downloads(entries, cache, downloads, fetch):
@@ -78,8 +79,6 @@ def resolve_downloads(entries, cache, downloads, fetch):
 
 
 def install_forge(java, server, lock, files, work):
-    from pack_build import digest, write_json
-
     installer = files[lock["forge_installer"]["filename"]]
     jar = work / installer.name
     shutil.copyfile(installer, jar)
@@ -98,12 +97,12 @@ def install_forge(java, server, lock, files, work):
             processor["outputs"] = {"{MOJMAPS}": checksum}
     write_json(work / "install_profile.json", profile)
     version = f"{lock['minecraft']}-{lock['forge']}"
-    args = libraries / "net/minecraftforge/forge" / version / "unix_args.txt"
+    args = server / forge_arguments(lock["minecraft"], lock["forge"])
     logging.info("Установка Minecraft %s и Forge %s официальным установщиком", lock["minecraft"], lock["forge"])
     log = work / "forge-install.log"
     with log.open("wb") as stream:
         # Load the local cache metadata alongside the unchanged official installer JAR.
-        result = subprocess.run([java, "-Djava.awt.headless=true", "-cp", f"..:../{jar.name}",
+        result = subprocess.run([java, "-Djava.awt.headless=true", "-cp", f"..{os.pathsep}../{jar.name}",
                                  "net.minecraftforge.installer.SimpleInstaller", "--installServer", "--offline"],
                                 cwd=server, stdout=stream, stderr=subprocess.STDOUT)
     if result.returncode or not args.is_file():
@@ -123,11 +122,6 @@ def install(archive_path, output, cache, downloads):
         raise ValueError(f"Путь --downloads должен быть каталогом: {downloads}")
 
     confirm_eula()
-
-    from pack_build import (assemble_server, base_inventory, checked_registry, curse_replacements, fetch,
-                            prepare_validation, required_mods, select_additions)
-    from publish_directory import publish
-    from server_questions import configure
 
     with zipfile.ZipFile(archive_path) as bundle:
         lock = json.loads(bundle.read("pack/files.lock.json"))
@@ -151,26 +145,33 @@ def install(archive_path, output, cache, downloads):
             bundle.extractall(root)
         stage = work / "server"
         assemble_server(root, lock, stage, files, additions)
+        (stage / "server.properties").write_text(properties, encoding="utf-8", newline="\n")
+        configure_server_mods(stage)
         inventory = required_mods(root, lock, base_inventory(root), additions, curse_replacements(additions))
         prepare_validation(root, stage, inventory, checked_registry(root, stage), cfa_texts_only=True)
         install_forge(java, stage, lock, files, work)
-        (stage / "server.properties").write_text(properties, encoding="utf-8", newline="\n")
         (stage / "user_jvm_args.txt").write_text(jvm, encoding="utf-8", newline="\n")
+        manager = [sys.executable, "manage.py"] if sys.platform == "win32" else ["bash", "manage.sh"]
         for action in ("validate", "validate-quests"):
-            subprocess.run(["bash", "manage.sh", action], cwd=stage, check=True)
+            subprocess.run([*manager, action], cwd=stage, check=True)
         (stage / "eula.txt").write_text("eula=true\n", encoding="ascii")
         publish(stage, output)
 
     print(f"Сервер установлен: {output}")
+    if sys.platform == "win32":
+        print("Set-Location -LiteralPath '" + str(output).replace("'", "''") + "'")
+        if os.environ.get("JAVA_BIN"):
+            print("$env:JAVA_BIN = '" + java.replace("'", "''") + "'")
+        print(".\\manage.bat start")
+        return
     java_env = f"JAVA_BIN={shlex.quote(java)} " if os.environ.get("JAVA_BIN") else ""
     print(f"cd -- {shlex.quote(str(output))} && {java_env}bash manage.sh start")
 
 
 def main():
-    if sys.version_info < (3, 11) or sys.platform != "linux":
-        sys.exit("Для установки требуются Linux и Python 3.11 или новее.")
+    if sys.version_info < (3, 11) or sys.platform not in ("linux", "win32"):
+        sys.exit("Для установки требуются Linux или Windows и Python 3.11 или новее.")
     archive_path = Path(sys.argv[0]).resolve()
-    sys.path.insert(0, f"{archive_path}/tools")
     xdg_cache = Path(os.environ.get("XDG_CACHE_HOME", ""))
     default_cache = xdg_cache if xdg_cache.is_absolute() else Path.home() / ".cache"
     parser = argparse.ArgumentParser(description="Установка выделенного сервера Create: Fungal Apocalypse")
