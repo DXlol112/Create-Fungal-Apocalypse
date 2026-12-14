@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 from server.start import find_java, forge_arguments
 from tools.instance.publish_directory import publish
 from tools.release.pack_build import (
-    assemble_server, base_inventory, checked_registry, curse_replacements, digest, fetch,
+    assemble_server, base_inventory, checked_registry, configure_server_mods, curse_replacements, digest, fetch,
     prepare_validation, required_mods, select_additions, write_json,
 )
 from tools.release.server_questions import configure
@@ -145,6 +145,7 @@ def install(archive_path, output, cache, downloads):
             bundle.extractall(root)
         stage = work / "server"
         assemble_server(root, lock, stage, files, additions)
+        configure_server_mods(stage / "config", properties)
         inventory = required_mods(root, lock, base_inventory(root), additions, curse_replacements(additions))
         prepare_validation(root, stage, inventory, checked_registry(root, stage), cfa_texts_only=True)
         install_forge(java, stage, lock, files, work)

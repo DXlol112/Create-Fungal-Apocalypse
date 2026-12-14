@@ -20,6 +20,43 @@ def excluded(path):
     return any(name.startswith(rule) if rule.endswith("/") else name == rule for rule in EXCLUDED)
 
 
+def patch_server_limits(config, view, simulation):
+    # Keep upstream comments and all settings outside the selected sections.
+    for name, caps in {
+        "sporeconfig.toml": {40: 35},
+        "fight_or_die_config.toml": {60: 45},
+        "dotf_config.toml": {60: 45, 50: 35},
+    }.items():
+        path = config / name
+        text = path.read_text(encoding="utf-8")
+        for old, new in caps.items():
+            text, count = re.subn(rf"(?m)^([ \t]*)MobCap = {old}$", rf"\g<1>MobCap = {new}", text)
+            if count != 1:
+                raise ValueError(f"{name}: ожидался один MobCap = {old}")
+        path.write_text(text, encoding="utf-8", newline="\n")
+
+    path = config / "servercore/config.yml"
+    text = path.read_text(encoding="utf-8")
+    section = re.search(r"(?ms)^dynamic:\n.*?(?=^[^\s#]|\Z)", text)
+    if not section:
+        raise ValueError("В ServerCore отсутствует секция dynamic")
+    dynamic = section[0]
+    changes = {
+        r"  enabled: (?:true|false)": "  enabled: true",
+        r"  target-mspt: \d+": "  target-mspt: 35",
+    }
+    for setting, low, high in (("MOBCAP_PERCENTAGE", 50, 100),
+                               ("SIMULATION_DISTANCE", 3, simulation),
+                               ("VIEW_DISTANCE", 5, view)):
+        key = f"    - setting: '{setting}'"
+        changes[key + r"\n      max: \d+\n      min: \d+"] = f"{key}\n      max: {high}\n      min: {min(low, high)}"
+    for pattern, replacement in changes.items():
+        dynamic, count = re.subn(rf"(?m)^{pattern}$", replacement, dynamic)
+        if count != 1:
+            raise ValueError(f"Изменилась секция dynamic ServerCore: {pattern}")
+    path.write_text(text[:section.start()] + dynamic + text[section.end():], encoding="utf-8", newline="\n")
+
+
 def patch_client_moon_phases(target, profile):
     config = target / "config/vd-client.toml"
     section = profile.read_text(encoding="utf-8").rstrip() + "\n\n"

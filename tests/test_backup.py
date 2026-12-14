@@ -80,9 +80,45 @@ class OnlineBackupChecks(unittest.TestCase):
         self.spark_config.write_text("{}", encoding="utf-8")
         worker = runpy.run_path(str(ROOT / "server/backup.py"))
         self.create = worker["create"]
+        self.restore = worker["restore"]
+        self.prune = worker["prune"]
         self.verify = worker["verify"]
         self.config = tomllib.loads((ROOT / "server/backup.toml").read_text(encoding="utf-8"))
         self.config["storage"]["min_free_space_gb"] = 0
+
+    def test_retention_counts_all_kinds_without_expiring_old_archives(self):
+        self.assertEqual(self.config["backup"]["interval_minutes"], 120)
+        retention = self.config["retention"]
+        archives = []
+        for day in range(1, 29):
+            kind = ("auto", "manual", "pre-update", "pre-restore")[day % 4]
+            path = self.backups / f"CFA_200001{day:02d}T000000000000Z_{kind}_01234567.zip"
+            path.touch()
+            path.with_suffix(".sha256").touch()
+            archives.append(path)
+        unrelated = self.backups / "other.zip"
+        unrelated.touch()
+        self.prune(self.backups, retention)
+        self.assertEqual(sorted(self.backups.glob("CFA_*.zip")), archives[-25:])
+        self.assertEqual(len(list(self.backups.glob("*.sha256"))), 25)
+        retention["max_backups"] = 2
+        self.prune(self.backups, retention)
+        self.assertEqual(sorted(self.backups.glob("CFA_*.zip")), archives[-2:])
+        self.assertTrue(unrelated.exists())
+
+    def test_restore_with_one_slot_keeps_source_until_restore_finishes(self):
+        self.config["retention"]["max_backups"] = 1
+        level = self.root / "world/level.dat"
+        with patch.dict(self.create.__globals__, {"ROOT": self.root}), redirect_stdout(io.StringIO()):
+            self.create(self.config, self.backups, "world", "manual")
+            source, = self.backups.glob("*.zip")
+            level.write_bytes(b"before restore")
+            self.restore(self.config, self.backups, "world", source)
+        self.assertEqual(level.read_bytes(), b"world fixture")
+        remaining, = self.backups.glob("*.zip")
+        self.assertIn("_pre-restore_", remaining.name)
+        with zipfile.ZipFile(remaining) as backup:
+            self.assertEqual(backup.read("world/level.dat"), b"before restore")
 
     def copy_while_changing(self, path):
         @contextmanager

@@ -25,7 +25,9 @@ from tools.instance.publish_directory import publish
 from tools.instance.server_world import properties_lines, read_world_name
 from tools.instance.update_instance import migrate_quest_data, upgrade
 from tools.release.build import assemble_client, verify_manifest, write_setup_zip
-from tools.release.pack_build import base_inventory, curse_replacements, prepare_validation, select_additions
+from tools.release.pack_build import (
+    base_inventory, configure_server_mods, curse_replacements, prepare_validation, select_additions,
+)
 from tools.release.server_questions import escape_value, heap_options
 from tools.release.upstream import excluded
 from tools.validation.quest_snbt import loads
@@ -265,6 +267,39 @@ class ModChecks(unittest.TestCase):
 
 
 class ServerWorldChecks(unittest.TestCase):
+    def test_server_limits_and_first_start_task(self):
+        properties = (ROOT / "server/server.properties").read_text(encoding="ascii")
+        for line in ("view-distance=6", "simulation-distance=4", "entity-broadcast-range-percentage=75",
+                     "network-compression-threshold=512", "sync-chunk-writes=false"):
+            self.assertIn(line, properties.splitlines())
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp)
+            for name, caps in (("sporeconfig", [40]), ("fight_or_die_config", [60]), ("dotf_config", [60, 50])):
+                (config / f"{name}.toml").write_text("".join(f"\tMobCap = {cap}\n" for cap in caps))
+            core = config / "servercore/config.yml"
+            core.parent.mkdir()
+            core.write_text("dynamic:\n  enabled: false\n  target-mspt: 35\n  dynamic-settings:\n"
+                            "    - setting: 'MOBCAP_PERCENTAGE'\n      max: 100\n      min: 30\n"
+                            "    - setting: 'SIMULATION_DISTANCE'\n      max: 10\n      min: 2\n"
+                            "    - setting: 'VIEW_DISTANCE'\n      max: 10\n      min: 2\n"
+                            "breeding-cap:\n  enabled: false\n")
+            configure_server_mods(config, properties)
+            self.assertEqual((config / "sporeconfig.toml").read_text().strip(), "MobCap = 35")
+            self.assertEqual((config / "fight_or_die_config.toml").read_text().strip(), "MobCap = 45")
+            self.assertEqual((config / "dotf_config.toml").read_text(), "\tMobCap = 45\n\tMobCap = 35\n")
+            result = core.read_text()
+            self.assertIn("dynamic:\n  enabled: true\n  target-mspt: 35", result)
+            self.assertIn("breeding-cap:\n  enabled: false", result)
+            for key, high, low in (("MOBCAP_PERCENTAGE", 100, 50), ("SIMULATION_DISTANCE", 4, 3),
+                                   ("VIEW_DISTANCE", 6, 5)):
+                self.assertIn(f"setting: '{key}'\n      max: {high}\n      min: {low}", result)
+            self.assertTrue(json.loads((config / "chunky/config.json").read_text())["continueOnRestart"])
+            task = (config / "chunky/tasks/minecraft/overworld.properties").read_text()
+            self.assertEqual(dict(line.split("=") for line in task.splitlines()), {
+                "world": "minecraft:overworld", "shape": "circle", "radius": "4000", "pattern": "region",
+                "center-x": "0", "center-z": "0", "cancelled": "false", "chunks": "0", "time": "0",
+            })
+
     def test_java_heap_options_ignore_quoted_property_values(self):
         jvm = '-Dtest="-Xmx2M"\n"-Xms4G"\n-Xmx10G # -Xmx1M\n'
         self.assertEqual(heap_options(jvm), {"s": ("-Xms4G", 4 << 30), "x": ("-Xmx10G", 10 << 30)})

@@ -15,6 +15,7 @@ from tempfile import NamedTemporaryFile
 
 from tests.validation.check_localization import check as check_localization
 from tests.validation.validate_quests import check as check_quests
+from tools.instance.server_world import properties_lines
 from tools.release import upstream
 from tools.validation import registry_snapshot
 
@@ -248,6 +249,18 @@ def install_addition(root, entry, source, target):
         pack_medical(source, path, root)
     else:
         shutil.copyfile(source, path)
+
+
+def configure_server_mods(config, properties):
+    settings = {key: value for _, key, value in properties_lines(properties)}
+    upstream.patch_server_limits(config, int(settings["view-distance"]), int(settings["simulation-distance"]))
+    # Chunky resumes this task on startup and records completion in the same file.
+    task = config / "chunky/tasks/minecraft/overworld.properties"
+    task.parent.mkdir(parents=True, exist_ok=True)
+    write_json(config / "chunky/config.json", {"version": 2, "continueOnRestart": True})
+    task.write_text("world=minecraft:overworld\ncancelled=false\ncenter-x=0\ncenter-z=0\n"
+                    "radius=4000\nshape=circle\npattern=region\nchunks=0\ntime=0\n",
+                    encoding="ascii", newline="\n")
 
 
 def assemble_server(root, lock, target, files, additions):

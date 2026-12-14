@@ -18,7 +18,7 @@ CLIENT_DATA = ("saves", "servers.dat", "servers.dat_old", "screenshots", "resour
                "config/jei/world", "config/ftbchunks-client.snbt", "config/oculus.properties",
                "config/embeddium-options.json", "config/xenon-options.json")
 SERVER_DATA = ("whitelist.json", "ops.json", "banned-ips.json", "banned-players.json", "server.properties",
-               "user_jvm_args.txt", "eula.txt", "backup.toml", "backups")
+               "user_jvm_args.txt", "eula.txt", "backup.toml", "backups", "config/chunky/tasks")
 PROGRESS_FIELD = re.compile(
     r"""(?<![\w])(?P<quote>["']?)(?P<field>task_progress|started|completed|repeatable|completion_count|"""
     r"""claimed_rewards|pinned_quests)(?P=quote)\s*:\s*(?P<data>\{[^{}]*\}|\[[^\[\]]*\])"""

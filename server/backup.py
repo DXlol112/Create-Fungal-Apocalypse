@@ -153,7 +153,7 @@ def verify(path, world, sidecar=True):
             raise ValueError("В архиве отсутствует level.dat или повреждены данные")
 
 
-def create(cfg, directory, world, kind):
+def create(cfg, directory, world, kind, *, defer_prune=False):
     if not (ROOT / world / "level.dat").is_file():
         raise ValueError(f"Не найден {world}/level.dat")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -232,7 +232,8 @@ def create(cfg, directory, world, kind):
         temp.replace(dest)
         logging.info("Готова копия %s (%d байт, %d файлов, %.1f с)", dest.name, dest.stat().st_size,
                      files, time.monotonic() - started)
-        prune(directory, cfg["retention"])
+        if not defer_prune:
+            prune(directory, cfg["retention"])
         print(dest)
     finally:
         temp.unlink(missing_ok=True)
@@ -256,7 +257,8 @@ def restore(cfg, directory, world, path):
         raise ValueError("Для восстановления остановите сервер")
     verify(path, world)
     if (ROOT / world).exists():
-        create(cfg, directory, world, "pre-restore")
+        # A pre-restore copy can push the selected source out of the retention window.
+        create(cfg, directory, world, "pre-restore", defer_prune=True)
     with tempfile.TemporaryDirectory(prefix=".cfa-restore-", dir=ROOT) as temp:
         stage = Path(temp)
         with zipfile.ZipFile(path) as archive:
@@ -280,6 +282,7 @@ def restore(cfg, directory, world, path):
             raise
         shutil.rmtree(old)
     print("Восстановлено", path.name)
+    prune(directory, cfg["retention"])
 
 
 def main():
