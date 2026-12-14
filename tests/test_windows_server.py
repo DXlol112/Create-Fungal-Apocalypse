@@ -1,4 +1,5 @@
 from contextlib import chdir
+from io import BytesIO
 import os
 from pathlib import Path
 import shutil
@@ -69,6 +70,14 @@ class ServerSetupChecks(unittest.TestCase):
             (7260, "command", manage.NOTICE), (7320, "backup", "auto"),
         ])
 
+    def test_log_tail_skips_old_data_and_preserves_partial_last_line(self):
+        prefix = b"old\n" * 250000
+        lines = ("строка" * 50 + "\r\n").encode() * 99 + "конец".encode()
+        stream = BytesIO(prefix + lines)
+        with patch.object(stream, "read", wraps=stream.read) as read:
+            self.assertEqual(manage.log_tail(stream, len(prefix) + len(lines)), lines)
+            self.assertLess(sum(call.args[0] for call in read.call_args_list), len(prefix))
+
     def test_log_follow_waits_for_creation_and_reopens_after_rotation(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(manage.time, "sleep"):
             path = Path(temp) / "latest.log"
@@ -117,6 +126,13 @@ class WindowsServerChecks(unittest.TestCase):
                                 capture_output=True, timeout=15)
         self.assertEqual(result.returncode, 17, result.stderr)
         self.assertEqual(result.stdout.strip(), ascii(args).encode("ascii"))
+
+    def test_batch_rejects_unusable_python(self):
+        shutil.copyfile(Path(os.environ["SystemRoot"]) / "System32/where.exe", self.root / "python.exe")
+        result = subprocess.run([self.root / "manage.bat", "help"], cwd=self.root,
+                                env={**os.environ, "PATH": str(self.root)}, capture_output=True, timeout=15)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(b"Python 3.11+", result.stderr)
 
     def test_offline_backup_verify_and_restore(self):
         level = self.root / "Мир 1/level.dat"

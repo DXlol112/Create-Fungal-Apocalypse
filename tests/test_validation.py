@@ -266,6 +266,17 @@ class ModChecks(unittest.TestCase):
             self.assertTrue(validate(root, "server", manifest))
 
 
+def write_servercore(config):
+    core = config / "servercore/config.yml"
+    core.parent.mkdir()
+    core.write_text("dynamic:\n  enabled: false\n  target-mspt: 35\n  dynamic-settings:\n"
+                    "    - setting: 'MOBCAP_PERCENTAGE'\n      max: 100\n      min: 30\n"
+                    "    - setting: 'SIMULATION_DISTANCE'\n      max: 10\n      min: 2\n"
+                    "    - setting: 'VIEW_DISTANCE'\n      max: 10\n      min: 2\n"
+                    "breeding-cap:\n  enabled: false\n")
+    return core
+
+
 class ServerWorldChecks(unittest.TestCase):
     def test_server_limits_and_first_start_task(self):
         properties = (ROOT / "server/server.properties").read_text(encoding="ascii")
@@ -273,17 +284,13 @@ class ServerWorldChecks(unittest.TestCase):
                      "network-compression-threshold=512", "sync-chunk-writes=false"):
             self.assertIn(line, properties.splitlines())
         with tempfile.TemporaryDirectory() as tmp:
-            config = Path(tmp)
+            config = Path(tmp) / "config"
+            config.mkdir()
+            (Path(tmp) / "server.properties").write_text(properties)
             for name, caps in (("sporeconfig", [40]), ("fight_or_die_config", [60]), ("dotf_config", [60, 50])):
                 (config / f"{name}.toml").write_text("".join(f"\tMobCap = {cap}\n" for cap in caps))
-            core = config / "servercore/config.yml"
-            core.parent.mkdir()
-            core.write_text("dynamic:\n  enabled: false\n  target-mspt: 35\n  dynamic-settings:\n"
-                            "    - setting: 'MOBCAP_PERCENTAGE'\n      max: 100\n      min: 30\n"
-                            "    - setting: 'SIMULATION_DISTANCE'\n      max: 10\n      min: 2\n"
-                            "    - setting: 'VIEW_DISTANCE'\n      max: 10\n      min: 2\n"
-                            "breeding-cap:\n  enabled: false\n")
-            configure_server_mods(config, properties)
+            core = write_servercore(config)
+            configure_server_mods(Path(tmp))
             self.assertEqual((config / "sporeconfig.toml").read_text().strip(), "MobCap = 35")
             self.assertEqual((config / "fight_or_die_config.toml").read_text().strip(), "MobCap = 45")
             self.assertEqual((config / "dotf_config.toml").read_text(), "\tMobCap = 45\n\tMobCap = 35\n")
@@ -381,23 +388,62 @@ class UpgradeChecks(unittest.TestCase):
             migrate_quest_data(root / "old", root, [world])
             self.assertEqual(team.read_text(encoding="utf-8"), saved)
 
+    def prepare_profile(self, root, side):
+        prepared = root / "prepared"
+        (prepared / "mods").mkdir(parents=True)
+        shutil.copytree(ROOT / "overrides/config/ftbquests", prepared / "config/ftbquests")
+        config = prepared / "config/cfa"
+        config.mkdir()
+        shutil.copyfile(ROOT / "pack/quest-registry.json.gz", config / "quest-registry.json.gz")
+        (config / "quest-id-migration.json").write_text("{}", encoding="utf-8")
+        jar = prepared / "mods/example.jar"
+        with zipfile.ZipFile(jar, "w") as archive:
+            archive.writestr("payload", "example")
+        mod = {"filename": jar.name, "sha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "sides": [side]}
+        inventory = {"mods": [mod], "excluded_hashes": []}
+        (config / "required-mods.json").write_text(json.dumps(inventory), encoding="utf-8")
+        return prepared, config
+
+    def test_server_upgrade_preserves_distances_and_chunky_tasks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            prepared, config = self.prepare_profile(root, "server")
+            report = dict(check(prepared), localization_keys=1)
+            (config / "quest-validation.json").write_text(json.dumps(report), encoding="utf-8")
+            write_servercore(prepared / "config")
+            (prepared / "server.properties").write_text("view-distance=6\nsimulation-distance=4\n")
+            tasks = Path("config/chunky/tasks")
+            template = prepared / tasks / "minecraft/overworld.properties"
+            template.parent.mkdir(parents=True)
+            template.write_bytes(b"chunks=0")
+            for case, saved in (("missing", None), ("empty", {}), ("nether", {"the_nether": b"chunks=383"}),
+                                ("paused", {"overworld": b"chunks=549\ncancelled=true"})):
+                with self.subTest(case=case):
+                    old = root / f"old-{case}"
+                    (old / "mods").mkdir(parents=True)
+                    (old / "server.properties").write_text("view-distance=8\nsimulation-distance=5\n")
+                    if saved is not None:
+                        (old / tasks).mkdir(parents=True)
+                        for name, data in saved.items():
+                            (old / tasks / "minecraft").mkdir(exist_ok=True)
+                            (old / tasks / f"minecraft/{name}.properties").write_bytes(data)
+                    output = root / case
+                    upgrade(old, prepared, output, "server")
+                    core = (output / "config/servercore/config.yml").read_text()
+                    self.assertIn("setting: 'VIEW_DISTANCE'\n      max: 8", core)
+                    self.assertIn("setting: 'SIMULATION_DISTANCE'\n      max: 5", core)
+                    self.assertTrue((output / tasks).is_dir())
+                    actual = {f.stem: f.read_bytes() for f in (output / tasks).rglob("*.properties")}
+                    self.assertEqual(actual, {"overworld": b"chunks=0"} if saved is None else saved)
+                    self.assertEqual(template.read_bytes(), b"chunks=0")
+
     def test_report_and_client_settings(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            old, prepared, output = (root / name for name in ("old", "prepared", "output"))
+            prepared, config = self.prepare_profile(root, "client")
+            old = root / "old"
             (old / "mods").mkdir(parents=True)
-            (prepared / "mods").mkdir(parents=True)
-            shutil.copytree(ROOT / "overrides/config/ftbquests", prepared / "config/ftbquests")
-            config = prepared / "config/cfa"
-            config.mkdir()
-            shutil.copyfile(ROOT / "pack/quest-registry.json.gz", config / "quest-registry.json.gz")
-            (config / "quest-id-migration.json").write_text("{}", encoding="utf-8")
-            jar = prepared / "mods/example.jar"
-            with zipfile.ZipFile(jar, "w") as archive:
-                archive.writestr("payload", "example")
-            mod = {"filename": jar.name, "sha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "sides": ["client"]}
-            inventory = {"mods": [mod], "excluded_hashes": []}
-            (config / "required-mods.json").write_text(json.dumps(inventory), encoding="utf-8")
+            output = root / "output"
             old_options = "lang:ru_ru\nkey_key.jump:key.keyboard.j\nkey_key.voice_chat:key.keyboard.v\n"
             (old / "options.txt").write_text(old_options, encoding="utf-8")
             (prepared / "options.txt").write_text("lang:en_us\nrenderDistance:8\n", encoding="utf-8")

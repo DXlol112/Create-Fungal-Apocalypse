@@ -145,11 +145,11 @@ def install(archive_path, output, cache, downloads):
             bundle.extractall(root)
         stage = work / "server"
         assemble_server(root, lock, stage, files, additions)
-        configure_server_mods(stage / "config", properties)
+        (stage / "server.properties").write_text(properties, encoding="utf-8", newline="\n")
+        configure_server_mods(stage)
         inventory = required_mods(root, lock, base_inventory(root), additions, curse_replacements(additions))
         prepare_validation(root, stage, inventory, checked_registry(root, stage), cfa_texts_only=True)
         install_forge(java, stage, lock, files, work)
-        (stage / "server.properties").write_text(properties, encoding="utf-8", newline="\n")
         (stage / "user_jvm_args.txt").write_text(jvm, encoding="utf-8", newline="\n")
         manager = [sys.executable, "manage.py"] if sys.platform == "win32" else ["bash", "manage.sh"]
         for action in ("validate", "validate-quests"):

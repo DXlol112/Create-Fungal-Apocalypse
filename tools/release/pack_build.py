@@ -15,7 +15,7 @@ from tempfile import NamedTemporaryFile
 
 from tests.validation.check_localization import check as check_localization
 from tests.validation.validate_quests import check as check_quests
-from tools.instance.server_world import properties_lines
+from tools.instance.server_world import configure_servercore
 from tools.release import upstream
 from tools.validation import registry_snapshot
 
@@ -251,9 +251,10 @@ def install_addition(root, entry, source, target):
         shutil.copyfile(source, path)
 
 
-def configure_server_mods(config, properties):
-    settings = {key: value for _, key, value in properties_lines(properties)}
-    upstream.patch_server_limits(config, int(settings["view-distance"]), int(settings["simulation-distance"]))
+def configure_server_mods(instance):
+    config = instance / "config"
+    upstream.patch_mob_caps(config)
+    configure_servercore(instance)
     # Chunky resumes this task on startup and records completion in the same file.
     task = config / "chunky/tasks/minecraft/overworld.properties"
     task.parent.mkdir(parents=True, exist_ok=True)

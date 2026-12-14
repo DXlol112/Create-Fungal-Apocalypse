@@ -1,5 +1,4 @@
 """Windows counterpart of manage.sh. Run from an installed server."""
-from collections import deque
 import ctypes
 from multiprocessing.connection import Client, Listener
 import os
@@ -177,6 +176,21 @@ def stop_server(kind):
     backup([kind])
 
 
+def log_tail(stream, size):
+    blocks = []
+    newlines = 0
+    # One extra newline covers a partial first block and a trailing newline.
+    while size and newlines <= 100:
+        length = min(size, 16384)
+        size -= length
+        stream.seek(size)
+        block = stream.read(length)
+        blocks.append(block)
+        newlines += block.count(b"\n")
+    lines = b"".join(reversed(blocks)).splitlines(keepends=True)
+    return b"".join(lines[-100:])
+
+
 def log_updates(path):
     # Reopen between reads so Forge can rotate the file on Windows.
     position = 0
@@ -186,13 +200,14 @@ def log_updates(path):
             with path.open("rb") as stream:
                 stat = os.fstat(stream.fileno())
                 if identity is None:
-                    data = b"".join(deque(stream, maxlen=100))
+                    data = log_tail(stream, stat.st_size)
+                    position = stat.st_size
                 else:
                     if identity == stat.st_ino and position <= stat.st_size:
                         stream.seek(position)
                     data = stream.read()
+                    position = stream.tell()
                 identity = stat.st_ino
-                position = stream.tell()
             yield data.decode("utf-8", errors="replace").replace("\r\n", "\n")
         except FileNotFoundError:
             yield ""

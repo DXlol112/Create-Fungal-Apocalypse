@@ -50,17 +50,44 @@ def validate_world_name(name):
     return name
 
 
-def read_world_name(instance, *, override=None):
-    if override is not None:
-        return validate_world_name(override)
+def read_server_properties(instance):
     path = instance / "server.properties"
-    name = "world"
-    if path.is_file():
-        try:
-            text = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            text = path.read_text(encoding="latin-1")
-        for _, key, value in properties_lines(text):
-            if key == "level-name":
-                name = value
-    return validate_world_name(name)
+    if not path.is_file():
+        return {}
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        text = path.read_text(encoding="latin-1")
+    return {key: value for _, key, value in properties_lines(text) if key is not None}
+
+
+def read_world_name(instance, *, override=None):
+    if override is None:
+        override = read_server_properties(instance).get("level-name", "world")
+    return validate_world_name(override)
+
+
+def configure_servercore(instance):
+    settings = read_server_properties(instance)
+    view = int(settings.get("view-distance", 10))
+    simulation = int(settings.get("simulation-distance", 10))
+    path = instance / "config/servercore/config.yml"
+    text = path.read_text(encoding="utf-8")
+    section = re.search(r"(?ms)^dynamic:\n.*?(?=^[^\s#]|\Z)", text)
+    if not section:
+        raise ValueError("В ServerCore отсутствует секция dynamic")
+    dynamic = section[0]
+    changes = {
+        r"  enabled: (?:true|false)": "  enabled: true",
+        r"  target-mspt: \d+": "  target-mspt: 35",
+    }
+    for setting, low, high in (("MOBCAP_PERCENTAGE", 50, 100),
+                               ("SIMULATION_DISTANCE", 3, simulation),
+                               ("VIEW_DISTANCE", 5, view)):
+        key = f"    - setting: '{setting}'"
+        changes[key + r"\n      max: \d+\n      min: \d+"] = f"{key}\n      max: {high}\n      min: {min(low, high)}"
+    for pattern, replacement in changes.items():
+        dynamic, count = re.subn(rf"(?m)^{pattern}$", replacement, dynamic)
+        if count != 1:
+            raise ValueError(f"Изменилась секция dynamic ServerCore: {pattern}")
+    path.write_text(text[:section.start()] + dynamic + text[section.end():], encoding="utf-8", newline="\n")
