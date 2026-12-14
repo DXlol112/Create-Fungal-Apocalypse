@@ -1,9 +1,10 @@
-"""Assemble pinned CFA files for the local build and Linux installer."""
+"""Assemble pinned CFA files for the local build and server installer."""
 
 import csv
 import hashlib
 import json
 import logging
+import os
 import shutil
 import time
 import urllib.parse
@@ -35,8 +36,8 @@ RUNTIME_PYTHON_FILES = (
     "tools/validation/registry_snapshot.py",
 )
 SERVER_FILES = (
-    "backup.py", "backup.toml", "cfa-console.xml", "manage.sh", "server.properties",
-    "start.sh", "user_jvm_args.txt",
+    "backup.py", "backup.toml", "cfa-console.xml", "server.properties", "user_jvm_args.txt",
+    *(("manage.bat", "manage.py", "start.py") if os.name == "nt" else ("manage.sh", "start.sh")),
 )
 DOWNLOAD_HOSTS = {
     "mediafilez.forgecdn.net", "cdn.modrinth.com", "maven.minecraftforge.net",
@@ -260,7 +261,7 @@ def assemble_server(root, lock, target, files, additions):
             install_addition(root, entry, files[entry["filename"]], target)
     for name in SERVER_FILES:
         (target / name).write_text((root / "server" / name).read_text(encoding="utf-8"),
-                                   encoding="utf-8", newline="\n")
+                                   encoding="utf-8", newline="\r\n" if name.endswith(".bat") else "\n")
     for key in ("minecraft", "forge"):
         (target / f"{key}-version.txt").write_text(f"{lock[key]}\n", encoding="ascii", newline="\n")
 

@@ -22,7 +22,7 @@ from tests.validation.validate_quests import check, read_book
 from tools.forge.build_guard import publish_files
 from tools.instance.client_options import read_options
 from tools.instance.publish_directory import publish
-from tools.instance.server_world import read_world_name
+from tools.instance.server_world import properties_lines, read_world_name
 from tools.instance.update_instance import migrate_quest_data, upgrade
 from tools.release.build import assemble_client, verify_manifest, write_setup_zip
 from tools.release.pack_build import base_inventory, curse_replacements, prepare_validation, select_additions
@@ -111,11 +111,11 @@ class ToolPackagingChecks(unittest.TestCase):
                 [sys.executable, "-I", "-X", "utf8", str(archive), "--help"],
                 cwd=temp, capture_output=True, encoding="utf-8",
             )
-            if sys.platform == "linux":
+            if sys.platform in ("linux", "win32"):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("--output", result.stdout)
             else:
-                self.assertEqual(result.stderr.strip(), "Для установки требуются Linux и Python 3.11 или новее.")
+                self.assertEqual(result.stderr.strip(), "Для установки требуются Linux или Windows и Python 3.11 или новее.")
 
     def test_packaged_validation_runs_from_instance_root(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -275,7 +275,12 @@ class ServerWorldChecks(unittest.TestCase):
             self.assertEqual(read_world_name(root), "world")
             properties = "level-name=initial\n# level-name=ignored\nlevel-name = custom world  \n"
             (root / "server.properties").write_text(properties, encoding="utf-8")
-            self.assertEqual(read_world_name(root), "custom world  ")
+            self.assertEqual(list(properties_lines(properties))[2][2], "custom world  ")
+            if sys.platform == "win32":
+                with self.assertRaises(ValueError):
+                    read_world_name(root)
+            else:
+                self.assertEqual(read_world_name(root), "custom world  ")
             name = " Мир = 🌙"
             (root / "server.properties").write_text("level-name=" + escape_value(name), encoding="ascii")
             self.assertEqual(read_world_name(root), name)

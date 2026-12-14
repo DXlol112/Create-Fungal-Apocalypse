@@ -1,4 +1,4 @@
-"""Interactive setup using the exact templates shipped in the Linux installer."""
+"""Interactive setup using the exact templates shipped in the installer."""
 import re
 
 from tools.instance.server_world import properties_lines, validate_world_name

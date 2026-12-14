@@ -1,4 +1,5 @@
 """Read the Java properties used by Minecraft, backup and profile upgrades."""
+import os
 from pathlib import Path
 import re
 import unicodedata
@@ -39,6 +40,13 @@ def validate_world_name(name):
     if (not name.strip() or Path(name).name != name or name in (".", "..")
             or any(c in "/\\:" or unicodedata.category(c) in {"Cc", "Cs"} for c in name)):
         raise ValueError("Введите имя папки мира без пути, разделителей и управляющих символов.")
+    if os.name == "nt":
+        if hasattr(os.path, "isreserved"):
+            invalid = os.path.isreserved(name)
+        else:  # Python 3.11–3.12
+            invalid = Path(name).is_reserved() or name.endswith((" ", ".")) or any(c in '<>"|?*' for c in name)
+        if invalid:
+            raise ValueError("Укажите допустимое имя папки Windows без точки или пробела в конце.")
     return name
 
 

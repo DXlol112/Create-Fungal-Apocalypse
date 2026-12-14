@@ -1,4 +1,4 @@
-"""Backup worker for manage.sh. All modifying calls are serialized by flock."""
+"""Backup worker for the Linux and Windows server managers."""
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -47,7 +47,7 @@ def settings():
 
 def world_name():
     name = read_world_name(ROOT, override=os.environ.get("WORLD_DIR"))
-    if name in FILES or name in {"mods", "tools", "logs", "libraries", "backup.toml"}:
+    if os.path.normcase(name) in {*FILES, "mods", "tools", "logs", "libraries"}:
         raise ValueError("Каталог мира совпадает со служебным каталогом")
     return name
 
@@ -84,6 +84,9 @@ def sha(path):
 
 
 def command(text):
+    if sys.platform == "win32":
+        from manage import send_command
+        return send_command(text)
     mux = os.environ["CFA_TMUX_SOCKET"]
     subprocess.run(["tmux", "-L", mux, "send-keys", "-t", "minecraft:0.0", "-l", text,
                     ";", "send-keys", "-t", "minecraft:0.0", "Enter"], check=True, timeout=10)
@@ -113,7 +116,8 @@ def frozen(cfg):
         marker.write_text(token, encoding="ascii")
         subprocess.Popen([sys.executable, __file__, "--watch-save", token, str(cfg["max_save_pause_seconds"])],
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                         close_fds=True, start_new_session=os.name == "posix")
+                         close_fds=True, start_new_session=os.name == "posix",
+                         creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
         try:
             command("save-off")
             command("save-all flush")
@@ -294,7 +298,7 @@ def main():
         raise ValueError("Недопустимое расположение каталога резервных копий")
     directory.mkdir(parents=True, exist_ok=True)
     (ROOT / "logs").mkdir(exist_ok=True)
-    logging.basicConfig(filename=ROOT / "logs/cfa-backup.log", level=logging.INFO,
+    logging.basicConfig(filename=ROOT / "logs/cfa-backup.log", level=logging.INFO, encoding="utf-8",
                         format="%(asctime)s %(levelname)s %(message)s")
     if action in KINDS:
         if action != "manual" and (not cfg["backup"]["enabled"] or (action in ("start", "stop", "restart")

@@ -97,11 +97,15 @@ pack/files.lock.json
 pack/local-mods.json
 pack/quest-id-migration.json
 pack/quest-registry.json.gz
+server/__init__.py
 server/backup.py
 server/backup.toml
 server/cfa-console.xml
+server/manage.bat
+server/manage.py
 server/manage.sh
 server/server.properties
+server/start.py
 server/start.sh
 server/user_jvm_args.txt
 tests/__init__.py

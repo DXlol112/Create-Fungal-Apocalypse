@@ -162,6 +162,8 @@ def write_setup_zip(root, destination):
             data = source.read_bytes()
             if source.suffix == ".sh":
                 data = data.replace(b"\r\n", b"\n")
+            elif source.suffix == ".bat":
+                data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
             archive.writestr(zipfile.ZipInfo(name), data, compress_type=zipfile.ZIP_DEFLATED)
         archive.writestr(zipfile.ZipInfo("__main__.py"),
                          "from tools.release.server_setup import main\n\nmain()\n",
