@@ -31,14 +31,11 @@ def forge_arguments(minecraft, forge):
     return Path("libraries/net/minecraftforge/forge") / f"{minecraft}-{forge}" / filename
 
 
-def validate(action, *, live_registry=True):
+def validate(action):
     if action == "validate":
         args = ["tests.validation.validate_mods", "--instance", ".", "--side", "server"]
     else:
         args = ["tests.validation.validate_quests", "--instance", "."]
-        registry = Path("local/cfa-quest-registry.json")
-        if live_registry and registry.is_file():
-            args.extend(["--registry", registry])
     subprocess.run([sys.executable, "-m", *args], check=True)
 
 
@@ -51,7 +48,8 @@ def check():
     if not args.is_file():
         raise ValueError(f"Установите Forge {forge} в эту папку через installer.jar --installServer.")
     validate("validate")
-    validate("validate-quests", live_registry=False)
+    validate("validate-quests")
+    Path("logs").mkdir(exist_ok=True)
     return [java, "-Dfile.encoding=UTF-8", "-Dlog4j2.configurationFile=classpath:log4j2.xml,cfa-console.xml",
             "@user_jvm_args.txt", f"@{args.as_posix()}", "nogui"]
 

@@ -51,8 +51,8 @@ class ClientReleaseChecks(unittest.TestCase):
             self.assertEqual(spore["Global Variables"]["Global Damage Modifier"], 0.8)
             medium = {
                 "renderDistance": "8", "simulationDistance": "6", "graphicsMode": "1",
-                "renderClouds": '"fast"', "particles": "0", "entityDistanceScaling": "1.0",
-                "entityShadows": "true", "mipmapLevels": "4",
+                "renderClouds": '"fast"', "particles": "1", "entityDistanceScaling": "1.0",
+                "entityShadows": "false", "mipmapLevels": "4",
             }
             options = read_options(overrides / "options.txt")
             self.assertEqual({key: options[key] for key in medium}, medium)
@@ -270,6 +270,7 @@ def write_servercore(config):
     core = config / "servercore/config.yml"
     core.parent.mkdir()
     core.write_text("dynamic:\n  enabled: false\n  target-mspt: 35\n  dynamic-settings:\n"
+                    "    - setting: 'CHUNK_TICK_DISTANCE'\n      max: 10\n      min: 2\n"
                     "    - setting: 'MOBCAP_PERCENTAGE'\n      max: 100\n      min: 30\n"
                     "    - setting: 'SIMULATION_DISTANCE'\n      max: 10\n      min: 2\n"
                     "    - setting: 'VIEW_DISTANCE'\n      max: 10\n      min: 2\n"
@@ -297,10 +298,11 @@ class ServerWorldChecks(unittest.TestCase):
             result = core.read_text()
             self.assertIn("dynamic:\n  enabled: true\n  target-mspt: 35", result)
             self.assertIn("breeding-cap:\n  enabled: false", result)
-            for key, high, low in (("MOBCAP_PERCENTAGE", 100, 50), ("SIMULATION_DISTANCE", 4, 3),
+            for key, high, low in (("CHUNK_TICK_DISTANCE", 10, 4), ("MOBCAP_PERCENTAGE", 100, 100),
+                                   ("SIMULATION_DISTANCE", 4, 4),
                                    ("VIEW_DISTANCE", 6, 5)):
                 self.assertIn(f"setting: '{key}'\n      max: {high}\n      min: {low}", result)
-            self.assertTrue(json.loads((config / "chunky/config.json").read_text())["continueOnRestart"])
+            self.assertFalse(json.loads((config / "chunky/config.json").read_text())["continueOnRestart"])
             task = (config / "chunky/tasks/minecraft/overworld.properties").read_text()
             self.assertEqual(dict(line.split("=") for line in task.splitlines()), {
                 "world": "minecraft:overworld", "shape": "circle", "radius": "4000", "pattern": "region",

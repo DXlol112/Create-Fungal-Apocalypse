@@ -81,11 +81,16 @@ def configure_servercore(instance):
         r"  enabled: (?:true|false)": "  enabled: true",
         r"  target-mspt: \d+": "  target-mspt: 35",
     }
-    for setting, low, high in (("MOBCAP_PERCENTAGE", 50, 100),
-                               ("SIMULATION_DISTANCE", 3, simulation),
-                               ("VIEW_DISTANCE", 5, view)):
+    # Keep combat, factories and tracked vehicles simulated under load.
+    for setting, low, high in (("MOBCAP_PERCENTAGE", 100, 100),
+                               ("SIMULATION_DISTANCE", simulation, simulation),
+                               ("VIEW_DISTANCE", max(5, simulation), view)):
         key = f"    - setting: '{setting}'"
         changes[key + r"\n      max: \d+\n      min: \d+"] = f"{key}\n      max: {high}\n      min: {min(low, high)}"
+    if "    - setting: 'CHUNK_TICK_DISTANCE'" in dynamic:
+        changes[r"    - setting: 'CHUNK_TICK_DISTANCE'\n      max: \d+\n      min: \d+"] = (
+            f"    - setting: 'CHUNK_TICK_DISTANCE'\n      max: {max(10, simulation)}\n      min: {simulation}"
+        )
     for pattern, replacement in changes.items():
         dynamic, count = re.subn(rf"(?m)^{pattern}$", replacement, dynamic)
         if count != 1:

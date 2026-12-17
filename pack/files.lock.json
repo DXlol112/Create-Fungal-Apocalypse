@@ -378,6 +378,11 @@
   },
   "removed": [
     {
+      "project_id": 678295,
+      "filename": "spore_2.1.9_1.20.1b.jar",
+      "reason": "Замена на Spore 2.2.0j для Forge 1.20.1."
+    },
+    {
       "project_id": 388172,
       "filename": "geckolib-forge-1.20.1-4.7.4.jar",
       "reason": "Fracture Point требует GeckoLib 4.8+."
@@ -414,6 +419,25 @@
     }
   ],
   "additions": [
+    {
+      "project": "Fungal Infection: Spore",
+      "platform": "curseforge",
+      "project_id": 678295,
+      "file_id": 8342816,
+      "filename": "spore_1.20.1_2.2.0j.jar",
+      "version": "2.2.0j",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/fungal-infection-spore/files/8342816",
+      "url": "https://mediafilez.forgecdn.net/files/8342/816/spore_1.20.1_2.2.0j.jar",
+      "license": "All Rights Reserved",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "d20c4be6606f9752ecfd964eba625363eb76a28e327d67fe6dda4be748401489",
+      "loader_range": "[47,)",
+      "mod_ids": ["spore"],
+      "dependencies": [],
+      "enabled": true
+    },
     {
       "group": "infection",
       "project": "The Biomass Must Grow",

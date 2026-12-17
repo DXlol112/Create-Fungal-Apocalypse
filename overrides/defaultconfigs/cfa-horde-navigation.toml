@@ -1,0 +1,6 @@
+# Серверная навигация только для совместимых наземных заражённых.
+[navigation]
+enabled = true
+asyncFields = false
+minimumRequests = 12
+buildBudgetMicros = 2000

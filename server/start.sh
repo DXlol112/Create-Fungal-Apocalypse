@@ -35,6 +35,7 @@ else
   if [[ ${1:-} == --check ]]; then exit 0; fi
 fi
 
+mkdir -p logs
 exec flock --exclusive --nonblock --no-fork --conflict-exit-code 75 .cfa-runtime.lock \
   "$java_bin" -Dlog4j2.configurationFile=classpath:log4j2.xml,cfa-console.xml \
   @user_jvm_args.txt "@$forge_args" nogui "$@"

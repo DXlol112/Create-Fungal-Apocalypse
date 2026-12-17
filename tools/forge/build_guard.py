@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -24,6 +25,17 @@ def assemble(dest, files):
 
 
 def compile_guard(forge, stage, classpath, javac):
+    # VS ships these compile-time types as nested Forge dependencies. Keep them out of our JAR.
+    for entry in classpath.split(os.pathsep):
+        if not Path(entry).name.startswith("valkyrienskies-") or not Path(entry).is_file():
+            continue
+        with zipfile.ZipFile(entry) as vs:
+            for name in vs.namelist():
+                if name.startswith(("META-INF/jars/joml-primitives-", "META-INF/jars/api-")) and name.endswith(".jar"):
+                    nested = stage / Path(name).name
+                    nested.write_bytes(vs.read(name))
+                    classpath += os.pathsep + nested.as_posix()
+        break
     resources = {p.relative_to(forge / "resources").as_posix(): p.read_bytes()
                  for p in (forge / "resources").rglob("*") if p.is_file()}
     resources["META-INF/MANIFEST.MF"] = (b"Manifest-Version: 1.0\r\n"

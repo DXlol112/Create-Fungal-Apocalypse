@@ -37,7 +37,7 @@ RUNTIME_PYTHON_FILES = (
     "tools/validation/registry_snapshot.py",
 )
 SERVER_FILES = (
-    "backup.py", "backup.toml", "cfa-console.xml", "server.properties", "user_jvm_args.txt",
+    "backup.py", "backup.toml", "cfa-console.xml", "pregen.py", "server.properties", "user_jvm_args.txt",
     *(("manage.bat", "manage.py", "start.py") if os.name == "nt" else ("manage.sh", "start.sh")),
 )
 DOWNLOAD_HOSTS = {
@@ -255,10 +255,10 @@ def configure_server_mods(instance):
     config = instance / "config"
     upstream.patch_mob_caps(config)
     configure_servercore(instance)
-    # Chunky resumes this task on startup and records completion in the same file.
+    # CFA resumes the overworld task only when idle and not manually paused.
     task = config / "chunky/tasks/minecraft/overworld.properties"
     task.parent.mkdir(parents=True, exist_ok=True)
-    write_json(config / "chunky/config.json", {"version": 2, "continueOnRestart": True})
+    write_json(config / "chunky/config.json", {"version": 2, "continueOnRestart": False})
     task.write_text("world=minecraft:overworld\ncancelled=false\ncenter-x=0\ncenter-z=0\n"
                     "radius=4000\nshape=circle\npattern=region\nchunks=0\ntime=0\n",
                     encoding="ascii", newline="\n")
@@ -269,6 +269,15 @@ def assemble_server(root, lock, target, files, additions):
     unpack(files[lock["base"]["server"]["filename"]], target, {"config", "defaultconfigs", "mods", "schematics"},
            {row["filename"] for row in lock["removed"]})
     apply_overrides(root, target, lock["version"])
+    # Only carry over the pack's balance overrides. Let Spore generate all new tables.
+    spore = (root / "pack/client-spore.toml").read_text(encoding="utf-8")
+    (target / "config/sporeconfig.toml").write_text(spore + """
+[Mobs.Nuckelave]
+"Sets Nuckelave Max health" = 55.0
+
+[Mobs.Inquisitor]
+"Sets Inquisitor Damage" = 20.0
+""", encoding="utf-8", newline="\n")
     for entry in additions:
         if entry["side"] != "client":
             logging.info("Установка на сервер: %s", entry["filename"])

@@ -44,7 +44,7 @@ def check_tools(java_version):
         return find_java(java_version)
     packages = {"bash": "Bash 4.4+", "python3": "Python 3.11+", "tmux": "tmux",
                 "flock": "util-linux", "grep": "grep", "sed": "sed",
-                **dict.fromkeys(("dirname", "sha256sum", "tail", "cat", "env", "sleep"), "GNU coreutils")}
+                **dict.fromkeys(("dirname", "sha256sum", "tail", "cat", "env", "sleep", "mkdir"), "GNU coreutils")}
     missing = [f"{command} ({package})" for command, package in packages.items() if not shutil.which(command)]
     if missing:
         raise ValueError("Установите инструменты: " + ", ".join(missing))

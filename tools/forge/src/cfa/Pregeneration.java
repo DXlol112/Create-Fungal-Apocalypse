@@ -1,0 +1,172 @@
+package cfa;
+
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.logging.LogUtils;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.CommandEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import org.popcraft.chunky.ChunkyProvider;
+import org.popcraft.chunky.util.Input;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.concurrent.TimeUnit;
+
+// Loaded only on dedicated servers with Chunky. CFA owns the overworld task only.
+final class Pregeneration {
+    private static final String WORLD = "minecraft:overworld";
+    private static final Path MANUAL = Path.of("config/chunky/tasks/.cfa-paused");
+    private static final Path HOLD = Path.of(".cfa-pregen-hold");
+    private static final Path READY = Path.of(".cfa-pregen-ready");
+    private static long resumeAfter;
+    private static boolean resume, started, backup;
+
+    static void register() {
+        var bus = MinecraftForge.EVENT_BUS;
+        bus.addListener(Pregeneration::tick);
+        bus.addListener(Pregeneration::command);
+        bus.addListener(Pregeneration::start);
+        bus.addListener(Pregeneration::stop);
+    }
+
+    static boolean busy() {
+        if (!started) return false;
+        try {
+            return backup || ChunkyProvider.get().getApi().isRunning(WORLD);
+        } catch (IllegalStateException unavailable) {
+            return true;
+        }
+    }
+
+    private static void start(ServerStartedEvent event) {
+        started = true;
+        resume = !Files.exists(MANUAL);
+        resumeAfter = System.nanoTime() + TimeUnit.SECONDS.toNanos(2);
+    }
+
+    private static void stop(ServerStoppedEvent event) {
+        started = resume = backup = false;
+    }
+
+    private static void manual(boolean paused) throws IOException {
+        if (paused) {
+            Files.createDirectories(MANUAL.getParent());
+            Files.writeString(MANUAL, "paused\n");
+        } else {
+            Files.deleteIfExists(MANUAL);
+        }
+        resume = false;
+    }
+
+    // Remember direct operator commands as well as requests from the server manager.
+    private static void command(CommandEvent event) {
+        var parse = event.getParseResults();
+        if (!started || !parse.getContext().getSource().m_6761_(2)) return;
+        String line = parse.getReader().getString().strip();
+        try {
+            if (line.matches("/?chunky pause( minecraft:overworld)?")) manual(true);
+            if (line.matches("/?chunky (start|continue)( minecraft:overworld( .*)?)?")) manual(false);
+        } catch (IOException e) {
+            LogUtils.getLogger().error("Cannot store Chunky pause", e);
+        }
+    }
+
+    private static boolean hold(String request) {
+        if (request.isEmpty()) return false;
+        try {
+            return ProcessHandle.of(Long.parseLong(request.split(" ")[0])).map(ProcessHandle::isAlive).orElse(false);
+        } catch (IllegalArgumentException ex) {
+            return false;
+        }
+    }
+
+    private static void tick(TickEvent.ServerTickEvent event) {
+        var server = event.getServer();
+        if (!started || event.phase != TickEvent.Phase.END || server.m_129921_() % 10 != 0) return;
+        try {
+            String request = Files.isRegularFile(HOLD) ? Files.readString(HOLD).strip() : "";
+            backup = hold(request);
+            long now = System.nanoTime();
+            if (server.m_7416_() > 0) resumeAfter = now + TimeUnit.SECONDS.toNanos(60);
+            var api = ChunkyProvider.get().getApi();
+            if (backup || now < resumeAfter) {
+                if (api.isRunning(WORLD)) {
+                    if (api.pauseTask(WORLD) && !Files.exists(MANUAL)) resume = true;
+                } else if (backup && !Files.exists(READY)) {
+                    // Acknowledge only after Chunky has stopped and persisted its task.
+                    Files.writeString(READY, request);
+                }
+            } else if (resume) {
+                if (!api.isRunning(WORLD) && !Files.exists(MANUAL)) api.continueTask(WORLD);
+                resume = false;
+            }
+        } catch (IOException | IllegalStateException error) {
+            LogUtils.getLogger().warn("Chunky state unavailable", error);
+        }
+    }
+
+    static LiteralArgumentBuilder<CommandSourceStack> commands() {
+        var command = Commands.m_82127_("pregen");
+        for (String action : new String[]{"pause", "continue", "cancel", "status"})
+            command.then(Commands.m_82127_(action).executes(c -> execute(c.getSource(), action, 0)));
+        return command.then(Commands.m_82127_("start")
+                .then(Commands.m_82129_("radius", IntegerArgumentType.integer(1, 29999984))
+                        .executes(c -> execute(c.getSource(), "start", IntegerArgumentType.getInteger(c, "radius")))));
+    }
+
+    private static int execute(CommandSourceStack source, String action, int radius) {
+        try {
+            var chunky = ChunkyProvider.get();
+            var api = chunky.getApi();
+            var world = Input.tryWorld(chunky, WORLD).orElseThrow();
+            var saved = chunky.getTaskLoader().loadTask(world).filter(t -> !t.isCancelled());
+            boolean running = api.isRunning(WORLD);
+            var task = running ? chunky.getGenerationTasks().get(WORLD) : saved.orElse(null);
+            switch (action) {
+                case "pause" -> {
+                    manual(true);
+                    if (running) api.pauseTask(WORLD);
+                }
+                case "cancel" -> {
+                    manual(true);
+                    if (running) api.cancelTask(WORLD);
+                    else if (saved.isPresent()) chunky.getTaskLoader().cancelTask(world);
+                }
+                case "start", "continue" -> {
+                    if (running) return reply(source, false, "Task already running");
+                    if (source.m_81377_().m_7416_() > 0 || backup || System.nanoTime() < resumeAfter)
+                        return reply(source, false, "Waiting for empty server, cooldown or backup");
+                    if (radius > 0 && saved.isPresent())
+                        return reply(source, false, "Task saved. Continue or cancel it first");
+                    boolean ok = radius > 0 ? api.startTask(WORLD, "circle", 0, 0, radius, radius, "region")
+                            : api.continueTask(WORLD);
+                    if (!ok) return reply(source, false, "No available task");
+                    manual(false);
+                }
+                default -> {
+                    String state = running ? "running" : task == null ? "idle" :
+                            Files.exists(MANUAL) ? "paused" : "waiting";
+                    return reply(source, true, state + ", chunks=" + (task == null ? 0 : task.getCount())
+                            + ", backup=" + backup);
+                }
+            }
+            return reply(source, true, action);
+        } catch (IOException | RuntimeException error) {
+            return reply(source, false, error.toString());
+        }
+    }
+
+    private static int reply(CommandSourceStack source, boolean ok, String result) {
+        String line = "[CFA pregen] " + (ok ? "OK " : "ERROR ") + result;
+        source.m_288197_(() -> Component.m_237113_(line), false);
+        return ok ? 1 : 0;
+    }
+}

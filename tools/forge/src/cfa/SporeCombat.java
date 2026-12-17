@@ -3,6 +3,13 @@ package cfa;
 import com.google.gson.JsonParser;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.Level;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
+import java.util.Set;
+import java.util.HashSet;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -56,36 +63,72 @@ public final class SporeCombat {
         }
         spec = builder.pop().build();
         context.registerConfig(ModConfig.Type.SERVER, spec, "cfa-spore-combat.toml");
+        context.getModEventBus().addListener(SporeCombat::configChanged);
         MinecraftForge.EVENT_BUS.addListener(SporeCombat::onEntityJoin);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, SporeCombat::onExplosion);
     }
 
-    private static ForgeConfigSpec.DoubleValue field(Entity entity, String key) {
-        if (spec == null || !spec.isLoaded() || entity.m_9236_().f_46443_) return null;
-        var fields = MOBS.get(ForgeRegistries.ENTITY_TYPES.getKey(entity.m_6095_()));
-        return fields == null ? null : fields.get(key);
+    private record Range(double value, double squared) {}
+    private record Settings(Map<String, Range> overrides, double minSquared, double maxSquared) {}
+    private record Cache(Map<EntityType<?>, Settings> mobs, Map<String, Set<Block>> blocks) {}
+    private static final Cache EMPTY = new Cache(Map.of(), Map.of());
+    private static volatile Cache cache = EMPTY;
+
+    private static void configChanged(ModConfigEvent event) {
+        if (event.getConfig().getSpec() != spec) return;
+        if (event instanceof ModConfigEvent.Unloading) {
+            cache = EMPTY;
+            return;
+        }
+        var mobs = new HashMap<EntityType<?>, Settings>();
+        MOBS.forEach((id, fields) -> {
+            if (!ForgeRegistries.ENTITY_TYPES.containsKey(id)) return;
+            var overrides = new HashMap<String, Range>();
+            fields.forEach((name, setting) -> {
+                Double value = setting.get();
+                // Unchanged values must keep Spore's variant-dependent calculations.
+                if (value >= 0 && !value.equals(setting.getDefault()))
+                    overrides.put(name, new Range(value, value * value));
+            });
+            var max = fields.get("ranged_max");
+            var min = fields.get("ranged_min");
+            double upper = max == null || max.get() < 0 ? Double.POSITIVE_INFINITY : max.get() * max.get();
+            double lower = max != null && min != null && min.getDefault() == 0.0 ? min.get() * min.get() : 0;
+            if (!overrides.isEmpty() || lower > 0 || Double.isFinite(upper))
+                mobs.put(ForgeRegistries.ENTITY_TYPES.getValue(id), new Settings(Map.copyOf(overrides), lower, upper));
+        });
+        var blocks = new HashMap<String, Set<Block>>();
+        BLOCKS.forEach((name, setting) -> {
+            var set = new HashSet<Block>();
+            for (String value : setting.get()) {
+                var id = ResourceLocation.m_135820_(value);
+                if (id != null && ForgeRegistries.BLOCKS.containsKey(id)) set.add(ForgeRegistries.BLOCKS.getValue(id));
+            }
+            if (!set.isEmpty()) blocks.put(name, Set.copyOf(set));
+        });
+        cache = new Cache(Map.copyOf(mobs), Map.copyOf(blocks));
     }
 
-    // Use the mod's actual calculation for unchanged settings, including variant-specific ranges.
+    private static Range field(Entity entity, String key) {
+        var settings = cache.mobs.get(entity.m_6095_());
+        return settings == null || entity.m_9236_().f_46443_ ? null : settings.overrides.get(key);
+    }
+
     public static double distance(Entity entity, String key, double original) {
-        var setting = field(entity, key);
-        if (setting == null || setting.get().equals(setting.getDefault()) || setting.get() < 0) return original;
-        return setting.get();
+        var range = field(entity, key);
+        return range == null ? original : range.value;
     }
 
     public static double squared(Entity entity, String key, double original) {
-        double fixed = distance(entity, key, -1.0);
-        return fixed < 0 ? original : fixed * fixed;
+        var range = field(entity, key);
+        return range == null ? original : range.squared;
     }
 
     public static boolean canStart(Mob mob) {
-        var maximum = field(mob, "ranged_max");
-        if (maximum == null || mob.m_5448_() == null) return true;
-        double squaredDistance = mob.m_20280_(mob.m_5448_());
-        if (maximum.get() >= 0 && squaredDistance > maximum.get() * maximum.get()) return false;
-        // Existing per-species predicates handle their own minimum and alternative height checks.
-        var minimum = field(mob, "ranged_min");
-        return minimum == null || minimum.getDefault() != 0.0 || squaredDistance >= minimum.get() * minimum.get();
+        var settings = cache.mobs.get(mob.m_6095_());
+        if (settings == null || mob.m_9236_().f_46443_ || mob.m_5448_() == null) return true;
+        double distance = mob.m_20280_(mob.m_5448_());
+        return distance >= settings.minSquared && distance <= settings.maxSquared;
     }
 
     private static void onEntityJoin(EntityJoinLevelEvent event) {
@@ -95,19 +138,23 @@ public final class SporeCombat {
         var attr = mob.m_21051_(Attributes.f_22277_);
         if (attr == null) return;
         attr.m_22120_(FOLLOW_MODIFIER);
-        if (!setting.get().equals(setting.getDefault()))
-            attr.m_22118_(new AttributeModifier(FOLLOW_MODIFIER, "CFA follow range",
-                    setting.get() - attr.m_22115_(), AttributeModifier.Operation.ADDITION));
+        attr.m_22118_(new AttributeModifier(FOLLOW_MODIFIER, "CFA follow range",
+                setting.value - attr.m_22115_(), AttributeModifier.Operation.ADDITION));
     }
 
     public static boolean protects(String kind, BlockState state) {
-        if (spec == null || !spec.isLoaded()) return false;
-        var ids = BLOCKS.get(kind).get();
-        return !ids.isEmpty() && ids.contains(ForgeRegistries.BLOCKS.getKey(state.m_60734_()).toString());
+        var blocks = cache.blocks.get(kind);
+        return blocks != null && blocks.contains(state.m_60734_());
+    }
+
+    public static boolean protects(String kind, Level level, BlockPos pos) {
+        var blocks = cache.blocks.get(kind);
+        return blocks != null && (!level.m_46805_(pos) || blocks.contains(level.m_8055_(pos).m_60734_()));
     }
 
     private static void onExplosion(ExplosionEvent.Detonate event) {
-        if (event.getLevel().f_46443_ || BLOCKS.get("explosions").get().isEmpty()) return;
-        event.getAffectedBlocks().removeIf(pos -> protects("explosions", event.getLevel().m_8055_(pos)));
+        var blocks = cache.blocks.get("explosions");
+        if (event.getLevel().f_46443_ || blocks == null) return;
+        event.getAffectedBlocks().removeIf(pos -> blocks.contains(event.getLevel().m_8055_(pos).m_60734_()));
     }
 }

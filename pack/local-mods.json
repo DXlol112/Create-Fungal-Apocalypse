@@ -10,7 +10,7 @@
       "server"
     ],
     "source": "tools/forge",
-    "sha256": "a6333c44dc7fa2dfe097ba5e2d02961d8bb92422840b586f376092d42503c853"
+    "sha256": "bfb369858959c4e3a46e1af591d8bc124c1893e79750807e2d52afbde01d17d3"
   },
   {
     "filename": "cfa-profile-1.0.0.jar",
@@ -23,6 +23,6 @@
       "server"
     ],
     "source": "tools/forge",
-    "sha256": "9358449747964b4789843b150a6a96edc32b2bb990a33c6b4558e7d8e679ab0d"
+    "sha256": "e4bb3e6d968cff3a161d30aeaf2774dee85d55b48c3fdae2142cca078d62ec2c"
   }
 ]
