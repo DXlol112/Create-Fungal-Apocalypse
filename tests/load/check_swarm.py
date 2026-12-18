@@ -54,4 +54,3 @@ if __name__ == "__main__":
     for log, active in ((args.before, False), (args.after, True)):
         probes, gaps = check(log, active)
         print(f"{log}: {len(probes)} contact probes, {len(gaps)} ship pairs, min separation {min(gaps):.4f}")
-

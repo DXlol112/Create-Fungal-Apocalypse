@@ -1,3 +1,4 @@
+import io
 import json
 import os
 from pathlib import Path
@@ -26,6 +27,24 @@ class PregenerationTests(unittest.TestCase):
                      ["start", "-64"], ["start", "4000\nstop"], ["continue\nstop"]):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 pregen.command(args)
+
+    def test_pregen_ignores_reply_for_another_command(self):
+        log = io.BytesIO()
+
+        def dispatch(args):
+            request = args[-1].split()[-1]
+            self.assertEqual(args[-1], "cfa pregen pause " + request)
+            replies = (f"[Server]: [CFA pregen] unrelated OK running\n"
+                       f"[Server]: [CFA pregen] {request} ERROR busy\n")
+            log.write(replies.encode())
+            log.seek(0)
+            return pregen.subprocess.CompletedProcess(args, 0)
+
+        output = io.StringIO()
+        with patch.object(Path, "open", return_value=log), patch.object(pregen.subprocess, "run", dispatch), \
+                patch("sys.stdout", output):
+            self.assertEqual(pregen.main(["pause"]), 1)
+        self.assertEqual(output.getvalue(), "ERROR busy\n")
 
     def test_hold_released_after_failure_and_old_ack_ignored(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(backup, "ROOT", Path(temp)), \

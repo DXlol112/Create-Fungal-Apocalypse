@@ -1,2 +1,3 @@
 server/*.sh text eol=lf
 server/*.bat text eol=crlf
+tools/forge/resources/** text eol=lf

@@ -19,7 +19,7 @@ import java.util.function.Predicate;
 
 /** Share the broad phase only. Spore and vanilla still test every candidate for each attacker. */
 public final class HordeTargetsGoal extends NearestAttackableTargetGoal<LivingEntity> {
-    private record Cell(ServerLevel level, int x, int y, int z, double range) {}
+    private record Cell(ServerLevel level, int x, int y, int z, int range) {}
     private static final Map<Cell, List<LivingEntity>> grid = new HashMap<>();
     static long hits;
 
@@ -57,17 +57,18 @@ public final class HordeTargetsGoal extends NearestAttackableTargetGoal<LivingEn
     protected void m_26073_() {
         double range = m_7623_();
         if (!HordeNavigation.enabled() || !(f_26135_.m_9236_() instanceof ServerLevel level)
-                || !level.m_7654_().m_18695_() || range > 32 || grid.size() >= 256
+                || !level.m_7654_().m_18695_() || !(range > 0 && range <= 32) || grid.size() >= 256
                 || SConfig.SERVER.whitelist.get().contains(f_26135_.m_20078_())) {
             super.m_26073_();
             return;
         }
         var pos = f_26135_.m_20183_();
-        var cell = new Cell(level, pos.m_123341_() >> 3, pos.m_123342_() >> 3, pos.m_123343_() >> 3, range);
+        var cell = new Cell(level, pos.m_123341_() >> 3, pos.m_123342_() >> 3, pos.m_123343_() >> 3,
+                HordeNavigation.envelope(range));
         var nearby = grid.get(cell);
         AABB box = m_7255_(range);
         if (nearby == null) {
-            var padded = box.m_82400_(10);
+            var padded = m_7255_(cell.range).m_82400_(10);
             if (VSGameUtilsKt.isBlockInShipyard(level, pos)
                     || VSGameUtilsKt.getShipsIntersecting(level, padded).iterator().hasNext()) {
                 super.m_26073_();

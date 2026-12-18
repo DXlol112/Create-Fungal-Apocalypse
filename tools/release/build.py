@@ -200,7 +200,7 @@ def write_archives(output, client, version, settings):
     logging.info("%s: CRC OK, SHA-256 %s", setup_zip.name, setup_checksum)
     (output / "SHA256SUMS").write_text(
         f"{client_checksum}  {client_zip.name}\n{setup_checksum}  {setup_zip.name}\n",
-        encoding="ascii",
+        encoding="ascii", newline="\n",
     )
 
 

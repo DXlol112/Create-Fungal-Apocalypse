@@ -62,7 +62,7 @@ public final class EntityCleanup {
     private static final Map<ServerLevel, LinkedHashMap<BlockPos, Remains>> remains = new HashMap<>();
     private static int cursor, overload, removed, cleared;
     private static final Map<ServerLevel, Long2LongOpenHashMap> costs = new IdentityHashMap<>();
-    private static final Map<UUID, Integer> pressure = new HashMap<>();
+    private static Map<UUID, Integer> pressure = new HashMap<>();
     private static double localCost;
     private static int measured;
     private static boolean sampling;
@@ -167,20 +167,26 @@ public final class EntityCleanup {
             overload = 0;
             if (players.isEmpty()) return;
         }
-        if (tick % 600 == 0 && REMAINS.get() && !MONITOR.get())
-            clearRemains(players.get((tick / 600) % players.size()));
-        if (tick % INTERVAL.get() != 0 || !enabled()) return;
+        boolean checkMobs = enabled() && tick % INTERVAL.get() == 0;
+        boolean checkRemains = tick % 600 == 0 && REMAINS.get() && !MONITOR.get();
+        if (!checkMobs && !checkRemains) return;
         boolean busy = ModList.get().isLoaded("chunky") && Pregeneration.busy();
-        pressure.keySet().removeIf(id -> players.stream().noneMatch(p -> p.m_20148_().equals(id)));
-        for (var player : players) {
-            var id = player.m_20148_();
-            boolean critical = !busy && !player.m_5833_() && measured >= INTERVAL.get()
-                    && mspt > THRESHOLD.get() && nearbyCost(player) * 100 >= mspt * SHARE.get();
-            pressure.put(id, critical ? Math.min(3, pressure.getOrDefault(id, 0) + 1) : 0);
-        }
+        if (checkRemains && !busy) clearRemains(players.get((tick / 600) % players.size()));
+        if (!checkMobs) return;
+
         cursor = (cursor + 1) % players.size();
         var selected = players.get(cursor);
-        localCost = nearbyCost(selected);
+        var next = new HashMap<UUID, Integer>();
+        boolean overloaded = !busy && ADAPTIVE.get() && measured >= INTERVAL.get() && mspt > THRESHOLD.get();
+        for (var player : players) {
+            double cost = nearbyCost(player);
+            if (player == selected) localCost = cost;
+            if (overloaded && !player.m_5833_() && cost * 100 >= mspt * SHARE.get()) {
+                var id = player.m_20148_();
+                next.put(id, Math.min(3, pressure.getOrDefault(id, 0) + 1));
+            }
+        }
+        pressure = next;
         overload = pressure.getOrDefault(selected.m_20148_(), 0);
         costs.clear();
         measured = 0;
@@ -214,19 +220,17 @@ public final class EntityCleanup {
         var nearby = level.m_6443_(Infected.class, player.m_20191_().m_82400_(radius),
                 mob -> mob.m_20280_(player) <= radius * radius && eligible(mob));
         if (nearby.size() <= limit) return;
+        int count = Math.min(nearby.size() - limit, batch);
         var farthest = new PriorityQueue<Candidate>(Comparator.comparingDouble(Candidate::distance));
         for (var mob : nearby) {
             double nearest = Double.MAX_VALUE;
             for (var other : level.m_6907_()) nearest = Math.min(nearest, mob.m_20280_(other));
             if (nearest <= safe * safe) continue;
             farthest.offer(new Candidate(mob, nearest));
-            if (farthest.size() > batch) farthest.poll();
+            if (farthest.size() > count) farthest.poll();
         }
-        int count = Math.min(nearby.size() - limit, farthest.size());
-        var selected = new ArrayList<>(farthest);
-        selected.sort(Comparator.comparingDouble(Candidate::distance).reversed());
-        for (int i = 0; i < count; i++) {
-            selected.get(i).mob.m_146870_();
+        for (var candidate : farthest) {
+            candidate.mob.m_146870_();
             removed++;
         }
     }

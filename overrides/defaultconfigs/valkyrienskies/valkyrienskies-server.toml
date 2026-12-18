@@ -98,4 +98,3 @@ transformTeleports = true
 	windMaxVel = 20.0
 	#How much Weather 2's wind affects VS ships
 	windMultiplier = 0.10000000149011612
-

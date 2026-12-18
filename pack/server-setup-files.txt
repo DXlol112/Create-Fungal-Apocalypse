@@ -134,6 +134,7 @@ tools/forge/resources/cfa.spore.mixins.json
 tools/forge/resources/pack.mcmeta
 tools/forge/src/cfa/BunkerPlacement.java
 tools/forge/src/cfa/CollisionCandidates.java
+tools/forge/src/cfa/SpaceWar.java
 tools/forge/src/cfa/SwarmCollisions.java
 tools/forge/src/cfa/DarknessProfiles.java
 tools/forge/src/cfa/EntityCleanup.java
@@ -161,6 +162,7 @@ tools/forge/src/cfa/mixin/OreVeinOverlay.java
 tools/forge/src/cfa/mixin/RangedDistances.java
 tools/forge/src/cfa/mixin/SectionMembers.java
 tools/forge/src/cfa/mixin/ShipFrameDrain.java
+tools/forge/src/cfa/mixin/ShipJoints.java
 tools/forge/src/cfa/mixin/ShipProjectiles.java
 tools/forge/src/cfa/mixin/Sidebar.java
 tools/forge/src/cfa/mixin/SporeBlockActions.java

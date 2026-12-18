@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import uuid
 
 
 def command(args):
@@ -16,7 +17,9 @@ def command(args):
 
 
 def main(args):
-    text = command(args)
+    request = uuid.uuid4().hex
+    text = f"{command(args)} {request}"
+    marker = f"]: [CFA pregen] {request} ".encode("ascii")
     manager = [sys.executable, "manage.py"] if os.name == "nt" else ["bash", "manage.sh"]
     with Path("logs/latest.log").open("rb") as stream:
         stream.seek(0, 2)
@@ -29,8 +32,8 @@ def main(args):
             pending += stream.read()
             while b"\n" in pending:
                 line, pending = pending.split(b"\n", 1)
-                if b"]: [CFA pregen] " in line:
-                    status = line.split(b"[CFA pregen] ", 1)[1].decode("utf-8", errors="replace").strip()
+                if marker in line:
+                    status = line.split(marker, 1)[1].decode("utf-8", errors="replace").strip()
                     print(status)
                     return int(not status.startswith("OK "))
             time.sleep(0.1)

@@ -48,7 +48,7 @@ public final class HordeNavigation {
     private static final Set<String> solid = Set.of("stone", "bedrock", "grass_block", "dirt", "coarse_dirt",
             "rooted_dirt", "cobblestone", "stone_bricks", "deepslate", "cobbled_deepslate", "andesite",
             "diorite", "granite", "gravel", "sand", "sandstone", "snow_block", "oak_planks", "spruce_planks");
-    private static ExecutorService workers;
+
     private static long remaining, requests, hits, built, retries, dynamic, fallback, nanos;
     private static boolean disabled;
 
@@ -67,8 +67,7 @@ public final class HordeNavigation {
     private static void stop(ServerStoppedEvent event) {
         groups.clear();
         floors.clear();
-        if (workers != null) workers.shutdownNow();
-        workers = null;
+        FieldWorker.stop();
         CollisionCandidates.scans = 0;
         SwarmCollisions.begin(0);
         SwarmCollisions.skipped = SwarmCollisions.reused = 0;
@@ -124,17 +123,50 @@ public final class HordeNavigation {
         });
     }
 
+    // Natural spawns have a fractional follow-range modifier. Share only the
+    // search envelope. The individual range is still enforced on every path.
+    static int envelope(double range) {
+        // Center the common 16-block range in a bucket, so its random
+        // positive and negative spawn bonuses share the same search.
+        return Math.min(32, 2 + 4 * (int) Math.ceil((range - 2) / 4));
+    }
+
+    private static final class FieldWorker {
+        private static ExecutorService pool;
+
+        static Future<FlowField> submit(boolean[] walk, int width, int goal, int range) {
+            if (pool == null) pool = new ThreadPoolExecutor(2, 2, 0, TimeUnit.SECONDS,
+                    new ArrayBlockingQueue<>(MAX_GROUPS), action -> {
+                        Thread worker = new Thread(action, "CFA flow field");
+                        worker.setDaemon(true);
+                        return worker;
+                    });
+            boolean[] snapshot = walk.clone();
+            try {
+                return pool.submit(() -> new FlowField(snapshot, width, goal, range));
+            } catch (RejectedExecutionException full) {
+                remaining = 0;
+                return null;
+            }
+        }
+
+        static void stop() {
+            if (pool != null) pool.shutdownNow();
+            pool = null;
+        }
+    }
+
     // One instance per PathFinder. Never share a mutable Path or its cursor between mobs.
     public static final class Request {
         private Group group;
         private int index, tick;
-        private boolean pending;
+        private float pendingRange;
 
         public Path start(Mob mob, Set<BlockPos> targets, float range, int reach, float multiplier) {
             group = null;
-            pending = false;
+            pendingRange = 0;
             if (disabled || !SPEC.isLoaded() || !ENABLED.get() || mob.getClass() != InfectedHuman.class
-                    || targets.size() != 1 || reach < 0 || reach > 1 || range < 4 || range > 32 || range != (int) range
+                    || targets.size() != 1 || reach < 0 || reach > 1 || range < 4 || range > 32 || !Float.isFinite(range)
                     || multiplier != 1 || mob.m_21573_().getClass() != GroundPathNavigation.class
                     || mob.m_20205_() != .6f || mob.m_20206_() != 1.9f || !mob.m_20096_()
                     || mob.m_20159_() || mob.m_20069_() || mob.m_20077_()
@@ -148,7 +180,7 @@ public final class HordeNavigation {
             requests++;
             try {
                 tick = world.m_7654_().m_129921_();
-                var key = new Key(world, target.m_20148_(), goal.m_123342_(), (int) range, reach);
+                var key = new Key(world, target.m_20148_(), goal.m_123342_(), envelope(range), reach);
                 group = groups.get(key);
                 if (group == null) {
                     if (groups.size() >= MAX_GROUPS || remaining <= 0) return null;
@@ -157,8 +189,9 @@ public final class HordeNavigation {
                 if (!group.ready(goal, tick)) return null;
                 index = group.index(from.m_123341_(), from.m_123343_());
                 if (index < 0 || !group.walk[index]) return null;
-                var path = group.route(index, tick);
-                pending = path == null;
+                var path = group.route(index, tick, range);
+                // Only identical ranges can safely reuse a partial vanilla search.
+                if (path == null) pendingRange = range;
                 if (path == null) fallback++;
                 else hits++;
                 return path;
@@ -168,20 +201,20 @@ public final class HordeNavigation {
                 com.mojang.logging.LogUtils.getLogger().error("CFA navigation disabled, using original paths", error);
                 return null;
             } finally {
-                if (!pending) group = null;
+                if (pendingRange == 0) group = null;
                 nanos += System.nanoTime() - time;
             }
         }
 
         public void finish(Path path) {
-            if (pending && path != null && !path.m_77403_() && path.getClass() == Path.class)
-                group.remember(index, tick, path);
+            if (pendingRange != 0 && path != null && !path.m_77403_() && path.getClass() == Path.class)
+                group.remember(index, tick, pendingRange, path);
             group = null;
-            pending = false;
+            pendingRange = 0;
         }
     }
 
-    private record Failure(int until, int delay, int[] path) {}
+    private record Failure(int until, int delay, float range, int[] path) {}
 
     private static final class Group {
         final Key key;
@@ -287,19 +320,7 @@ public final class HordeNavigation {
                 if (!walk[end]) return false;
                 built++;
                 if (ASYNC.get()) {
-                    if (workers == null) workers = new ThreadPoolExecutor(2, 2, 0, TimeUnit.SECONDS,
-                            new ArrayBlockingQueue<>(MAX_GROUPS), action -> {
-                                Thread worker = new Thread(action, "CFA flow field");
-                                worker.setDaemon(true);
-                                return worker;
-                            });
-                    boolean[] copy = walk.clone();
-                    int side = width, limit = key.range;
-                    try {
-                        future = workers.submit(() -> new FlowField(copy, side, end, limit));
-                    } catch (RejectedExecutionException full) {
-                        remaining = 0;
-                    }
+                    future = FieldWorker.submit(walk, width, end, key.range);
                     return false;
                 }
                 field = new FlowField(walk, width, end, key.range);
@@ -332,23 +353,27 @@ public final class HordeNavigation {
             return node;
         }
 
-        Path route(int p, int tick) {
+        Path route(int p, int tick, float range) {
             int cost = field.cost(p);
             if (cost < 0) {
                 var old = failures.get(p);
-                if (old == null || tick >= old.until) return null;
+                if (old == null || old.range != range || tick >= old.until) return null;
                 var nodes = new ArrayList<Node>(old.path.length);
                 for (int at : old.path) nodes.add(node(at));
                 retries++;
                 return new Path(nodes, target, false);
             }
-            if (cost >= key.range * 10) return null;
+            if (cost >= range * 10) return null;
+            double distance = 0;
             var nodes = new ArrayList<Node>(1 + cost / 10);
             nodes.add(node(p));
             // Vanilla measures reach in Manhattan distance. A diagonal costs 14 and
             // must still advance even with the usual one-block pursuit tolerance.
             while (field.cost(p) > key.reach * 10) {
-                p = field.step(p, traffic);
+                int next = field.step(p, traffic);
+                distance += field.cost(p) - field.cost(next) == 14 ? Math.sqrt(2) : 1;
+                if (distance >= range) return null;
+                p = next;
                 traffic[p]++;
                 nodes.add(node(p));
             }
@@ -356,7 +381,7 @@ public final class HordeNavigation {
         }
 
         // Cache only an actual partial result, never invent a failure or cancel a goal.
-        void remember(int index, int tick, Path path) {
+        void remember(int index, int tick, float range, Path path) {
             if (field == null || field.cost(index) >= 0 || !target.equals(path.m_77406_())
                     || path.m_77398_() == 0 || path.m_77398_() > key.range + 1) return;
             int[] partial = new int[path.m_77398_()];
@@ -368,8 +393,8 @@ public final class HordeNavigation {
             }
             if (partial[0] != index) return;
             var previous = failures.get(index);
-            int delay = previous == null ? 5 : Math.min(40, previous.delay * 2);
-            failures.put(index, new Failure(tick + delay, delay, partial));
+            int delay = previous == null || previous.range != range ? 5 : Math.min(40, previous.delay * 2);
+            failures.put(index, new Failure(tick + delay, delay, range, partial));
         }
     }
 }

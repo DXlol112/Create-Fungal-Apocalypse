@@ -2,33 +2,32 @@ package cfa.mixin;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.shao.valkyrien_space_war.projectile.base.VSSWProjectile;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // Space War 0.6.18 targets the old VS physics pipeline. Its callback never
 // advances ship rounds on VS 2.4.11, but the normal server tick still tests hits.
-@Mixin(targets = "net.shao.valkyrien_space_war.projectile.base.VSSWProjectile", remap = false)
+@Mixin(value = VSSWProjectile.class, remap = false)
 abstract class ShipProjectiles {
     @Shadow @Final protected Level level;
-    @Shadow @Final protected int physicsTicksPerGameTick;
     @Shadow protected boolean isVsPhyTick;
     @Shadow protected float blockDamage;
-    @Shadow public abstract void vsPhyTick();
     @Shadow public abstract void remove();
 
-    // At this branch Space War has already checked the shield and traced the
-    // segment. A hit can hand movement back to the ordinary projectile path.
-    @Inject(method = "tick()V", at = @At(value = "FIELD",
+    // VS 2.4.11 does not invoke Space War's physics callback. Use tick's
+    // checked endpoint, then apply drag and gravity once for the next shot step.
+    // Leave the actual flag intact for the rest of Space War.
+    @Redirect(method = "tick()V", at = @At(value = "FIELD",
             target = "Lnet/shao/valkyrien_space_war/projectile/base/VSSWProjectile;isVsPhyTick:Z"),
             require = 1, allow = 1)
-    private void cfa$advanceShipRound(CallbackInfo ci) {
-        if (isVsPhyTick) {
-            for (int step = 0; step < physicsTicksPerGameTick; step++) vsPhyTick();
-        }
+    private boolean cfa$useCheckedMovement(VSSWProjectile shot) {
+        return false;
     }
 
     // A negative destroy speed means unbreakable. Subtracting it from the
