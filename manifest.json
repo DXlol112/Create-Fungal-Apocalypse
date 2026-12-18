@@ -12,7 +12,7 @@
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "Create: Fungal Apocalypse",
-  "version": "0.3.3-alpha",
+  "version": "0.4.0-alpha",
   "author": "DXlol112",
   "files": [
     {
@@ -1319,6 +1319,11 @@
     {
       "projectID": 258371,
       "fileID": 7906689,
+      "required": true
+    },
+    {
+      "projectID": 1343251,
+      "fileID": 7181059,
       "required": true
     },
     {

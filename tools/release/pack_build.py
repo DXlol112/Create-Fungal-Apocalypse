@@ -38,6 +38,7 @@ RUNTIME_PYTHON_FILES = (
 )
 SERVER_FILES = (
     "backup.py", "backup.toml", "cfa-console.xml", "pregen.py", "server.properties", "user_jvm_args.txt",
+    "standard-java17.txt",
     *(("manage.bat", "manage.py", "start.py") if os.name == "nt" else ("manage.sh", "start.sh")),
 )
 DOWNLOAD_HOSTS = {

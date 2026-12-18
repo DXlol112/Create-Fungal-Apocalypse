@@ -1,5 +1,5 @@
 {
-  "version": "0.3.3-alpha",
+  "version": "0.4.0-alpha",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "java": 17,
@@ -434,7 +434,9 @@
       "virus_check_required": false,
       "sha256": "d20c4be6606f9752ecfd964eba625363eb76a28e327d67fe6dda4be748401489",
       "loader_range": "[47,)",
-      "mod_ids": ["spore"],
+      "mod_ids": [
+        "spore"
+      ],
       "dependencies": [],
       "enabled": true
     },
@@ -2143,6 +2145,84 @@
       "base_file": null,
       "enabled": true,
       "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "transport",
+      "project": "Valkyrien Space War",
+      "platform": "curseforge",
+      "project_id": 1343251,
+      "file_id": 7181059,
+      "filename": "valkyrien_space_war-0.6.18.jar",
+      "version": "0.6.18",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/valkyrien-space-war/files/7181059",
+      "url": "https://mediafilez.forgecdn.net/files/7181/59/valkyrien_space_war-0.6.18.jar",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "55e17c9c465aca8e397e2f0aa94f84d9e914b368551c4346891818ddbdddedd9",
+      "license": "GPL-3.0",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "valkyrien_space_war"
+      ],
+      "dependencies": [
+        {
+          "owner": "valkyrien_space_war",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "valkyrien_space_war",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true
+    },
+    {
+      "group": "transport",
+      "project": "VSSW Performance Fix",
+      "platform": "curseforge",
+      "project_id": 1493867,
+      "file_id": 7801794,
+      "filename": "vssw_perf_fix-1.1.6.jar",
+      "version": "1.0.0",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/vssw-performance-fix/files/7801794",
+      "url": "https://mediafilez.forgecdn.net/files/7801/794/vssw_perf_fix-1.1.6.jar",
+      "side": "server",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "fb82d3d8564688a3fb217dbcf827293b01785e87deeae19fcb919b483a646997",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "vssw_perf_fix"
+      ],
+      "dependencies": [
+        {
+          "owner": "vssw_perf_fix",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vssw_perf_fix",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "vssw_perf_fix",
+          "id": "valkyrien_space_war",
+          "range": "[0.6.18,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true
     },
     {
       "group": "transport",

@@ -43,6 +43,7 @@ overrides/config/paxi/datapacks/cfa_compatibility/pack.mcmeta
 overrides/config/starterkit/kits/Kit_1.txt
 overrides/config/tacz-common.toml
 overrides/config/vfl-common.toml
+overrides/config/vssw_perf_fix.properties
 overrides/config/ysns/disabled_entities.json5
 overrides/config/ysns/per_dimension_entities.json5
 overrides/config/zombieawareness/Features.toml
@@ -52,6 +53,8 @@ overrides/defaultconfigs/jmsharedmaps-server.toml
 overrides/defaultconfigs/cfa-spore-combat.toml
 overrides/defaultconfigs/cfa-entity-cleanup.toml
 overrides/defaultconfigs/cfa-horde-navigation.toml
+overrides/defaultconfigs/valkyrienskies/vs-core-server.toml
+overrides/defaultconfigs/valkyrienskies/valkyrienskies-server.toml
 overrides/defaultconfigs/vd-server.toml
 overrides/journeymap/server/6.0/journeymap.server.addon.journeymapteams-ftbteams.config
 overrides/journeymap/server/6.0/journeymap.server.global.config
@@ -114,6 +117,7 @@ server/server.properties
 server/start.py
 server/start.sh
 server/user_jvm_args.txt
+server/standard-java17.txt
 tests/__init__.py
 tests/validation/__init__.py
 tests/validation/check_localization.py
@@ -122,11 +126,15 @@ tests/validation/validate_quests.py
 tools/__init__.py
 tools/forge/build_guard.py
 tools/forge/resources/META-INF/mods.toml
+tools/forge/resources/META-INF/coremods.json
+tools/forge/resources/cfa/vssw_camera.js
+tools/forge/resources/cfa/vssw_commands.js
 tools/forge/resources/cfa.client.mixins.json
 tools/forge/resources/cfa.spore.mixins.json
 tools/forge/resources/pack.mcmeta
 tools/forge/src/cfa/BunkerPlacement.java
 tools/forge/src/cfa/CollisionCandidates.java
+tools/forge/src/cfa/SwarmCollisions.java
 tools/forge/src/cfa/DarknessProfiles.java
 tools/forge/src/cfa/EntityCleanup.java
 tools/forge/src/cfa/FlowField.java
@@ -153,6 +161,7 @@ tools/forge/src/cfa/mixin/OreVeinOverlay.java
 tools/forge/src/cfa/mixin/RangedDistances.java
 tools/forge/src/cfa/mixin/SectionMembers.java
 tools/forge/src/cfa/mixin/ShipFrameDrain.java
+tools/forge/src/cfa/mixin/ShipProjectiles.java
 tools/forge/src/cfa/mixin/Sidebar.java
 tools/forge/src/cfa/mixin/SporeBlockActions.java
 tools/forge/src/cfa/mixin/SporeCleanup.java

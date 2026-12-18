@@ -9,6 +9,7 @@ import zipfile
 
 from server import backup, pregen
 from tools.release.pack_build import base_inventory, curse_replacements, required_mods, select_additions
+from tools.release.server_questions import configure, heap_options
 from tools.release.upstream import excluded
 from tools.validation.registry_snapshot import read
 
@@ -56,6 +57,24 @@ class PregenerationTests(unittest.TestCase):
 
 
 class PerformancePackTests(unittest.TestCase):
+    def test_java17_aikar_template_is_default_and_respects_heap_limit(self):
+        template = (ROOT / "server/user_jvm_args.txt").read_text(encoding="utf-8")
+        standard = (ROOT / "server/standard-java17.txt").read_text(encoding="utf-8")
+        self.assertNotIn("UseCompactObjectHeaders", template)
+        self.assertIn("-XX:+UseG1GC", template)
+        self.assertIn("-XX:+AlwaysPreTouch", template)
+        self.assertNotIn("AlwaysPreTouch", standard)
+        self.assertEqual(heap_options(standard)["s"][1], 4 << 30)
+        self.assertEqual(heap_options(template)["s"][1], 10 << 30)
+        with patch("builtins.input", side_effect=lambda label: "6144" if "Java" in label else ""), \
+                patch("builtins.print"):
+            _, selected = configure("", template)
+        self.assertEqual({key: value[1] for key, value in heap_options(selected).items()},
+                         {"s": 6 << 30, "x": 6 << 30})
+        self.assertIn("-Xlog:gc*", selected)
+        self.assertEqual(selected.count("-Xmx"), 1)
+        self.assertEqual(selected.count("-Xms"), 1)
+
     def test_setup_includes_forge_sources_and_cfa_templates(self):
         listed = (ROOT / "pack/server-setup-files.txt").read_text(encoding="utf-8").splitlines()
         for pattern in ("tools/forge/src/**/*.java", "overrides/defaultconfigs/cfa-*.toml"):
@@ -69,10 +88,47 @@ class PerformancePackTests(unittest.TestCase):
         self.assertTrue(nav["enabled"])
         self.assertFalse(nav["asyncFields"])
         self.assertGreater(nav["minimumRequests"], 1)
+        self.assertTrue(nav["ignoreSwarmPush"])
+        self.assertEqual(nav["minimumSwarmSize"], 4)
         with zipfile.ZipFile(ROOT / "overrides/mods/cfa-validator-1.0.0.jar") as archive:
-            for name in ("FlowField", "HordeNavigation", "HordeTargetsGoal", "ShipFrames", "CollisionCandidates"):
+            for name in ("FlowField", "HordeNavigation", "HordeTargetsGoal", "ShipFrames",
+                         "CollisionCandidates", "SwarmCollisions", "mixin/SwarmContacts"):
                 archive.getinfo(f"cfa/{name}.class")
+            self.assertIn("SwarmContacts", json.loads(archive.read("cfa.spore.mixins.json"))["mixins"])
             self.assertFalse(any("Bench" in member for member in archive.namelist()))
+
+    def test_vs_profile_keeps_collision_resolution_and_tick_rate(self):
+        path = "overrides/defaultconfigs/valkyrienskies/vs-core-server.toml"
+        self.assertIn(path, (ROOT / "pack/server-setup-files.txt").read_text(encoding="utf-8").splitlines())
+        vs = tomllib.loads((ROOT / path).read_text(encoding="utf-8"))
+        solver = vs["Krunch Konfig"]
+        self.assertEqual(solver["physicsBackend"], "KRUNCH_CLASSIC")
+        self.assertEqual(solver["physicsSpeed"], 1.0)
+        self.assertEqual(solver["physicsSubSteps"], 20)
+        self.assertEqual(solver["lodDetail"], 8192)
+        self.assertEqual(vs["Physics Thread Settings"]["physicsTicksPerGameTick"], 3)
+        self.assertTrue(vs["Drag Settings"]["enableDrag"])
+        self.assertTrue(vs["Drag Settings"]["enableLift"])
+
+    def test_space_war_release_preserves_projectiles_and_ships_compatibility(self):
+        config = "overrides/config/vssw_perf_fix.properties"
+        files = (ROOT / "pack/server-setup-files.txt").read_text(encoding="utf-8").splitlines()
+        self.assertIn(config, files)
+        settings = dict(line.split("=", 1) for line in (ROOT / config).read_text(encoding="utf-8").splitlines()
+                        if line and not line.startswith("#"))
+        self.assertEqual(settings["cap.enabled"], "false")
+        self.assertEqual(settings["distanceTick.enabled"], "false")
+        resources = Path("tools/forge/resources")
+        with zipfile.ZipFile(ROOT / "overrides/mods/cfa-validator-1.0.0.jar") as archive:
+            scripts = json.loads(archive.read("META-INF/coremods.json"))
+            self.assertIn("cfa/vssw_camera.js", scripts.values())
+            self.assertIn("cfa/vssw_commands.js", scripts.values())
+            for name in scripts.values():
+                self.assertIn((resources / name).as_posix(), files)
+                self.assertEqual(archive.read(name), (ROOT / resources / name).read_bytes())
+            self.assertIn("ShipProjectiles", json.loads(archive.read("cfa.spore.mixins.json"))["mixins"])
+            archive.getinfo("cfa/mixin/ShipProjectiles.class")
+            self.assertNotIn("cfa/mixin/GunProbe.class", archive.namelist())
 
     def test_spore_replaces_both_sides_and_drops_legacy_tables(self):
         lock = json.loads((ROOT / "pack/files.lock.json").read_text(encoding="utf-8"))

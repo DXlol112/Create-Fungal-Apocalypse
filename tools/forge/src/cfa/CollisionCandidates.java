@@ -13,12 +13,14 @@ public final class CollisionCandidates implements Iterator<Entity> {
     private final List<?> entities;
     private final int size;
     private final AABB area;
+    private final Entity source;
     private int index;
     private Entity next;
     static long scans;
 
-    public CollisionCandidates(List<?> entities, AABB area) {
+    public CollisionCandidates(List<?> entities, AABB area, Entity source) {
         this.entities = entities;
+        this.source = source;
         this.size = entities.size();
         this.area = area;
         scans++;
@@ -30,7 +32,7 @@ public final class CollisionCandidates implements Iterator<Entity> {
         if (entities.size() != size) throw new ConcurrentModificationException();
         while (index < size) {
             var entity = (Entity) entities.get(index++);
-            if (entity.m_20191_().m_82381_(area)) {
+            if (entity.m_20191_().m_82381_(area) && !SwarmCollisions.skip(source, entity)) {
                 next = entity;
                 return true;
             }

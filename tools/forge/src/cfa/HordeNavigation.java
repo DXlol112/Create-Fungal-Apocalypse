@@ -29,14 +29,16 @@ import java.util.concurrent.*;
 /** Server-thread adapter. A field supplies Path nodes only after Spore has selected a target. */
 public final class HordeNavigation {
     private static final ForgeConfigSpec SPEC;
-    private static final ForgeConfigSpec.BooleanValue ENABLED, ASYNC;
-    private static final ForgeConfigSpec.IntValue MIN_REQUESTS, BUDGET;
+    private static final ForgeConfigSpec.BooleanValue ENABLED, ASYNC, SWARM;
+    private static final ForgeConfigSpec.IntValue MIN_REQUESTS, BUDGET, SWARM_SIZE;
     static {
         var builder = new ForgeConfigSpec.Builder().push("navigation");
         ENABLED = builder.define("enabled", true);
         ASYNC = builder.define("asyncFields", false);
         MIN_REQUESTS = builder.defineInRange("minimumRequests", 12, 2, 256);
         BUDGET = builder.defineInRange("buildBudgetMicros", 2000, 100, 5000);
+        SWARM = builder.define("ignoreSwarmPush", true);
+        SWARM_SIZE = builder.defineInRange("minimumSwarmSize", 4, 3, 32);
         SPEC = builder.pop().build();
     }
 
@@ -68,12 +70,16 @@ public final class HordeNavigation {
         if (workers != null) workers.shutdownNow();
         workers = null;
         CollisionCandidates.scans = 0;
+        SwarmCollisions.begin(0);
+        SwarmCollisions.skipped = SwarmCollisions.reused = 0;
         disabled = false;
         remaining = requests = hits = built = retries = dynamic = fallback = nanos = 0;
     }
 
     private static void tick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.START || !SPEC.isLoaded()) return;
+        if (event.phase != TickEvent.Phase.START) return;
+        SwarmCollisions.begin(enabled() && SWARM.get() ? SWARM_SIZE.get() : 0);
+        if (!SPEC.isLoaded()) return;
         remaining = BUDGET.get() * 1000L;
         int now = event.getServer().m_129921_();
         if (!ENABLED.get()) groups.clear();
@@ -103,7 +109,8 @@ public final class HordeNavigation {
                 + ", requests=" + requests + ", shared=" + hits + ", fields=" + built + ", retriesSaved="
                 + retries + ", movingAreas=" + dynamic + ", fallback=" + fallback + ", navMs=" + nanos / 1000000
                 + ", candidateHits=" + HordeTargetsGoal.hits + ", staleFrames=" + ShipFrames.skipped()
-                + ", sectionScans=" + CollisionCandidates.scans;
+                + ", sectionScans=" + CollisionCandidates.scans + ", swarmContactsSkipped=" + SwarmCollisions.skipped
+                + ", swarmListsReused=" + SwarmCollisions.reused;
     }
 
     static boolean enabled() {

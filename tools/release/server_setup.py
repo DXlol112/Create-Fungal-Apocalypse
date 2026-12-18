@@ -113,7 +113,7 @@ def install_forge(java, server, lock, files, work):
             raise ValueError(f"Forge изменил файл с закреплённым SHA-256: {entry['filename']}")
 
 
-def install(archive_path, output, cache, downloads):
+def install(archive_path, output, cache, downloads, *, aikar=True):
     if os.path.lexists(output):
         raise FileExistsError(f"Каталог назначения уже существует: {output}")
     if cache == output or output in cache.parents:
@@ -125,8 +125,9 @@ def install(archive_path, output, cache, downloads):
 
     with zipfile.ZipFile(archive_path) as bundle:
         lock = json.loads(bundle.read("pack/files.lock.json"))
+        template = "user_jvm_args.txt" if aikar else "standard-java17.txt"
         properties, jvm = configure(bundle.read("server/server.properties").decode("utf-8"),
-                                    bundle.read("server/user_jvm_args.txt").decode("utf-8"))
+                                    bundle.read(f"server/{template}").decode("utf-8"))
     java = check_tools(lock["java"])
     additions = select_additions(lock)
     installer = lock["forge_installer"]
@@ -176,6 +177,10 @@ def main():
     default_cache = xdg_cache if xdg_cache.is_absolute() else Path.home() / ".cache"
     parser = argparse.ArgumentParser(description="Установка выделенного сервера Create: Fungal Apocalypse")
     parser.add_argument("--output", type=Path, required=True, help="новый каталог сервера")
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument("--standard-jvm", action="store_false", dest="aikar", help="прежний профиль Java 17 с кучей 4–10 ГиБ")
+    profile.add_argument("--aikar", action="store_true", default=True,
+                        help="использовать профиль G1 для Java 17 с предварительным выделением кучи (по умолчанию 10 ГиБ)")
     parser.add_argument("--cache", type=Path, default=default_cache / "cfa-server-setup", help="кеш загрузок")
     parser.add_argument("--downloads", type=Path, default=archive_path.parent / "downloads",
                         help="каталог ZIP и JAR, скачанных вручную (по умолчанию downloads рядом с архивом)")
@@ -184,7 +189,8 @@ def main():
     output = output.parent.resolve() / output.name
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     try:
-        install(archive_path, output, args.cache.expanduser().resolve(), args.downloads.expanduser().resolve())
+        install(archive_path, output, args.cache.expanduser().resolve(), args.downloads.expanduser().resolve(),
+                aikar=args.aikar)
     except (OSError, ValueError, zipfile.BadZipFile, subprocess.CalledProcessError) as error:
         sys.exit(f"Ошибка установки. {error}")
     except KeyboardInterrupt:

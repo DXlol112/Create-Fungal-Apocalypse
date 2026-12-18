@@ -81,7 +81,9 @@ def assemble_client(client, lock, assets, cache, progress_interval):
         '[xenonextras.general]\n'
         'fpsDisplay = "OFF"\n\n'
         '[xenonextras.quality.darkness]\n'
-        'mode = "OFF"\n', encoding="utf-8")
+        'mode = "OFF"\n\n'
+        '[xenonextras.performance.distanceCulling.tileEntities]\n'
+        'whitelist = ["waterframes:*", "valkyrien_space_war:*"]\n', encoding="utf-8")
     (config / "oculus.properties").write_text("enableShaders=false\n", encoding="utf-8")
     write_json(config / "immediatelyfast.json", {"hud_batching": False})
     (config / "sodiumdynamiclights-client.toml").write_text(

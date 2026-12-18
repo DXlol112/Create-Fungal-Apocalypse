@@ -29,7 +29,16 @@
 | Tournament Reforged | `1.0.3` | Дополнительные компоненты для физических конструкций. Зависимость Valkyrien Skies `2.4.9+`. |
 | Create Big Cannons | `5.11.4` | Игровые орудия. Ritchie’s Projectile Library `2.1.1` и Create `6.0.7+`. |
 
-Эта комбинация дошла до загрузки выделенного сервера. Полёт, посадка, коллизии, перенос предметов и сохранение машин пока требуют теста в игре. В ориентире есть Interactive и CC: Tweaked. Они исключены из состава текущего профиля. [Sixth Valkyrien](https://modrinth.com/modpack/sixth-valkyrien) · [Документация Clockwork](https://valkyrienskies.org/wiki/Clockwork) · [Tournament Reforged](https://modrinth.com/mod/vs-tournament-reforged/version/9UaEkxMW)
+На выделенном сервере испытаны движение, встречные столкновения и начальное пересечение корпусов. Полёт, посадка, ручное управление, перенос предметов и сохранение машин требуют проверки в игре. Подробности приведены в [результатах испытаний](TESTING.md). В ориентире есть Interactive и CC: Tweaked. Они исключены из состава текущего профиля. [Sixth Valkyrien](https://modrinth.com/modpack/sixth-valkyrien) · [Документация Clockwork](https://valkyrienskies.org/wiki/Clockwork) · [Tournament Reforged](https://modrinth.com/mod/vs-tournament-reforged/version/9UaEkxMW)
+
+[VSSW Performance Fix 1.1.6](https://www.curseforge.com/minecraft/mc-mods/vssw-performance-fix/files/7801794) оптимизирует снаряды, щиты и турели [Valkyrien Space War 0.6.18](https://www.curseforge.com/minecraft/mc-mods/valkyrien-space-war/files/7181059). В 0.4.0-alpha Space War устанавливается на обе стороны, фикс только на сервер. При загрузке VsswCommands мод CFA перенаправляет ссылки на RelativeVector3 и RelativeVector3Argument в пакет command.arguments VS 2.4.11. Исходные JAR остаются без изменений.
+
+CFA адаптирует камеру, отрисовку мира и вызовы сохранения компонентов корабля под VS 2.4.11 при загрузке. В связке с Space War 0.6.18 сервер выполняет штатные подшаги полёта корабельного снаряда после проверки щитов и столкновений. Неразрушаемые блоки останавливают снаряд. При смене версии VS или Space War повторите [проверку обстрела](TESTING.md) и убедитесь, что исходный обработчик физических тиков не начал работать одновременно с исправлением.
+
+В клиентском `config/xenon++.toml` исключение `valkyrien_space_war:*` в `xenonextras.performance.distanceCulling.tileEntities.whitelist` сохраняет видимость палубных турелей. При ручном обновлении существующего профиля добавьте его к текущему списку, сохранив `waterframes:*`.
+
+В `config/vssw_perf_fix.properties` отключены ограничение количества снарядов и пропуск тиков вдали от игрока. Сохранены настройки фильтрации пакетов, кэша щитов и повторной загрузки чанков. В исходном профиле при `cap.maxProjectiles=200` сервер всё равно принял 256 снарядов за залп. Результаты замеров относятся к связке модов целиком.
+
 
 ### TaCZ и тактика
 

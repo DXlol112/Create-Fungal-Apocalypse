@@ -63,6 +63,8 @@ class ClientReleaseChecks(unittest.TestCase):
             self.assertEqual(lights["sodiumdynamiclights"]["mode"], "FAST")
             xenon = tomllib.loads((config / "xenon++.toml").read_text(encoding="utf-8"))
             self.assertEqual(xenon["xenonextras"]["general"]["fpsDisplay"], "OFF")
+            whitelist = xenon["xenonextras"]["performance"]["distanceCulling"]["tileEntities"]["whitelist"]
+            self.assertEqual(whitelist, ["waterframes:*", "valkyrien_space_war:*"])
             self.assertIn("enableShaders=false", (config / "oculus.properties").read_text(encoding="utf-8").splitlines())
 
     def test_gameplay_files_shipped_in_both_profiles(self):
