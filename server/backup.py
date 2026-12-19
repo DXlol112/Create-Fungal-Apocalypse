@@ -103,6 +103,29 @@ def save_watchdog(token, seconds):
 
 
 @contextmanager
+def pause_generation(timeout):
+    if os.environ.get("CFA_ONLINE") != "1":
+        yield
+        return
+    hold = ROOT / ".cfa-pregen-hold"
+    ready = ROOT / ".cfa-pregen-ready"
+    token = f"{os.getpid()} {uuid.uuid4().hex}"
+    ready.unlink(missing_ok=True)
+    try:
+        hold.write_text(token, encoding="ascii")
+        deadline = time.monotonic() + timeout
+        while not ready.is_file() or ready.read_text(encoding="ascii") != token:
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Сервер не подтвердил паузу Chunky")
+            time.sleep(0.2)
+        logging.info("Пауза Chunky подтверждена")
+        yield
+    finally:
+        hold.unlink(missing_ok=True)
+        ready.unlink(missing_ok=True)
+
+
+@contextmanager
 def frozen(cfg):
     if os.environ.get("CFA_ONLINE") != "1":
         yield float("inf")
@@ -119,6 +142,7 @@ def frozen(cfg):
                          close_fds=True, start_new_session=os.name == "posix",
                          creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
         try:
+            started = time.monotonic()
             command("save-off")
             command("save-all flush")
             until = min(deadline, time.monotonic() + cfg["save_timeout_seconds"])
@@ -130,6 +154,7 @@ def frozen(cfg):
                 time.sleep(0.2)
             else:
                 raise TimeoutError("Сервер не подтвердил save-all flush")
+            logging.info("save-all flush: %.2f с", time.monotonic() - started)
             yield deadline
         finally:
             command("save-on")
@@ -154,6 +179,11 @@ def verify(path, world, sidecar=True):
 
 
 def create(cfg, directory, world, kind, *, defer_prune=False):
+    with pause_generation(cfg["consistency"]["save_timeout_seconds"]):
+        return create_paused(cfg, directory, world, kind, defer_prune=defer_prune)
+
+
+def create_paused(cfg, directory, world, kind, *, defer_prune=False):
     if not (ROOT / world / "level.dat").is_file():
         raise ValueError(f"Не найден {world}/level.dat")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -215,20 +245,27 @@ def create(cfg, directory, world, kind, *, defer_prune=False):
 
             configuration = inventory(FILES)
             copy_files(configuration, float("inf"))
+            logging.info("Копирование настроек: %.2f с", time.monotonic() - started)
             with frozen(cfg["consistency"]) as deadline:
+                copying = time.monotonic()
                 if inventory(FILES) != configuration:
                     raise ValueError("Настройки изменились при копировании. Повторите операцию.")
                 copy_files(inventory([world]), deadline)
                 if time.monotonic() >= deadline:
                     raise TimeoutError("Превышено время паузы сохранения")
+            compressing = time.monotonic()
+            logging.info("Копирование мира: %.2f с", compressing - copying)
             with zipfile.ZipFile(temp, "x", zipfile.ZIP_DEFLATED, compresslevel=cfg["backup"]["compression_level"]) as out:
                 for f in stage.rglob("*"):
                     if f.is_file():
                         if shutil.disk_usage(directory).free - f.stat().st_size < cfg["storage"]["min_free_space_gb"] * 1024**3:
                             raise OSError("Недостаточно места для архива")
                         out.write(f, f.relative_to(stage))
+            logging.info("Сжатие ZIP: %.2f с", time.monotonic() - compressing)
+        checking = time.monotonic()
         verify(temp, world, False)
         checksum.write_text(sha(temp) + "\n", encoding="ascii")
+        logging.info("Проверка CRC и SHA-256: %.2f с", time.monotonic() - checking)
         temp.replace(dest)
         logging.info("Готова копия %s (%d байт, %d файлов, %.1f с)", dest.name, dest.stat().st_size,
                      files, time.monotonic() - started)

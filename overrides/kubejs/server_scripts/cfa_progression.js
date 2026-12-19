@@ -108,10 +108,6 @@ ServerEvents.recipes(event => {
     }).id('fracturepoint:industrial_press/steel_plate');
   }
 
-  if (Platform.isLoaded('vs_eureka')) {
-    event.replaceInput({ id: 'vs_eureka:engine' }, 'minecraft:iron_ingot', 'create:precision_mechanism');
-  }
-
   if (Platform.isLoaded('vfl')) {
     event.replaceInput({ id: 'vfl:battery_ultra_from_scratch' }, '#forge:raw_materials/copper', 'create:copper_sheet');
     event.replaceInput({ id: /^vfl:battery_ultra(?:_from_scratch)?$/ }, '#forge:storage_blocks/redstone',

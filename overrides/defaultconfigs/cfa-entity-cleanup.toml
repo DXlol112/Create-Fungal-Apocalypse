@@ -1,0 +1,25 @@
+# При отключении возвращается штатная очистка Spore.
+[cleanup]
+enabled = true
+adaptiveMode = true
+# Наблюдение оставляет обе автоматические очистки заражённых выключенными.
+monitorOnly = false
+emergencyMspt = 65
+minimumIdlePercent = 30
+checkIntervalTicks = 100
+cleanupRadius = 64
+protectedRadius = 24
+maxRemovalsPerCheck = 5
+
+# Учитываются только обычные заражённые без цели и прогресса эволюции.
+[limits]
+normalMobLimit = 60
+minimumMobLimit = 30
+
+# Только естественные останки после гибели заражённых в текущем сеансе.
+[remains]
+enabled = false
+minimumAgeMinutes = 30
+limit = 50
+maxRemovalsPerCheck = 3
+protectedRadius = 16

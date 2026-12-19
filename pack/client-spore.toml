@@ -1,4 +1,4 @@
-# Параметры сложности CFA для одиночного мира.
+# Общие настройки CFA для Spore 2.2.0j. На сервере сборщик меняет MobCap на 35.
 [Spawns]
 "Should mobs be also able to spawn in daytime?" = false
 MobCap = 40

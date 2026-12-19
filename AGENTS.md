@@ -15,6 +15,10 @@
 
 Use four spaces and `snake_case` in Python. Use two spaces in KubeJS, JSON, SNBT, and Bash, and keep `server/*.sh` on LF line endings. Follow existing `cfa_*.snbt` chapter names, preserve quest IDs, and update matching `en_us` and `ru_ru` entries together.
 
+## Mod compatibility
+
+Before adding or replacing a mod, check its Minecraft and Forge versions, mandatory dependencies and compatibility with the current client and server. If the mod is unsupported or a compatibility problem appears, explain the affected versions, symptoms, gameplay impact and available options to the user. Ask explicitly whether to include or omit it and wait for their decision before including it in the pack. Never silently omit a requested mod, substitute another mod or ship a known conflict. Test candidates in an isolated profile.
+
 ## Testing
 
 Use the manual checks in [docs/TESTING.md](docs/TESTING.md). Check each edited shell script individually with `bash -n`, for example `bash -n server/manage.sh`. Smoke-test gameplay changes in a fresh world and inspect `logs/latest.log` for Forge startup, recipe errors, and enabled datapacks as relevant. For bunker changes, run `python tests/bunker_sample.py 620305 1526387` and confirm placement in-game.

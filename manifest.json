@@ -12,7 +12,7 @@
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "Create: Fungal Apocalypse",
-  "version": "0.3.3-alpha",
+  "version": "0.4.0-alpha",
   "author": "DXlol112",
   "files": [
     {
@@ -1115,7 +1115,7 @@
     },
     {
       "projectID": 678295,
-      "fileID": 7393704,
+      "fileID": 8342816,
       "required": true,
       "isLocked": false
     },
@@ -1332,11 +1332,6 @@
       "required": true
     },
     {
-      "projectID": 654384,
-      "fileID": 7979379,
-      "required": true
-    },
-    {
       "projectID": 1453015,
       "fileID": 7638833,
       "required": true
@@ -1379,6 +1374,21 @@
     {
       "projectID": 1269425,
       "fileID": 7563491,
+      "required": true
+    },
+    {
+      "projectID": 1253819,
+      "fileID": 8775057,
+      "required": true
+    },
+    {
+      "projectID": 1474758,
+      "fileID": 8424672,
+      "required": true
+    },
+    {
+      "projectID": 1596843,
+      "fileID": 9537973,
       "required": true
     }
   ],

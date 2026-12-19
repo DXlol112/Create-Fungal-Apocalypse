@@ -2,7 +2,7 @@
 enabled = true
 interval_minutes = 120
 directory = "./backups"
-compression_level = 6
+compression_level = 1
 backup_on_start = false
 backup_on_stop = true
 backup_on_restart = true

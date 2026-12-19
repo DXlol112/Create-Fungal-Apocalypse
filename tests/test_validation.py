@@ -51,8 +51,8 @@ class ClientReleaseChecks(unittest.TestCase):
             self.assertEqual(spore["Global Variables"]["Global Damage Modifier"], 0.8)
             medium = {
                 "renderDistance": "8", "simulationDistance": "6", "graphicsMode": "1",
-                "renderClouds": '"fast"', "particles": "0", "entityDistanceScaling": "1.0",
-                "entityShadows": "true", "mipmapLevels": "4",
+                "renderClouds": '"fast"', "particles": "1", "entityDistanceScaling": "1.0",
+                "entityShadows": "false", "mipmapLevels": "4",
             }
             options = read_options(overrides / "options.txt")
             self.assertEqual({key: options[key] for key in medium}, medium)
@@ -63,6 +63,15 @@ class ClientReleaseChecks(unittest.TestCase):
             self.assertEqual(lights["sodiumdynamiclights"]["mode"], "FAST")
             xenon = tomllib.loads((config / "xenon++.toml").read_text(encoding="utf-8"))
             self.assertEqual(xenon["xenonextras"]["general"]["fpsDisplay"], "OFF")
+            whitelist = xenon["xenonextras"]["performance"]["distanceCulling"]["tileEntities"]["whitelist"]
+            self.assertEqual(whitelist, ["waterframes:*"])
+            assets = overrides / "kubejs/assets"
+            guide = assets / "appliedcreate/ae2guide"
+            for language in ("", "_ru_ru"):
+                index = guide / language / "ae2guide/index.md"
+                self.assertIn("parent: appliedcreate:index.md", index.read_text(encoding="utf-8"))
+            fluid = json.loads((assets / "createpropulsion/blockstates/oxidizer.json").read_text(encoding="utf-8"))
+            self.assertEqual(fluid["variants"][""]["model"], "minecraft:block/water")
             self.assertIn("enableShaders=false", (config / "oculus.properties").read_text(encoding="utf-8").splitlines())
 
     def test_gameplay_files_shipped_in_both_profiles(self):
@@ -236,6 +245,18 @@ class QuestChecks(unittest.TestCase):
 
 
 class ModChecks(unittest.TestCase):
+    def test_create_integrations_preserve_survival_recipes(self):
+        registry = read(ROOT / "pack/quest-registry.json.gz")
+        outputs = {item for _, item in registry["recipes"]}
+        expected = {
+            "ae2:inscriber", "ae2:logic_processor", "ae2:calculation_processor", "ae2:engineering_processor",
+            "appliedcreate:andesite_pattern_provider", "appliedcreate:brass_pattern_provider",
+            "createpackage:kinetic_pattern_provider", "createpackage:machine_linker",
+            "createpropulsion:physics_assembler", "createpropulsion:thruster", "createpropulsion:optical_sensor",
+            "createbigcannons:cannon_mount",
+        }
+        self.assertFalse(expected - outputs)
+
     def test_empty_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -270,6 +291,7 @@ def write_servercore(config):
     core = config / "servercore/config.yml"
     core.parent.mkdir()
     core.write_text("dynamic:\n  enabled: false\n  target-mspt: 35\n  dynamic-settings:\n"
+                    "    - setting: 'CHUNK_TICK_DISTANCE'\n      max: 10\n      min: 2\n"
                     "    - setting: 'MOBCAP_PERCENTAGE'\n      max: 100\n      min: 30\n"
                     "    - setting: 'SIMULATION_DISTANCE'\n      max: 10\n      min: 2\n"
                     "    - setting: 'VIEW_DISTANCE'\n      max: 10\n      min: 2\n"
@@ -297,10 +319,11 @@ class ServerWorldChecks(unittest.TestCase):
             result = core.read_text()
             self.assertIn("dynamic:\n  enabled: true\n  target-mspt: 35", result)
             self.assertIn("breeding-cap:\n  enabled: false", result)
-            for key, high, low in (("MOBCAP_PERCENTAGE", 100, 50), ("SIMULATION_DISTANCE", 4, 3),
+            for key, high, low in (("CHUNK_TICK_DISTANCE", 10, 4), ("MOBCAP_PERCENTAGE", 100, 100),
+                                   ("SIMULATION_DISTANCE", 4, 4),
                                    ("VIEW_DISTANCE", 6, 5)):
                 self.assertIn(f"setting: '{key}'\n      max: {high}\n      min: {low}", result)
-            self.assertTrue(json.loads((config / "chunky/config.json").read_text())["continueOnRestart"])
+            self.assertFalse(json.loads((config / "chunky/config.json").read_text())["continueOnRestart"])
             task = (config / "chunky/tasks/minecraft/overworld.properties").read_text()
             self.assertEqual(dict(line.split("=") for line in task.splitlines()), {
                 "world": "minecraft:overworld", "shape": "circle", "radius": "4000", "pattern": "region",

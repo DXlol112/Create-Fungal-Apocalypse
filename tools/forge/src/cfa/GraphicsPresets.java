@@ -16,6 +16,7 @@ import net.minecraftforge.fml.common.Mod;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 import com.google.common.collect.ImmutableList;
 import me.jellysquid.mods.sodium.client.gui.options.OptionGroup;
@@ -30,11 +31,14 @@ import toni.sodiumdynamiclights.DynamicLightsMode;
 
 @Mod.EventBusSubscriber(modid = "cfa_validator", value = Dist.CLIENT)
 public final class GraphicsPresets {
+    private static final String FRESH = "file/FreshAnimations_v1.10.4.zip";
+    private static int freshIndex = Integer.MAX_VALUE;
+
     private record Preset(int render, int simulation, GraphicsStatus graphics, CloudStatus clouds,
                           ParticleStatus particles, double entities, int mipmap, boolean shadows, boolean shaders) {
         DynamicLightsMode light() {
             if (render <= 6) return DynamicLightsMode.SLOW;
-            if (render <= 12) return DynamicLightsMode.FAST;
+            if (render <= 16) return DynamicLightsMode.FAST;
             return DynamicLightsMode.REALTIME;
         }
         boolean matches(Options o) {
@@ -42,6 +46,7 @@ public final class GraphicsPresets {
                     && o.m_232060_().m_231551_() == graphics && o.m_232050_().m_231551_() == clouds
                     && o.m_231929_().m_231551_() == particles && o.m_232018_().m_231551_() == entities
                     && o.m_232119_().m_231551_() == mipmap && o.m_231818_().m_231551_() == shadows
+                    && o.f_92117_.contains(FRESH) == (render >= 8)
                     && Iris.getIrisConfig().areShadersEnabled() == shaders
                     && DynamicLightsConfig.DYNAMIC_LIGHTS_MODE.get() == light();
         }
@@ -57,7 +62,23 @@ public final class GraphicsPresets {
             o.m_231818_().m_231514_(shadows);
             boolean reloadTextures = o.m_232119_().m_231551_() != mipmap;
             o.m_232119_().m_231514_(mipmap);
-            o.m_92169_();
+            var packs = mc.m_91099_();
+            boolean fresh = render >= 8;
+            if (fresh != o.f_92117_.contains(FRESH) && packs.m_10515_(FRESH)) {
+                var selected = new ArrayList<>(packs.m_10523_());
+                if (fresh) {
+                    if (!selected.contains(FRESH)) selected.add(Math.min(freshIndex, selected.size()), FRESH);
+                } else {
+                    freshIndex = Math.max(0, selected.indexOf(FRESH));
+                    selected.remove(FRESH);
+                }
+                packs.m_10509_(selected);
+                // Vanilla saves options and reloads the changed resource pack list once.
+                o.m_274546_(packs);
+                reloadTextures = false;
+            } else {
+                o.m_92169_();
+            }
             DynamicLightsConfig.DYNAMIC_LIGHTS_MODE.set(light());
             DynamicLightsConfig.DYNAMIC_LIGHTS_MODE.save();
             var iris = Iris.getIrisConfig();
@@ -74,11 +95,11 @@ public final class GraphicsPresets {
 
     private enum Choice {
         Potato(new Preset(4, 5, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.MINIMAL, .5, 0, false, false)),
-        Low(new Preset(6, 5, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.DECREASED, .75, 2, false, false)),
-        Medium(new Preset(8, 6, GraphicsStatus.FANCY, CloudStatus.FAST, ParticleStatus.ALL, 1, 4, true, false)),
-        High(new Preset(12, 8, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 1.25, 4, true, false)),
-        Very_High(new Preset(16, 10, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 1.5, 4, true, false)),
-        Ultra(new Preset(24, 12, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 2, 4, true, true)),
+        Low(new Preset(6, 5, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.MINIMAL, .75, 2, false, false)),
+        Medium(new Preset(8, 6, GraphicsStatus.FANCY, CloudStatus.FAST, ParticleStatus.DECREASED, 1, 4, false, false)),
+        High(new Preset(12, 8, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 1, 4, true, false)),
+        Very_High(new Preset(16, 10, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 1.25, 4, true, false)),
+        Ultra(new Preset(24, 12, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, 1.5, 4, true, true)),
         Custom(null);
 
         private final Preset preset;
