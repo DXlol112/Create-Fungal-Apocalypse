@@ -33,7 +33,6 @@ public final class PackGuard {
         SporeCombat.register(context);
         EntityCleanup.register(context);
         HordeNavigation.register(context);
-        context.getModEventBus().addListener(SpaceWar::setup);
         Path instance = FMLPaths.GAMEDIR.get();
         String side = FMLEnvironment.dist.isClient() ? "client" : "server";
         Path log = instance.resolve("logs/cfa-mod-validation.log");

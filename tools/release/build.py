@@ -25,6 +25,10 @@ from tools.validation.registry_snapshot import read as read_registry
 ROOT = Path(__file__).resolve().parents[2]
 SERVER_SETUP_ZIP = "CFA-Server-Setup.zip"
 CLIENT_CONFIGS = ("overrides/config/jei_plus_plus-client.toml", "overrides/config/supplementaries-client.toml",
+                  # GuideME resolves Applied Create's parent relative to the guide root.
+                  "overrides/kubejs/assets/appliedcreate/ae2guide/ae2guide/index.md",
+                  "overrides/kubejs/assets/appliedcreate/ae2guide/_ru_ru/ae2guide/index.md",
+                  "overrides/kubejs/assets/createpropulsion/blockstates/oxidizer.json",
                   "overrides/config/vd-client.toml", "overrides/config/cfa-darkness-client.toml",
                   "overrides/shaderpacks/Insanity-Shader-Universal-v1.650.zip.txt",
                   "overrides/shaderpacks/Hysteria-Shader-RemainsOfChaos-Edition-v1.0.0.zip.txt")
@@ -83,7 +87,7 @@ def assemble_client(client, lock, assets, cache, progress_interval):
         '[xenonextras.quality.darkness]\n'
         'mode = "OFF"\n\n'
         '[xenonextras.performance.distanceCulling.tileEntities]\n'
-        'whitelist = ["waterframes:*", "valkyrien_space_war:*"]\n', encoding="utf-8")
+        'whitelist = ["waterframes:*"]\n', encoding="utf-8")
     (config / "oculus.properties").write_text("enableShaders=false\n", encoding="utf-8")
     write_json(config / "immediatelyfast.json", {"hud_batching": False})
     (config / "sodiumdynamiclights-client.toml").write_text(

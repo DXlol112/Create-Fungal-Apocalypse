@@ -401,18 +401,18 @@ FTB читает ID как знаковое 64-битное число. Для �
 
 ### Освоение воздуха и моря
 
-Проверьте плавучесть простого судна, затем соберите небольшой аппарат Clockwork и отработайте посадку с грузом.
+Соберите корпус у воды, проверьте тягу на малой мощности и отработайте посадку с грузом на аппарате Clockwork.
 
 <!-- quest-table:cfa_sea_air -->
 
 | ID квеста | Цель | Предшественники |
 |---|---|---|
-| `3C826886B91628AA` | vs_eureka:floater | `3C2D738311953D13` |
-| `3C2A2833CFCDFF7D` | vs_eureka:anchor | `3C826886B91628AA` |
-| `3C54F921D82BAA6C` | vs_eureka:engine | `3C2A2833CFCDFF7D` |
-| `3CA659C5C81E2CBE` | vs_eureka:balloon | `3C54F921D82BAA6C` |
+| `3C826886B91628AA` | createpropulsion:assembly_gauge | `3C2D738311953D13` |
+| `3C2A2833CFCDFF7D` | createpropulsion:inline_optical_sensor | `3C826886B91628AA` |
+| `3C54F921D82BAA6C` | createpropulsion:thruster | `3C2A2833CFCDFF7D` |
+| `3CA659C5C81E2CBE` | createpropulsion:liquid_burner | `3C54F921D82BAA6C` |
 | `4FAD01000000000A` | Освоение воздуха и моря | `3CA659C5C81E2CBE` |
-| `3CFF8B8DADB65BAE` | vs_eureka:ballast | `3C826886B91628AA` |
+| `3CFF8B8DADB65BAE` | createpropulsion:optical_sensor | `3C826886B91628AA` |
 | `3CF175C7A1884B15` | vs_clockwork:propeller_blade | `3C826886B91628AA` |
 | `3CF8731795676334` | vs_clockwork:flap | `3C826886B91628AA` |
 | `3C31FB0DD659B0BD` | vs_clockwork:alt_meter | `3C826886B91628AA` |

@@ -31,7 +31,7 @@ def compile_guard(forge, stage, classpath, javac):
             continue
         with zipfile.ZipFile(entry) as vs:
             for name in vs.namelist():
-                if name.startswith(("META-INF/jars/joml-primitives-", "META-INF/jars/api-", "META-INF/jars/util-")) and name.endswith(".jar"):
+                if name.startswith(("META-INF/jars/joml-primitives-", "META-INF/jars/api-")) and name.endswith(".jar"):
                     nested = stage / Path(name).name
                     nested.write_bytes(vs.read(name))
                     classpath += os.pathsep + nested.as_posix()

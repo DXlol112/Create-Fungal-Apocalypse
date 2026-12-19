@@ -64,7 +64,14 @@ class ClientReleaseChecks(unittest.TestCase):
             xenon = tomllib.loads((config / "xenon++.toml").read_text(encoding="utf-8"))
             self.assertEqual(xenon["xenonextras"]["general"]["fpsDisplay"], "OFF")
             whitelist = xenon["xenonextras"]["performance"]["distanceCulling"]["tileEntities"]["whitelist"]
-            self.assertEqual(whitelist, ["waterframes:*", "valkyrien_space_war:*"])
+            self.assertEqual(whitelist, ["waterframes:*"])
+            assets = overrides / "kubejs/assets"
+            guide = assets / "appliedcreate/ae2guide"
+            for language in ("", "_ru_ru"):
+                index = guide / language / "ae2guide/index.md"
+                self.assertIn("parent: appliedcreate:index.md", index.read_text(encoding="utf-8"))
+            fluid = json.loads((assets / "createpropulsion/blockstates/oxidizer.json").read_text(encoding="utf-8"))
+            self.assertEqual(fluid["variants"][""]["model"], "minecraft:block/water")
             self.assertIn("enableShaders=false", (config / "oculus.properties").read_text(encoding="utf-8").splitlines())
 
     def test_gameplay_files_shipped_in_both_profiles(self):
@@ -238,6 +245,18 @@ class QuestChecks(unittest.TestCase):
 
 
 class ModChecks(unittest.TestCase):
+    def test_create_integrations_preserve_survival_recipes(self):
+        registry = read(ROOT / "pack/quest-registry.json.gz")
+        outputs = {item for _, item in registry["recipes"]}
+        expected = {
+            "ae2:inscriber", "ae2:logic_processor", "ae2:calculation_processor", "ae2:engineering_processor",
+            "appliedcreate:andesite_pattern_provider", "appliedcreate:brass_pattern_provider",
+            "createpackage:kinetic_pattern_provider", "createpackage:machine_linker",
+            "createpropulsion:physics_assembler", "createpropulsion:thruster", "createpropulsion:optical_sensor",
+            "createbigcannons:cannon_mount",
+        }
+        self.assertFalse(expected - outputs)
+
     def test_empty_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

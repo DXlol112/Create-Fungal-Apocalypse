@@ -25,20 +25,18 @@
 | Valkyrien Skies | `2.4.11` | Движущиеся физические конструкции. Kotlin for Forge `4.12.0` уже в базе. |
 | Clockwork | `0.5.6` | Роторы, пропеллеры и воздушные конструкции. Kelvin `0.5.0` встроен. |
 | Trackwork | `1.2.3` | Гусеницы, колёса и подвеска. |
-| Eureka! Ships! | `1.6.3` | Суда и простые подвижные конструкции. Версия выбрана по архиву Sixth Valkyrien `1.5.0`. |
+| [Create: Propulsion](https://www.curseforge.com/minecraft/mc-mods/create-propulsion/files/8775057) | `0.4.1` | Сборка конструкций, реактивная тяга и оптические датчики. |
 | Tournament Reforged | `1.0.3` | Дополнительные компоненты для физических конструкций. Зависимость Valkyrien Skies `2.4.9+`. |
 | Create Big Cannons | `5.11.4` | Игровые орудия. Ritchie’s Projectile Library `2.1.1` и Create `6.0.7+`. |
 
-На выделенном сервере испытаны движение, встречные столкновения и начальное пересечение корпусов. Полёт, посадка, ручное управление, перенос предметов и сохранение машин требуют проверки в игре. Подробности приведены в [результатах испытаний](TESTING.md). В ориентире есть Interactive и CC: Tweaked. Они исключены из состава текущего профиля. [Sixth Valkyrien](https://modrinth.com/modpack/sixth-valkyrien) · [Документация Clockwork](https://valkyrienskies.org/wiki/Clockwork) · [Tournament Reforged](https://modrinth.com/mod/vs-tournament-reforged/version/9UaEkxMW)
+На выделенном сервере испытаны движение, встречные столкновения и начальное пересечение корпусов. Полёт, посадка, ручное управление, перенос предметов и сохранение машин требуют проверки в игре. Подробности приведены в [результатах испытаний](TESTING.md). [Sixth Valkyrien](https://modrinth.com/modpack/sixth-valkyrien) · [Документация Clockwork](https://valkyrienskies.org/wiki/Clockwork) · [Tournament Reforged](https://modrinth.com/mod/vs-tournament-reforged/version/9UaEkxMW)
 
-[VSSW Performance Fix 1.1.6](https://www.curseforge.com/minecraft/mc-mods/vssw-performance-fix/files/7801794) оптимизирует снаряды, щиты и турели [Valkyrien Space War 0.6.18](https://www.curseforge.com/minecraft/mc-mods/valkyrien-space-war/files/7181059). В 0.4.0-alpha Space War устанавливается на обе стороны, фикс только на сервер. При загрузке VsswCommands мод CFA перенаправляет ссылки на RelativeVector3 и RelativeVector3Argument в пакет command.arguments VS 2.4.11. Исходные JAR остаются без изменений.
+### Интеграции AE2 и Create
 
-CFA адаптирует камеру, сборщик, загрузку схем, соединения приводов и обработчики усилий Space War 0.6.18 к VS 2.4.11. Сервер перемещает корабельный снаряд до проверенной точки после расчёта щитов и столкновений. Сопротивление и гравитация применяются один раз для следующего шага. Неразрушаемые блоки останавливают снаряд. При смене версии VS или Space War повторите [проверку обстрела](TESTING.md) и убедитесь, что исходный обработчик физических тиков не начал работать одновременно с исправлением.
+- [Applied Create 1.1.6](https://www.curseforge.com/minecraft/mc-mods/applied-create/files/8424672) добавляет андезитовые и латунные поставщики шаблонов.
+- [Create Package 20.1.2](https://www.curseforge.com/minecraft/mc-mods/create-package/files/9537973) добавляет распределители посылок и кинетические поставщики шаблонов.
 
-В клиентском `config/xenon++.toml` исключение `valkyrien_space_war:*` в `xenonextras.performance.distanceCulling.tileEntities.whitelist` сохраняет видимость палубных турелей. При ручном обновлении существующего профиля добавьте его к текущему списку, сохранив `waterframes:*`.
-
-В `config/vssw_perf_fix.properties` отключены ограничение количества снарядов и пропуск тиков вдали от игрока. Сохранены настройки фильтрации пакетов, кэша щитов и повторной загрузки чанков. В исходном профиле при `cap.maxProjectiles=200` сервер всё равно принял 256 снарядов за залп. Результаты замеров относятся к связке модов целиком.
-
+Квест на высекатель и штатная обработка процессоров AE2 сохранены.
 
 ### TaCZ и тактика
 
@@ -101,7 +99,7 @@ Forge обновлён с `47.4.16` до `47.4.28`. Эта версия пров
 | **Vulcan’s Flashlights `3.1.1`** (§ 15) | Обязательный мод остался выключен по той же причине. В исходном составе сохранились Toni’s Immersive Lanterns и TaCZ X Guns Lights. Фонари и каски с батареями, зарядка и UV-режим из ТЗ без Vulcan’s Flashlights недоступны. Конфигурация для будущего подключения подготовлена. |
 | **Sophisticated Storage `1.4.25.1488`** (§ 17) | Приоритетное дополнение отключено после ошибок конвертации сундуков Quark и достижений Chipped. Исходные Sophisticated Backpacks и Sophisticated Core сохранены. Сетевое хранение даёт AE2, ветка складов Sophisticated Storage отсутствует. |
 | Farmer’s Delight `1.3.4` (§ 12 и 19) | Закреплена `1.2.11`. В тесте `1.3.4` расходилась с Every Compat по путям рецептов разделочной доски. Версия `1.2.11` использует ожидаемые пути. |
-| Оригинальный Valkyrien Skies Tournament (§ 3 и 8) | По ТЗ выбран Tournament Reforged `1.0.3` для Valkyrien Skies `2.4.x`. С VS `2.4.11` и Clockwork `0.5.6` выделенный сервер загрузился. В этой связке Trackwork `1.2.3` и Eureka `1.6.3`. В ТЗ версии `1.2.4` и `1.6.4` предложены для проверки. Причины считать их несовместимыми по результатам сборки нет. |
+| Оригинальный Valkyrien Skies Tournament (§ 3 и 8) | По ТЗ выбран Tournament Reforged `1.0.3` для Valkyrien Skies `2.4.x`. С VS `2.4.11` и Clockwork `0.5.6` выделенный сервер загрузился. В профиле установлен Trackwork `1.2.3`. |
 | Embeddium (§ 15 и 23) | Сохранена исходная клиентская связка Xenon и Oculus. Embeddium оставлен вариантом для отдельной проверки при замене Xenon. Сравнительных замеров FPS и теста шейдеров пока нет. |
 | Botarium `2.3.4` | Отдельная библиотека не потребовалась выбранной версии Create: New Age `1.2.0`. В её JAR встроена ESL `1.1.3`. |
 | Отдельный Curios API (§ 11) | В исходном составе Curios Compat Layer for Accessories `7.4.0-beta.18` уже предоставляет `curios`. Fracture Point загружается с ним. Использование слотов и два предупреждения о ссылках на ID рюкзаков требуют проверки в игре. |
@@ -116,11 +114,14 @@ Forge обновлён с `47.4.16` до `47.4.28`. Эта версия пров
 | Sculk Horde, From Another World, The Flesh That Hates | Самостоятельные инфекции дублируют основную угрозу и добавляют нагрузку. В alpha используется Spore с Infestation Expansion. |
 | Create: Steam ’n’ Rails | Дополнительная железнодорожная ветка не требуется. Стандартные поезда Create сохранены. |
 | Create: Bells & Whistles, Computing Ages, Numismatics | Дополнительные декорации, вычислительные машины и денежная система вне выбранного объёма. |
-| Create: Interactive, оригинальный Create Aeronautics | ТЗ исключает их из выбранного профиля транспорта Forge `1.20.1`. Для подвижных конструкций выбраны Valkyrien Skies, Clockwork, Trackwork и Eureka. |
+| Create: Interactive, оригинальный Create Aeronautics | ТЗ исключает их из выбранного профиля транспорта Forge `1.20.1`. Для подвижных конструкций выбраны Valkyrien Skies, Clockwork и Trackwork. |
 | FTB Ultimine | Слишком сильно ускоряет раннюю добычу. В alpha добавлен Simple Hammers в рамках предусмотренной ТЗ прогрессии. |
 | Mystical Agriculture, Productive Bees, ProjectE | Не подходят к выбранной прогрессии. Mystical Agriculture снижает ценность исследования и добычи, Productive Bees не вписывается в концепцию, EMC в ProjectE упрощает получение ресурсов. |
 | SecurityCraft, Modular Force Field System | Первый ориентирован на защиту от игроков, второй обесценивает обычную оборону от заражения. |
-| CC: Tweaked, Advanced Peripherals, Ad Astra | Отдельные ветки программирования и космоса не нужны. Advanced Peripherals зависит от CC: Tweaked. |
+| Create: Tank Additions и Thermodynamica | На Forge 47.4.28 с Tank Additions 0.5.5 зарегистрированы 45 предметов без рецептов получения. Для профиля выживания мод и его зависимость исключены. |
+| Control Craft, CC: Tweaked | Control Craft 2.25.6 и TaCZ 1.1.8-hotfix2 включают конфликтующие пакеты LuaJ. VS 2.4.11 требует CC: Tweaked от 1.115.1 при его наличии. Версия 1.113.1 из CurseForge не подходит. |
+| Create: Applied Kinetics | При стандартных настройках 1.5.1 удаляет рецепт высекателя AE2, необходимый для квеста. |
+| Advanced Peripherals, Ad Astra | Отдельные ветки программирования и космоса не включены. |
 | Daffa’s Arsenal | Исключён по решению игроков в ТЗ. В оригинальных архивах и в alpha его нет. Другой пак на его место не добавлялся. |
 | Hardcore True Darkness, Truly Dark, Pitch Dark Hardcore, Fullbright, OptiFine | Выбран один мод глобальной темноты. Hardcore True Darkness оставлен в ТЗ как резерв, Fullbright убирает целевую темноту, OptiFine исключён требованиями графического профиля. |
 

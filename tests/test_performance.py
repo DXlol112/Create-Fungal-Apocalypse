@@ -129,25 +129,17 @@ class PerformancePackTests(unittest.TestCase):
         self.assertTrue(vs["Drag Settings"]["enableDrag"])
         self.assertTrue(vs["Drag Settings"]["enableLift"])
 
-    def test_space_war_release_preserves_projectiles_and_ships_compatibility(self):
-        config = "overrides/config/vssw_perf_fix.properties"
-        files = (ROOT / "pack/server-setup-files.txt").read_text(encoding="utf-8").splitlines()
-        self.assertIn(config, files)
-        settings = dict(line.split("=", 1) for line in (ROOT / config).read_text(encoding="utf-8").splitlines()
-                        if line and not line.startswith("#"))
-        self.assertEqual(settings["cap.enabled"], "false")
-        self.assertEqual(settings["distanceTick.enabled"], "false")
-        resources = Path("tools/forge/resources")
+    def test_packaged_mixins_match_sources(self):
+        resources = ROOT / "tools/forge/resources"
         with zipfile.ZipFile(ROOT / "overrides/mods/cfa-validator-1.0.0.jar") as archive:
-            scripts = json.loads(archive.read("META-INF/coremods.json"))
-            self.assertIn("cfa/vssw_camera.js", scripts.values())
-            self.assertIn("cfa/vssw_commands.js", scripts.values())
-            for name in scripts.values():
-                self.assertIn((resources / name).as_posix(), files)
-                self.assertEqual(archive.read(name), (ROOT / resources / name).read_bytes())
-            self.assertIn("ShipProjectiles", json.loads(archive.read("cfa.spore.mixins.json"))["mixins"])
-            archive.getinfo("cfa/mixin/ShipProjectiles.class")
-            self.assertNotIn("cfa/mixin/GunProbe.class", archive.namelist())
+            for config in resources.glob("*.mixins.json"):
+                with self.subTest(config=config.name):
+                    self.assertEqual(archive.read(config.name), config.read_bytes().replace(b"\r\n", b"\n"))
+                    data = json.loads(archive.read(config.name))
+                    package = data["package"].replace(".", "/")
+                    for side in ("mixins", "client", "server"):
+                        for name in data.get(side, []):
+                            archive.getinfo(f"{package}/{name.replace('.', '/')}.class")
 
     def test_spore_replaces_both_sides_and_drops_legacy_tables(self):
         lock = json.loads((ROOT / "pack/files.lock.json").read_text(encoding="utf-8"))

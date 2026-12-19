@@ -2148,84 +2148,6 @@
     },
     {
       "group": "transport",
-      "project": "Valkyrien Space War",
-      "platform": "curseforge",
-      "project_id": 1343251,
-      "file_id": 7181059,
-      "filename": "valkyrien_space_war-0.6.18.jar",
-      "version": "0.6.18",
-      "source": "https://www.curseforge.com/minecraft/mc-mods/valkyrien-space-war/files/7181059",
-      "url": "https://mediafilez.forgecdn.net/files/7181/59/valkyrien_space_war-0.6.18.jar",
-      "side": "both",
-      "target": "mods",
-      "virus_check_required": false,
-      "sha256": "55e17c9c465aca8e397e2f0aa94f84d9e914b368551c4346891818ddbdddedd9",
-      "license": "GPL-3.0",
-      "loader_range": "[47,)",
-      "mod_ids": [
-        "valkyrien_space_war"
-      ],
-      "dependencies": [
-        {
-          "owner": "valkyrien_space_war",
-          "id": "forge",
-          "range": "[47,)",
-          "side": "BOTH"
-        },
-        {
-          "owner": "valkyrien_space_war",
-          "id": "minecraft",
-          "range": "[1.20.1,1.21)",
-          "side": "BOTH"
-        }
-      ],
-      "base_file": null,
-      "enabled": true
-    },
-    {
-      "group": "transport",
-      "project": "VSSW Performance Fix",
-      "platform": "curseforge",
-      "project_id": 1493867,
-      "file_id": 7801794,
-      "filename": "vssw_perf_fix-1.1.6.jar",
-      "version": "1.0.0",
-      "source": "https://www.curseforge.com/minecraft/mc-mods/vssw-performance-fix/files/7801794",
-      "url": "https://mediafilez.forgecdn.net/files/7801/794/vssw_perf_fix-1.1.6.jar",
-      "side": "server",
-      "target": "mods",
-      "virus_check_required": false,
-      "sha256": "fb82d3d8564688a3fb217dbcf827293b01785e87deeae19fcb919b483a646997",
-      "license": "MIT",
-      "loader_range": "[47,)",
-      "mod_ids": [
-        "vssw_perf_fix"
-      ],
-      "dependencies": [
-        {
-          "owner": "vssw_perf_fix",
-          "id": "forge",
-          "range": "[47,)",
-          "side": "BOTH"
-        },
-        {
-          "owner": "vssw_perf_fix",
-          "id": "minecraft",
-          "range": "[1.20.1,1.21)",
-          "side": "BOTH"
-        },
-        {
-          "owner": "vssw_perf_fix",
-          "id": "valkyrien_space_war",
-          "range": "[0.6.18,)",
-          "side": "BOTH"
-        }
-      ],
-      "base_file": null,
-      "enabled": true
-    },
-    {
-      "group": "transport",
       "project": "Clockwork",
       "platform": "modrinth",
       "project_id": "84USeAvk",
@@ -2367,63 +2289,6 @@
           "owner": "trackwork",
           "id": "create",
           "range": "[6.0.0,6.1.0)",
-          "side": "BOTH"
-        }
-      ],
-      "base_file": null,
-      "enabled": true,
-      "compatibility": "server-loaded-in-integration-test"
-    },
-    {
-      "group": "transport",
-      "project": "Eureka! Ships! for Valkyrien Skies (Forge/Fabric)",
-      "platform": "modrinth",
-      "project_id": "EO8aSHxh",
-      "file_id": "w2tkVjFR",
-      "client_curseforge": {
-        "project_id": 654384,
-        "file_id": 7979379
-      },
-      "filename": "eureka-1201-1.6.3.jar",
-      "version": "1.20.1-forge-1.6.3",
-      "source": "https://modrinth.com/mod/eureka/version/w2tkVjFR",
-      "url": "https://cdn.modrinth.com/data/EO8aSHxh/versions/w2tkVjFR/eureka-1201-1.6.3.jar",
-      "downloads": 165614,
-      "project_downloads": 2891891,
-      "published_dependencies": [
-        {
-          "version_id": null,
-          "project_id": "V5ujR2yw",
-          "file_name": null,
-          "dependency_type": "required"
-        }
-      ],
-      "license": "Apache-2.0",
-      "side": "both",
-      "target": "mods",
-      "virus_check_required": false,
-      "sha256": "1d59778581a533d2bb7702a3d403fb37eaddb94aa786ebf3f4ab889dded82c55",
-      "loader_range": "[3.12.0,)",
-      "mod_ids": [
-        "vs_eureka"
-      ],
-      "dependencies": [
-        {
-          "owner": "vs_eureka",
-          "id": "forge",
-          "range": "[47.0.18,)",
-          "side": "BOTH"
-        },
-        {
-          "owner": "vs_eureka",
-          "id": "minecraft",
-          "range": "[1.20.1,)",
-          "side": "BOTH"
-        },
-        {
-          "owner": "vs_eureka",
-          "id": "valkyrienskies",
-          "range": "[2.4.10,)",
           "side": "BOTH"
         }
       ],
@@ -2854,6 +2719,159 @@
           "owner": "just_gunpowder",
           "id": "minecraft",
           "range": "[1.20.1]",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "transport",
+      "project": "Create: Propulsion",
+      "platform": "curseforge",
+      "project_id": 1253819,
+      "file_id": 8775057,
+      "filename": "createpropulsion-0.4.1.jar",
+      "version": "0.4.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-propulsion/files/8775057",
+      "url": "https://mediafilez.forgecdn.net/files/8775/57/createpropulsion-0.4.1.jar",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "7039e531585b99c9bd47160fc42ef06cecd0a75292a8de0b9992fcb01964e2c8",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "createpropulsion"
+      ],
+      "dependencies": [
+        {
+          "owner": "createpropulsion",
+          "id": "forge",
+          "range": "[47.3.10,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createpropulsion",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createpropulsion",
+          "id": "create",
+          "range": "[6.0.6,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createpropulsion",
+          "id": "valkyrienskies",
+          "range": "[2.4.0,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "automation",
+      "project": "Applied Create",
+      "platform": "curseforge",
+      "project_id": 1474758,
+      "file_id": 8424672,
+      "filename": "appliedcreate-1.20.1-1.1.6.jar",
+      "version": "1.1.6",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/applied-create/files/8424672",
+      "url": "https://mediafilez.forgecdn.net/files/8424/672/appliedcreate-1.20.1-1.1.6.jar",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "56a7658aca2488807adbc7eb8f45377cf0377650bf0f77f5de46b12721ee54ac",
+      "license": "ARR",
+      "loader_range": "[4,)",
+      "mod_ids": [
+        "appliedcreate"
+      ],
+      "dependencies": [
+        {
+          "owner": "appliedcreate",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "appliedcreate",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "appliedcreate",
+          "id": "create",
+          "range": "[6.0,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "appliedcreate",
+          "id": "kotlinforforge",
+          "range": "[4.0,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "appliedcreate",
+          "id": "ae2",
+          "range": "[15.0,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": null,
+      "enabled": true,
+      "compatibility": "metadata-only"
+    },
+    {
+      "group": "automation",
+      "project": "Create Package",
+      "platform": "curseforge",
+      "project_id": 1596843,
+      "file_id": 9537973,
+      "filename": "createpackage-20.1.2.jar",
+      "version": "20.1.2",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-package/files/9537973",
+      "url": "https://mediafilez.forgecdn.net/files/9537/973/createpackage-20.1.2.jar",
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "f05eddc99eb100f9bafc977b41be154a6fdb9857394766f1fb13ab7db0bcc469",
+      "license": "MIT",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "createpackage"
+      ],
+      "dependencies": [
+        {
+          "owner": "createpackage",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createpackage",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createpackage",
+          "id": "ae2",
+          "range": "[15.4.10,16)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "createpackage",
+          "id": "create",
+          "range": "[6.0.8,7)",
           "side": "BOTH"
         }
       ],
