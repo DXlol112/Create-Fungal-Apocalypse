@@ -25,6 +25,8 @@ from tools.validation.registry_snapshot import read as read_registry
 ROOT = Path(__file__).resolve().parents[2]
 SERVER_SETUP_ZIP = "CFA-Server-Setup.zip"
 CLIENT_CONFIGS = ("overrides/config/jei_plus_plus-client.toml", "overrides/config/supplementaries-client.toml",
+                  *(f"overrides/kubejs/assets/{mod}/lang/ru_ru.json" for mod in (
+                      "create_quarry", "ftbchunks", "ftbfiltersystem", "ftblibrary", "ftbquests", "ftbteams", "vfl")),
                   # GuideME resolves Applied Create's parent relative to the guide root.
                   "overrides/kubejs/assets/appliedcreate/ae2guide/ae2guide/index.md",
                   "overrides/kubejs/assets/appliedcreate/ae2guide/_ru_ru/ae2guide/index.md",
@@ -214,6 +216,10 @@ def build(lock, manifest, output, cache, settings):
     base_files = base_inventory(ROOT)
     verify_manifest(manifest, lock, base_files, curse_files)
     inventory = required_mods(ROOT, lock, base_files, selected, curse_files)
+    # Keep the renderer in the default download and verify its hash whenever installed.
+    inventory["optional_client_hashes"] = [
+        row["sha256"] for row in inventory["mods"] if row["mod_ids"] == ["acceleratedrendering"]
+    ]
 
     downloads = [curse_files[pid] if pid in curse_files else (base_files[pid], base_files[pid])
                  for pid in (row["projectID"] for row in manifest["files"])]

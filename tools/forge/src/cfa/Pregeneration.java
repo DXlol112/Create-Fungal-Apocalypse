@@ -78,6 +78,11 @@ final class Pregeneration {
         var parse = event.getParseResults();
         if (!started || !parse.getContext().getSource().m_6761_(2)) return;
         String line = parse.getReader().getString().strip();
+        if (backup && line.matches("/?(?:chunky:)?chunky\\s+(?:start|continue|confirm)(?:\\s+.*)?")) {
+            parse.getContext().getSource().m_81352_(Component.m_237113_("Chunky paused for backup"));
+            event.setCanceled(true);
+            return;
+        }
         try {
             if (line.matches("/?chunky pause( minecraft:overworld)?")) manual(true);
             // A direct start may still need /chunky confirm. Only a new
@@ -88,12 +93,21 @@ final class Pregeneration {
     }
 
     private static boolean hold(String request) {
-        if (request.isEmpty()) return false;
+        if (!request.matches("[0-9]+ [0-9a-f]{32}")) return false;
         try {
             return ProcessHandle.of(Long.parseLong(request.split(" ")[0])).map(ProcessHandle::isAlive).orElse(false);
         } catch (IllegalArgumentException ex) {
             return false;
         }
+    }
+
+    private static void acknowledge(String request) throws IOException {
+        if (Files.isRegularFile(READY) && request.equals(Files.readString(READY))) return;
+        // A previous tick may have replied just after the worker removed a stale marker.
+        Path pending = READY.resolveSibling(".cfa-pregen-ready.tmp");
+        Files.writeString(pending, request);
+        Files.move(pending, READY, java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
 
     private static void tick(TickEvent.ServerTickEvent event) {
@@ -114,9 +128,9 @@ final class Pregeneration {
             if (backup || now < resumeAfter) {
                 if (current != null) {
                     if (api.pauseTask(WORLD) && !Files.exists(MANUAL)) resume = true;
-                } else if (backup && !Files.exists(READY)) {
+                } else if (backup) {
                     // Acknowledge only after Chunky has stopped and persisted its task.
-                    Files.writeString(READY, request);
+                    acknowledge(request);
                 }
             } else if (resume) {
                 if (current == null && !Files.exists(MANUAL)) api.continueTask(WORLD);

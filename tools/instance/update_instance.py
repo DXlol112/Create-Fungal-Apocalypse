@@ -110,7 +110,19 @@ def migrate_quest_data(old, stage, worlds):
                 path.write_text(updated, encoding="utf-8")
 
 
-def upgrade(old, prepared, output, side):
+def removed_world_mods(old, inventory, side):
+    previous = old / "config/cfa/required-mods.json"
+    if not previous.is_file():
+        return set()
+
+    def ids(profile):
+        return {mod for row in profile["mods"] if side in row["sides"] for mod in row.get("mod_ids", [])}
+
+    removed = ids(json.loads(previous.read_text(encoding="utf-8"))) - ids(inventory)
+    return removed & {"vs_eureka", "valkyrien_space_war"}
+
+
+def upgrade(old, prepared, output, side, *, allow_removed_mods=False):
     output = output.absolute()
     roots = [old.resolve(), prepared.resolve(), output.parent.resolve() / output.name]
     if any(a.is_relative_to(b) for i, a in enumerate(roots) for j, b in enumerate(roots) if i != j):
@@ -135,6 +147,12 @@ def upgrade(old, prepared, output, side):
                 if not resolved.is_relative_to(old) or resolved == old:
                     raise ValueError("Проверьте относительный путь к резервным копиям")
                 paths.append(str(backups))
+    has_world = (old / world / "level.dat").is_file() if side == "server" else any(
+        (old / "saves").glob("*/level.dat"))
+    if has_world and not allow_removed_mods and (removed := removed_world_mods(old, inventory, side)):
+        raise ValueError(f"В новом профиле нет {', '.join(sorted(removed))}. При загрузке мира могут исчезнуть "
+                         "предметы и сущности. Сохраните исходный профиль. Для переноса копии с этим риском "
+                         "повторите команду с --allow-removed-mods.")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".cfa-update-") as tmp:
         stage = Path(tmp) / "instance"
@@ -165,5 +183,7 @@ if __name__ == "__main__":
     parser.add_argument("--prepared", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--side", required=True, choices=["client", "server"])
+    parser.add_argument("--allow-removed-mods", action="store_true",
+                        help="перенести копию мира после удаления Eureka или Space War с риском потери их содержимого")
     options = parser.parse_args()
-    upgrade(options.old, options.prepared, options.output, options.side)
+    upgrade(options.old, options.prepared, options.output, options.side, allow_removed_mods=options.allow_removed_mods)

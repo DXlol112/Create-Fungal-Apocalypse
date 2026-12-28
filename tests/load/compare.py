@@ -30,6 +30,11 @@ def summary(phase, ticks):
     }.get(phase, (101, 300))
     before = ticks[begin - 1]
     rows = [ticks[i] for i in range(begin, end + 1)]
+    for tick, row in enumerate([before, *rows], begin - 1):
+        if not all(math.isfinite(value) for value in row.values()):
+            raise ValueError(f"{phase} tick {tick}: non-finite sample")
+        if tick >= begin and (row["elapsed"] <= 0 or row["ms"] <= 0):
+            raise ValueError(f"{phase} tick {tick}: invalid tick duration")
     durations = sorted(row["ms"] for row in rows)
     last = rows[-1]
 

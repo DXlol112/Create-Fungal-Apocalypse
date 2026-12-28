@@ -145,7 +145,9 @@ tools/forge/src/cfa/ShipFrames.java
 tools/forge/src/cfa/SporeCombat.java
 tools/forge/src/cfa/TbmgDataPack.java
 tools/forge/src/cfa/mixin/AttackThresholds.java
+tools/forge/src/cfa/mixin/BaseballBatAnimation.java
 tools/forge/src/cfa/mixin/DarknessPass.java
+tools/forge/src/cfa/mixin/HandBuffers.java
 tools/forge/src/cfa/mixin/HordeNeighbors.java
 tools/forge/src/cfa/mixin/HordePaths.java
 tools/forge/src/cfa/mixin/HordeTargets.java

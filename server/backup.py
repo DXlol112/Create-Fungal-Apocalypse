@@ -109,10 +109,12 @@ def pause_generation(timeout):
         return
     hold = ROOT / ".cfa-pregen-hold"
     ready = ROOT / ".cfa-pregen-ready"
+    pending = ROOT / ".cfa-pregen-hold.tmp"
     token = f"{os.getpid()} {uuid.uuid4().hex}"
     ready.unlink(missing_ok=True)
     try:
-        hold.write_text(token, encoding="ascii")
+        pending.write_text(token, encoding="ascii")
+        pending.replace(hold)
         deadline = time.monotonic() + timeout
         while not ready.is_file() or ready.read_text(encoding="ascii") != token:
             if time.monotonic() >= deadline:
@@ -121,6 +123,7 @@ def pause_generation(timeout):
         logging.info("Пауза Chunky подтверждена")
         yield
     finally:
+        pending.unlink(missing_ok=True)
         hold.unlink(missing_ok=True)
         ready.unlink(missing_ok=True)
 
@@ -293,6 +296,17 @@ def restore(cfg, directory, world, path):
     if os.environ.get("CFA_ONLINE") == "1":
         raise ValueError("Для восстановления остановите сервер")
     verify(path, world)
+    # A restore replaces config (including the validator inventory), but never mods/.
+    inventory = "config/cfa/required-mods.json"
+    with zipfile.ZipFile(path) as archive:
+        if inventory in archive.namelist():
+            rows = json.loads(archive.read(inventory))["mods"]
+            expected = sorted(row["sha256"] for row in rows if "server" in row["sides"])
+            installed = sorted(sha(jar) for jar in (ROOT / "mods").glob("*.jar"))
+            if not expected or installed != expected:
+                raise ValueError("Моды сервера не совпадают с копией. Восстановите её в сборке исходной версии.")
+        elif (ROOT / inventory).exists():
+            raise ValueError("В копии нет списка модов CFA. Восстановите её в сборке исходной версии.")
     if (ROOT / world).exists():
         # A pre-restore copy can push the selected source out of the retention window.
         create(cfg, directory, world, "pre-restore", defer_prune=True)

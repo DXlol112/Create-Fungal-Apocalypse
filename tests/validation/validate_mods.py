@@ -33,11 +33,13 @@ def validate(instance, side, expected):
         cache = instance / "config/cfa/downloads/TBMG.jar"
         if cache.is_file() and checksum(cache) == pin["sha256"] and zipfile.is_zipfile(cache):
             found[pin["sha256"]].append(cache.name)
+    optional = expected.get("optional_client_hashes", []) if side == "client" else []
     for digest, row in by_hash.items():
-        if digest not in found:
+        matches = found.get(digest, [])
+        if not matches and digest not in optional:
             errors.append(f"Отсутствует: {row['filename']} ({digest})")
-        elif len(found[digest]) != 1:
-            errors.append(f"Дубликат: {', '.join(found[digest])}")
+        elif len(matches) > 1:
+            errors.append(f"Дубликат: {', '.join(matches)}")
     return errors
 
 

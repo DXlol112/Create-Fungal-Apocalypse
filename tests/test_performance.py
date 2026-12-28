@@ -9,6 +9,7 @@ from unittest.mock import patch
 import zipfile
 
 from server import backup, pregen
+from tests.load.compare import summary
 from tools.release.pack_build import base_inventory, curse_replacements, required_mods, select_additions
 from tools.release.server_questions import configure, heap_options
 from tools.release.upstream import excluded
@@ -16,6 +17,19 @@ from tools.validation.registry_snapshot import read
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class LoadComparisonTests(unittest.TestCase):
+    def test_duration_and_counter_samples(self):
+        row = dict(ms=20, elapsed=50, calls=0, failed=0, pathNs=0, arrived=0, stalled=0,
+                   removed=0, hits=0, reverse=0, meters=0, usedMiB=1)
+        ticks = {i: row.copy() for i in range(200, 601)}
+        self.assertEqual(summary("fight", ticks)["tps"], 20)
+        for field, value in (("elapsed", float("nan")), ("ms", float("inf")), ("elapsed", -1),
+                             ("elapsed", 0), ("ms", 0), ("meters", float("nan"))):
+            with self.subTest(field=field, value=value), patch.dict(ticks[222], {field: value}):
+                with self.assertRaisesRegex(ValueError, "fight tick 222"):
+                    summary("fight", ticks)
 
 
 class PregenerationTests(unittest.TestCase):
