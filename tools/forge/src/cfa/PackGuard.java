@@ -31,6 +31,8 @@ public final class PackGuard {
     public PackGuard(FMLJavaModLoadingContext context) throws Exception {
         if (FMLEnvironment.dist.isClient()) DarknessProfiles.register(context);
         SporeCombat.register(context);
+        EntityCleanup.register(context);
+        HordeNavigation.register(context);
         Path instance = FMLPaths.GAMEDIR.get();
         String side = FMLEnvironment.dist.isClient() ? "client" : "server";
         Path log = instance.resolve("logs/cfa-mod-validation.log");
@@ -59,6 +61,11 @@ public final class PackGuard {
             JsonObject tbmg = inventory.getAsJsonObject("client_tbmg");
             boolean loadTbmg = side.equals("client") && tbmg != null
                     && missing.remove(tbmg.get("sha256").getAsString()) != null;
+            if (side.equals("client") && inventory.has("optional_client_hashes")) {
+                for (var hash : inventory.getAsJsonArray("optional_client_hashes")) {
+                    missing.remove(hash.getAsString());
+                }
+            }
             for (String file : missing.values()) errors.add("Missing required mod: " + file);
             if (!errors.isEmpty()) throw new IOException(String.join("\n", errors));
             if (loadTbmg) TbmgDataPack.prepare(instance, tbmg, context.getModEventBus());

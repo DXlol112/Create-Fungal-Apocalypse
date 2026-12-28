@@ -1,0 +1,9 @@
+# Серверная навигация только для совместимых наземных заражённых.
+[navigation]
+enabled = true
+asyncFields = false
+minimumRequests = 12
+buildBudgetMicros = 2000
+# Только взаимное расталкивание и давка в локальной группе обычных заражённых.
+ignoreSwarmPush = true
+minimumSwarmSize = 4

@@ -13,6 +13,7 @@ usage() {
   status              Показать состояние запуска
   console             Открыть консоль tmux (выход: Ctrl+B, затем D)
   command <команда>   Выполнить одну команду в консоли Minecraft
+  pregen start <радиус>|pause|continue|status|cancel
   logs                Следить за logs/latest.log (выход: Ctrl+C)
   validate            Проверить обязательные моды
   validate-quests     Проверить книгу заданий
@@ -32,6 +33,7 @@ fi
 shift
 
 case "$action" in
+  pregen) exec python3 pregen.py "$@" ;;
   start|stop|restart|status|console|logs|validate|validate-quests|--backup-scheduler)
     if (( $# )); then usage >&2; exit 2; fi
     ;;
@@ -48,9 +50,7 @@ esac
 case "$action" in
   validate) exec python3 -m tests.validation.validate_mods --instance . --side server ;;
   validate-quests)
-    args=()
-    [[ ! -f local/cfa-quest-registry.json ]] || args+=(--registry local/cfa-quest-registry.json)
-    exec python3 -m tests.validation.validate_quests --instance . "${args[@]}" ;;
+    exec python3 -m tests.validation.validate_quests --instance . ;;
 esac
 
 if ! command -v tmux >/dev/null; then

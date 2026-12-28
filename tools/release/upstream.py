@@ -7,6 +7,8 @@ from tools.instance.client_options import read_options, without_voice_bindings, 
 
 UPSTREAM_GUI_PACK = "TheFungalInfectionResources.zip"
 EXCLUDED = (
+    # Spore 2.2 builds its own spawn, evolution, infection and loot tables.
+    "config/sporeconfig.toml", "config/sporedata.toml", "config/sporeconfig_old.toml", "config/sporedata_old.toml",
     "config/voicechat/", "config/voicechat-client.toml", "config/bhmenu-client.toml",
     "config/fancy_hotbar.json5", "config/drippyloadingscreen/", "config/jei/world/",
     "config/fancymenu/", f"config/paxi/resourcepacks/{UPSTREAM_GUI_PACK}",

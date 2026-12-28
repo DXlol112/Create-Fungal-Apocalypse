@@ -1,5 +1,7 @@
 from contextlib import contextmanager, redirect_stdout
+import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import runpy
@@ -119,6 +121,30 @@ class OnlineBackupChecks(unittest.TestCase):
         self.assertIn("_pre-restore_", remaining.name)
         with zipfile.ZipFile(remaining) as backup:
             self.assertEqual(backup.read("world/level.dat"), b"before restore")
+
+    def test_restore_checks_server_jars_before_replacing_config_or_world(self):
+        inventory = self.root / "config/cfa/required-mods.json"
+        inventory.parent.mkdir()
+        jar = self.root / "mods/example.jar"
+        jar.parent.mkdir()
+        level = self.root / "world/level.dat"
+        rows = [{"sides": ["server"], "sha256": hashlib.sha256(b"v1").hexdigest()},
+                {"sides": ["client"], "sha256": "0" * 64}]
+        inventory.write_text(json.dumps({"mods": rows}), encoding="utf-8")
+        with patch.dict(self.create.__globals__, {"ROOT": self.root}), redirect_stdout(io.StringIO()):
+            self.create(self.config, self.backups, "world", "manual")
+            source, = self.backups.glob("*.zip")
+            jar.write_bytes(b"v2")
+            inventory.write_bytes(b"current")
+            level.write_bytes(b"new world")
+            with self.assertRaisesRegex(ValueError, "Моды сервера"):
+                self.restore(self.config, self.backups, "world", source)
+            self.assertEqual(list(self.backups.glob("*.zip")), [source])
+            self.assertEqual(inventory.read_bytes(), b"current")
+            self.assertEqual(level.read_bytes(), b"new world")
+            jar.write_bytes(b"v1")
+            self.restore(self.config, self.backups, "world", source)
+            self.assertEqual(level.read_bytes(), b"world fixture")
 
     def copy_while_changing(self, path):
         @contextmanager

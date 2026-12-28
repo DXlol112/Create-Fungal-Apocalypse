@@ -1,6 +1,7 @@
 package cfa.mixin;
 
 import cfa.SporeCombat;
+import cfa.InfectionTable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -27,7 +28,7 @@ abstract class SporeMobBreaking {
     @Redirect(method = "*", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;m_46953_(Lnet/minecraft/core/BlockPos;ZLnet/minecraft/world/entity/Entity;)Z"))
     private boolean cfa$sporebreakingBlock(Level level, BlockPos pos, boolean drops, Entity source) {
-        return !SporeCombat.protects("spore_breaking", level.m_8055_(pos)) && level.m_46953_(pos, drops, source);
+        return !SporeCombat.protects("spore_breaking", level, pos) && level.m_46953_(pos, drops, source);
     }
 }
 
@@ -38,7 +39,7 @@ abstract class SporeBlockPickup {
     @Redirect(method = "*", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;m_46961_(Lnet/minecraft/core/BlockPos;Z)Z"))
     private boolean cfa$sporebreakingBlock(Level level, BlockPos pos, boolean drops) {
-        return !SporeCombat.protects("spore_breaking", level.m_8055_(pos)) && level.m_46961_(pos, drops);
+        return !SporeCombat.protects("spore_breaking", level, pos) && level.m_46961_(pos, drops);
     }
 }
 
@@ -49,7 +50,7 @@ abstract class SporeRemoval {
     @Redirect(method = "*", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;m_7471_(Lnet/minecraft/core/BlockPos;Z)Z"))
     private boolean cfa$sporebreakingBlock(Level level, BlockPos pos, boolean moving) {
-        return !SporeCombat.protects("spore_breaking", level.m_8055_(pos)) && level.m_7471_(pos, moving);
+        return !SporeCombat.protects("spore_breaking", level, pos) && level.m_7471_(pos, moving);
     }
 }
 
@@ -58,7 +59,7 @@ abstract class SporeBlast {
     @Redirect(method = "explodeCircle(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;DFLnet/minecraft/core/particles/ParticleOptions;ZDLjava/util/function/Predicate;)V", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/server/level/ServerLevel;m_7471_(Lnet/minecraft/core/BlockPos;Z)Z"))
     private static boolean cfa$explosionsBlock(ServerLevel level, BlockPos pos, boolean moving) {
-        return !SporeCombat.protects("explosions", level.m_8055_(pos)) && level.m_7471_(pos, moving);
+        return !SporeCombat.protects("explosions", level, pos) && level.m_7471_(pos, moving);
     }
 }
 
@@ -67,14 +68,14 @@ abstract class HowitzerCollapse {
     @Redirect(method = "damageStomp", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/item/FallingBlockEntity;m_201971_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/entity/item/FallingBlockEntity;"))
     private FallingBlockEntity cfa$fall(Level level, BlockPos pos, BlockState replacement) {
-        if (SporeCombat.protects("spore_collapse", level.m_8055_(pos))) return null;
+        if (SporeCombat.protects("spore_collapse", level, pos)) return null;
         return FallingBlockEntity.m_201971_(level, pos, replacement);
     }
 
     @Redirect(method = "damageStomp", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/server/level/ServerLevel;m_7471_(Lnet/minecraft/core/BlockPos;Z)Z"))
     private boolean cfa$sporecollapseBlock(ServerLevel level, BlockPos pos, boolean moving) {
-        return !SporeCombat.protects("spore_collapse", level.m_8055_(pos)) && level.m_7471_(pos, moving);
+        return !SporeCombat.protects("spore_collapse", level, pos) && level.m_7471_(pos, moving);
     }
 }
 
@@ -83,14 +84,14 @@ abstract class HohlfresserCollapse {
     @Redirect(method = "tryAndCrumbleBlocks", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/item/FallingBlockEntity;m_201971_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/entity/item/FallingBlockEntity;"))
     private FallingBlockEntity cfa$fall(Level level, BlockPos pos, BlockState replacement) {
-        if (SporeCombat.protects("spore_collapse", level.m_8055_(pos))) return null;
+        if (SporeCombat.protects("spore_collapse", level, pos)) return null;
         return FallingBlockEntity.m_201971_(level, pos, replacement);
     }
 
     @Redirect(method = "tryAndCrumbleBlocks", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;m_7471_(Lnet/minecraft/core/BlockPos;Z)Z"))
     private boolean cfa$sporecollapseBlock(Level level, BlockPos pos, boolean moving) {
-        return !SporeCombat.protects("spore_collapse", level.m_8055_(pos)) && level.m_7471_(pos, moving);
+        return !SporeCombat.protects("spore_collapse", level, pos) && level.m_7471_(pos, moving);
     }
 }
 
@@ -98,7 +99,7 @@ abstract class HohlfresserCollapse {
 interface SporeFoliage {
     @Inject(method = "convertBlocks", at = @At("HEAD"), cancellable = true)
     private void cfa$protectTable(BlockState state, Level level, BlockPos pos, CallbackInfo ci) {
-        if (SporeCombat.protects("spore_infection", state)) ci.cancel();
+        if (SporeCombat.protects("spore_infection", state) || InfectionTable.convert(state, level, pos)) ci.cancel();
     }
 
     @Inject(method = {"convertFromJson", "convertWood"}, at = @At("HEAD"), cancellable = true)
@@ -109,7 +110,7 @@ interface SporeFoliage {
     @Redirect(method = "convertWood", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/item/FallingBlockEntity;m_201971_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/entity/item/FallingBlockEntity;"))
     private FallingBlockEntity cfa$fall(Level level, BlockPos pos, BlockState replacement) {
-        if (SporeCombat.protects("spore_collapse", level.m_8055_(pos))) return null;
+        if (SporeCombat.protects("spore_collapse", level, pos)) return null;
         return FallingBlockEntity.m_201971_(level, pos, replacement);
     }
 }
@@ -120,7 +121,7 @@ interface SporeCasing {
             target = "Lcom/Harbinger/Spore/Core/SConfig$DataGen;block_infection:Lnet/minecraftforge/common/ForgeConfigSpec$ConfigValue;")),
             at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/world/level/Level;m_7731_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"))
     private boolean cfa$protectConversion(Level level, BlockPos pos, BlockState replacement, int flags) {
-        return !SporeCombat.protects("spore_infection", level.m_8055_(pos))
+        return !SporeCombat.protects("spore_infection", level, pos)
                 && level.m_7731_(pos, replacement, flags);
     }
 }
@@ -131,7 +132,7 @@ abstract class SporeTendril {
             target = "Lcom/Harbinger/Spore/Core/SConfig$DataGen;block_infection:Lnet/minecraftforge/common/ForgeConfigSpec$ConfigValue;")),
             at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/world/level/Level;m_7731_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"))
     private boolean cfa$protectConversion(Level level, BlockPos pos, BlockState replacement, int flags) {
-        return !SporeCombat.protects("spore_infection", level.m_8055_(pos))
+        return !SporeCombat.protects("spore_infection", level, pos)
                 && level.m_7731_(pos, replacement, flags);
     }
 }

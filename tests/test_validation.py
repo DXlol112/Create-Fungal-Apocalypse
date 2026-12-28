@@ -42,7 +42,9 @@ class ClientReleaseChecks(unittest.TestCase):
             self.assertTrue((overrides / "config/ftbquests/quests/chapters/cfa_start.snbt").is_file())
             self.assertTrue((overrides / "shaderpacks/Insanity-Shader-Universal-v1.650.zip.txt").is_file())
             self.assertTrue((overrides / "shaderpacks/Hysteria-Shader-RemainsOfChaos-Edition-v1.0.0.zip.txt").is_file())
-            self.assertFalse((overrides / "kubejs/assets/ftbquests/lang/ru_ru.json").exists())
+            for mod in ("create_quarry", "ftbchunks", "ftbfiltersystem", "ftblibrary", "ftbquests", "ftbteams", "vfl"):
+                patch = overrides / f"kubejs/assets/{mod}/lang/ru_ru.json"
+                self.assertTrue(json.loads(patch.read_text(encoding="utf-8")))
             self.assertFalse((overrides / "config/paxi/datapacks/ImmersiveBunkerItems.zip").exists())
             self.assertFalse((overrides / "config/paxi/datapacks/TBMG.jar").exists())
             bcc = tomllib.loads((overrides / "config/bcc-common.toml").read_text(encoding="utf-8"))
@@ -51,8 +53,8 @@ class ClientReleaseChecks(unittest.TestCase):
             self.assertEqual(spore["Global Variables"]["Global Damage Modifier"], 0.8)
             medium = {
                 "renderDistance": "8", "simulationDistance": "6", "graphicsMode": "1",
-                "renderClouds": '"fast"', "particles": "0", "entityDistanceScaling": "1.0",
-                "entityShadows": "true", "mipmapLevels": "4",
+                "renderClouds": '"fast"', "particles": "1", "entityDistanceScaling": "1.0",
+                "entityShadows": "false", "mipmapLevels": "4",
             }
             options = read_options(overrides / "options.txt")
             self.assertEqual({key: options[key] for key in medium}, medium)
@@ -63,6 +65,15 @@ class ClientReleaseChecks(unittest.TestCase):
             self.assertEqual(lights["sodiumdynamiclights"]["mode"], "FAST")
             xenon = tomllib.loads((config / "xenon++.toml").read_text(encoding="utf-8"))
             self.assertEqual(xenon["xenonextras"]["general"]["fpsDisplay"], "OFF")
+            whitelist = xenon["xenonextras"]["performance"]["distanceCulling"]["tileEntities"]["whitelist"]
+            self.assertEqual(whitelist, ["waterframes:*"])
+            assets = overrides / "kubejs/assets"
+            guide = assets / "appliedcreate/ae2guide"
+            for language in ("", "_ru_ru"):
+                index = guide / language / "ae2guide/index.md"
+                self.assertIn("parent: appliedcreate:index.md", index.read_text(encoding="utf-8"))
+            fluid = json.loads((assets / "createpropulsion/blockstates/oxidizer.json").read_text(encoding="utf-8"))
+            self.assertEqual(fluid["variants"][""]["model"], "minecraft:block/water")
             self.assertIn("enableShaders=false", (config / "oculus.properties").read_text(encoding="utf-8").splitlines())
 
     def test_gameplay_files_shipped_in_both_profiles(self):
@@ -236,6 +247,16 @@ class QuestChecks(unittest.TestCase):
 
 
 class ModChecks(unittest.TestCase):
+    def test_create_integrations_preserve_survival_recipes(self):
+        registry = read(ROOT / "pack/quest-registry.json.gz")
+        outputs = {item for _, item in registry["recipes"]}
+        chapters = read_book(ROOT / "overrides")
+        expected = {task["item"] for name in ("cfa_digital", "cfa_defense", "cfa_sea_air")
+                    for quest in chapters[name]["quests"] for task in quest["tasks"] if task["type"] == "item"}
+        expected.update({"appliedcreate:andesite_pattern_provider", "appliedcreate:brass_pattern_provider",
+                         "createpackage:kinetic_pattern_provider", "createpackage:machine_linker"})
+        self.assertFalse(expected - outputs)
+
     def test_empty_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -253,23 +274,30 @@ class ModChecks(unittest.TestCase):
                 archive.writestr("payload", "example")
             data = jar.read_bytes()
             digest = hashlib.sha256(data).hexdigest()
-            manifest = {"mods": [{"filename": "official.jar", "sha256": digest, "sides": ["server"]}],
-                        "excluded_hashes": []}
-            self.assertEqual(validate(root, "server", manifest), [])
-            duplicate = mods / "duplicate.jar"
-            duplicate.write_bytes(data)
-            self.assertTrue(validate(root, "server", manifest))
-            duplicate.unlink()
-            jar.write_bytes(b"corrupt")
-            self.assertTrue(validate(root, "server", manifest))
+            manifest = {"mods": [{"filename": "official.jar", "sha256": digest, "sides": ["client", "server"]}],
+                        "excluded_hashes": [], "optional_client_hashes": [digest]}
+            for side in ("client", "server"):
+                with self.subTest(side=side):
+                    jar.write_bytes(data)
+                    self.assertEqual(validate(root, side, manifest), [])
+                    duplicate = mods / "duplicate.jar"
+                    duplicate.write_bytes(data)
+                    self.assertTrue(validate(root, side, manifest))
+                    duplicate.unlink()
+                    jar.write_bytes(b"corrupt")
+                    self.assertTrue(validate(root, side, manifest))
             jar.unlink()
+            self.assertEqual(validate(root, "client", manifest), [])
             self.assertTrue(validate(root, "server", manifest))
+            del manifest["optional_client_hashes"]
+            self.assertTrue(validate(root, "client", manifest))
 
 
 def write_servercore(config):
     core = config / "servercore/config.yml"
     core.parent.mkdir()
     core.write_text("dynamic:\n  enabled: false\n  target-mspt: 35\n  dynamic-settings:\n"
+                    "    - setting: 'CHUNK_TICK_DISTANCE'\n      max: 10\n      min: 2\n"
                     "    - setting: 'MOBCAP_PERCENTAGE'\n      max: 100\n      min: 30\n"
                     "    - setting: 'SIMULATION_DISTANCE'\n      max: 10\n      min: 2\n"
                     "    - setting: 'VIEW_DISTANCE'\n      max: 10\n      min: 2\n"
@@ -297,10 +325,11 @@ class ServerWorldChecks(unittest.TestCase):
             result = core.read_text()
             self.assertIn("dynamic:\n  enabled: true\n  target-mspt: 35", result)
             self.assertIn("breeding-cap:\n  enabled: false", result)
-            for key, high, low in (("MOBCAP_PERCENTAGE", 100, 50), ("SIMULATION_DISTANCE", 4, 3),
+            for key, high, low in (("CHUNK_TICK_DISTANCE", 10, 4), ("MOBCAP_PERCENTAGE", 100, 100),
+                                   ("SIMULATION_DISTANCE", 4, 4),
                                    ("VIEW_DISTANCE", 6, 5)):
                 self.assertIn(f"setting: '{key}'\n      max: {high}\n      min: {low}", result)
-            self.assertTrue(json.loads((config / "chunky/config.json").read_text())["continueOnRestart"])
+            self.assertFalse(json.loads((config / "chunky/config.json").read_text())["continueOnRestart"])
             task = (config / "chunky/tasks/minecraft/overworld.properties").read_text()
             self.assertEqual(dict(line.split("=") for line in task.splitlines()), {
                 "world": "minecraft:overworld", "shape": "circle", "radius": "4000", "pattern": "region",
@@ -436,6 +465,34 @@ class UpgradeChecks(unittest.TestCase):
                     actual = {f.stem: f.read_bytes() for f in (output / tasks).rglob("*.properties")}
                     self.assertEqual(actual, {"overworld": b"chunks=0"} if saved is None else saved)
                     self.assertEqual(template.read_bytes(), b"chunks=0")
+
+    def test_upgrade_warns_before_moving_a_world_from_a_removed_mod_profile(self):
+        for side in ("client", "server"):
+            with self.subTest(side=side), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                prepared, config = self.prepare_profile(root, side)
+                old = root / "old"
+                (old / "mods").mkdir(parents=True)
+                (old / "config/cfa").mkdir(parents=True)
+                previous = {"mods": [{"mod_ids": ["vs_eureka"], "sides": [side]}]}
+                (old / "config/cfa/required-mods.json").write_text(json.dumps(previous), encoding="utf-8")
+                if side == "server":
+                    (old / "server.properties").write_text("level-name=world\n")
+                    write_servercore(prepared / "config")
+                else:
+                    (old / "options.txt").write_text("lang:ru_ru\n")
+                    (prepared / "options.txt").write_text("lang:en_us\n")
+                report = dict(check(prepared), localization_keys=1)
+                (config / "quest-validation.json").write_text(json.dumps(report), encoding="utf-8")
+                world = Path("world" if side == "server" else "saves/test")
+                (old / world).mkdir(parents=True)
+                (old / world / "level.dat").write_bytes(b"original")
+                with self.assertRaisesRegex(ValueError, "vs_eureka"):
+                    upgrade(old, prepared, root / "new", side)
+                self.assertFalse((root / "new").exists())
+                upgrade(old, prepared, root / "new", side, allow_removed_mods=True)
+                self.assertEqual((root / "new" / world / "level.dat").read_bytes(), b"original")
+                self.assertEqual((old / world / "level.dat").read_bytes(), b"original")
 
     def test_report_and_client_settings(self):
         with tempfile.TemporaryDirectory() as tmp:

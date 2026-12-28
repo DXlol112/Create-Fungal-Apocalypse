@@ -2,12 +2,12 @@
   "filename": "cfa_sea_air",
   "id": "4FAD0100000003F2",
   "order_index": 4,
-  "icon": "vs_eureka:oak_ship_helm",
+  "icon": "createpropulsion:physics_assembler",
   "title": "{cfa.quest.sea_air.chapter}",
   "quests": [
     {
       "id": "3C826886B91628AA",
-      "icon": "vs_eureka:floater",
+      "icon": "createpropulsion:assembly_gauge",
       "description": [
         "{cfa.quest.sea_air.note.3c826886b91628aa}"
       ],
@@ -15,7 +15,7 @@
         {
           "type": "item",
           "id": "3C2145B9D7250B6A",
-          "item": "vs_eureka:floater"
+          "item": "createpropulsion:assembly_gauge"
         }
       ],
       "subtitle": "{cfa.quest.type.main}",
@@ -28,7 +28,7 @@
     },
     {
       "id": "3C2A2833CFCDFF7D",
-      "icon": "vs_eureka:anchor",
+      "icon": "createpropulsion:inline_optical_sensor",
       "description": [
         "{cfa.quest.sea_air.note.3c2a2833cfcdff7d}"
       ],
@@ -36,7 +36,7 @@
         {
           "type": "item",
           "id": "3C4132A43AB751BD",
-          "item": "vs_eureka:anchor"
+          "item": "createpropulsion:inline_optical_sensor"
         }
       ],
       "subtitle": "{cfa.quest.type.main}",
@@ -49,7 +49,7 @@
     },
     {
       "id": "3C54F921D82BAA6C",
-      "icon": "vs_eureka:engine",
+      "icon": "createpropulsion:thruster",
       "description": [
         "{cfa.quest.sea_air.note.3c54f921d82baa6c}"
       ],
@@ -57,7 +57,7 @@
         {
           "type": "item",
           "id": "3C1210654AB0700A",
-          "item": "vs_eureka:engine"
+          "item": "createpropulsion:thruster"
         }
       ],
       "subtitle": "{cfa.quest.type.main}",
@@ -70,7 +70,7 @@
     },
     {
       "id": "3CA659C5C81E2CBE",
-      "icon": "vs_eureka:balloon",
+      "icon": "createpropulsion:liquid_burner",
       "description": [
         "{cfa.quest.sea_air.note.3ca659c5c81e2cbe}"
       ],
@@ -78,7 +78,7 @@
         {
           "type": "item",
           "id": "3CF48755B52B93E7",
-          "item": "vs_eureka:balloon"
+          "item": "createpropulsion:liquid_burner"
         }
       ],
       "subtitle": "{cfa.quest.type.main}",
@@ -91,7 +91,7 @@
     },
     {
       "id": "4FAD01000000000A",
-      "icon": "vs_eureka:oak_ship_helm",
+      "icon": "createpropulsion:physics_assembler",
       "title": "{cfa.quest.sea_air.title}",
       "description": [
         "{cfa.quest.sea_air.desc}"
@@ -105,7 +105,7 @@
         {
           "id": "4FAD0100000007DA",
           "type": "item",
-          "item": "vs_eureka:oak_ship_helm"
+          "item": "createpropulsion:physics_assembler"
         }
       ],
       "rewards": [
@@ -120,7 +120,7 @@
     },
     {
       "id": "3CFF8B8DADB65BAE",
-      "icon": "vs_eureka:ballast",
+      "icon": "createpropulsion:optical_sensor",
       "description": [
         "{cfa.quest.sea_air.note.3cff8b8dadb65bae}"
       ],
@@ -128,7 +128,7 @@
         {
           "type": "item",
           "id": "3CBED59EACD7D2F1",
-          "item": "vs_eureka:ballast"
+          "item": "createpropulsion:optical_sensor"
         }
       ],
       "subtitle": "{cfa.quest.type.side}",

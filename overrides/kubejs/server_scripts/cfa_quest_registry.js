@@ -9,7 +9,7 @@ function cfaExportRegistry(server) {
   const recipes = []
   server.recipeManager.getRecipes().forEach(recipe => {
     const stack = recipe.getResultItem(server.registryAccess())
-    recipes.push([String(recipe.getId()), String(registries.ITEMS.getKey(stack.item))])
+    recipes.push([String(recipe.getId()), String(stack.id)])
   })
   JsonIO.write('local/cfa-quest-registry.json', {
     items: ids(registries.ITEMS),
@@ -19,7 +19,7 @@ function cfaExportRegistry(server) {
   console.info('CFA Quest Registry: ' + recipes.length + ' recipes')
 }
 
-ServerEvents.loaded(event => cfaExportRegistry(event.server))
+// Runtime validation uses the packaged snapshot and QuestGuard. Export only on demand.
 ServerEvents.commandRegistry(event => {
   event.register(event.commands.literal('cfa_registry').requires(source => source.hasPermission(2))
     .executes(context => {

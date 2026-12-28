@@ -24,6 +24,7 @@ HELP = """Использование: .\\manage.bat <команда>
   status              Показать состояние запуска
   console             Открыть консоль Minecraft (выход: Ctrl+C)
   command <команда>   Выполнить одну команду в консоли Minecraft
+  pregen start <радиус>|pause|continue|status|cancel
   logs                Следить за logs/latest.log (выход: Ctrl+C)
   validate            Проверить обязательные моды
   validate-quests     Проверить книгу заданий
@@ -250,6 +251,8 @@ def main(argv):
         return
     if action == "--session":
         return session(args)
+    if action == "pregen":
+        return subprocess.call([sys.executable, "pregen.py", *args])
     simple = ("start", "stop", "restart", "status", "console", "logs", "validate", "validate-quests")
     if action not in ("backup", "command") and (args or action not in simple):
         print(HELP, file=sys.stderr)

@@ -1,4 +1,4 @@
-# Spore 2.1.9_1.20.1b. Перезапустите сервер после изменения файла.
+# Spore 2.2.0j. Перезапустите сервер после изменения файла.
 [block_protection]
 # Полные ID исходных блоков. Каждый список действует независимо.
 explosions = []
@@ -531,3 +531,43 @@ follow_range = 64.0
 melee_reach = -1.0
 # Блоки расширения хитбокса цели при ударе по области.
 melee_area = 1.2
+
+[mobs."spore:conductor"]
+# Блоки от моба до цели. Базовая дальность атрибута generic.follow_range.
+follow_range = 32.0
+
+[mobs."spore:gargoyle"]
+# Блоки от моба до цели. Базовая дальность атрибута generic.follow_range.
+follow_range = 48.0
+
+[mobs."spore:gorgon"]
+# Блоки от моба до цели. Базовая дальность атрибута generic.follow_range.
+follow_range = 32.0
+
+[mobs."spore:grober"]
+# Блоки от моба до цели. Базовая дальность атрибута generic.follow_range.
+follow_range = 32.0
+
+[mobs."spore:hivetumor"]
+# Блоки от моба до цели. Базовая дальность атрибута generic.follow_range.
+follow_range = 64.0
+
+[mobs."spore:hollen"]
+# Блоки от моба до цели. Базовая дальность атрибута generic.follow_range.
+follow_range = 64.0
+
+[mobs."spore:leviathan"]
+# Блоки от моба до цели. Базовая дальность атрибута generic.follow_range.
+follow_range = 64.0
+
+[mobs."spore:reaper"]
+# Блоки от моба до цели. Базовая дальность атрибута generic.follow_range.
+follow_range = 48.0
+
+[mobs."spore:stahl"]
+# Блоки от моба до цели. Базовая дальность атрибута generic.follow_range.
+follow_range = 64.0
+
+[mobs."spore:verfall"]
+# Блоки от моба до цели. Базовая дальность атрибута generic.follow_range.
+follow_range = 128.0
