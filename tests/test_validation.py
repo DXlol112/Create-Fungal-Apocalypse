@@ -104,6 +104,16 @@ class ClientReleaseChecks(unittest.TestCase):
                     if entry["type"] == "minecraft:item":
                         self.assertIn(entry["name"], items)
 
+    def test_m320_explosions_break_blocks(self):
+        gun = ROOT / "overrides/kubejs/data/tacz/data/guns/m320_data.json"
+        release_files = (ROOT / "pack/server-setup-files.txt").read_text(encoding="utf-8").splitlines()
+        self.assertIn(gun.relative_to(ROOT).as_posix(), release_files)
+        settings = tomllib.loads((ROOT / "overrides/config/tacz-common.toml").read_text(encoding="utf-8"))
+        self.assertIs(settings["ammo"]["ExplosiveAmmoDestroysBlock"], True)
+        explosion = json.loads(gun.read_text(encoding="utf-8"))["bullet"]["explosion"]
+        self.assertIs(explosion["explode"], True)
+        self.assertIs(explosion["destroy_block"], True)
+
     def test_manifest_stays_in_sync_without_original_archive(self):
         manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
         lock = json.loads((ROOT / "pack/files.lock.json").read_text(encoding="utf-8"))

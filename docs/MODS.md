@@ -50,7 +50,9 @@
 | Alm’s Ammo Crafting Additions | `1.0.0`, `config/paxi/datapacks/` | Датапак из базы. Его загружает Paxi. |
 | Suffuse GunSmoke, COD Equipment | `1.0.8-hotfix`, `1.2.0` | Отдельные кандидаты. В профиле alpha отсутствуют. |
 
-Исходные встроенные ресурсы TaCZ берутся из его модов. Paxi загружает таблицы добычи бункеров CFA и рецепты Alm’s. [Пара TaCZ и LRTactical для BgyAg](https://www.curseforge.com/minecraft/customization/tacz-lrtactical-bgyags-consumables) · [Fracture Point](https://www.curseforge.com/minecraft/mc-mods/fracture-point/files/8673148)
+Для M320 в [данных KubeJS](../overrides/kubejs/data/tacz/data/guns/m320_data.json) включён `bullet.explosion.destroy_block`. Остальные параметры совпадают с TaCZ 1.1.8-hotfix2. При обновлении TaCZ сверяйте этот файл с `tacz/tacz_default_gun/data/tacz/data/guns/m320_data.json`, поскольку KubeJS заменяет описание оружия целиком. Для разрушения блоков также нужен `ExplosiveAmmoDestroysBlock = true` в `config/tacz-common.toml`.
+
+Paxi загружает таблицы добычи бункеров CFA и рецепты Alm’s. [Пара TaCZ и LRTactical для BgyAg](https://www.curseforge.com/minecraft/customization/tacz-lrtactical-bgyags-consumables) · [Fracture Point](https://www.curseforge.com/minecraft/mc-mods/fracture-point/files/8673148)
 
 ### JEI и графика
 

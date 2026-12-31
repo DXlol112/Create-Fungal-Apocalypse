@@ -91,6 +91,7 @@ overrides/kubejs/assets/cfa/patchouli_books/field_manual/ru_ru/entries/sea_air.j
 overrides/kubejs/assets/cfa/patchouli_books/field_manual/ru_ru/entries/start.json
 overrides/kubejs/assets/cfa/patchouli_books/field_manual/ru_ru/entries/tactics.json
 overrides/kubejs/data/cfa/patchouli_books/field_manual/book.json
+overrides/kubejs/data/tacz/data/guns/m320_data.json
 overrides/kubejs/data/tbmg/tags/items/raw_meat.json
 overrides/kubejs/server_scripts/cfa_progression.js
 overrides/kubejs/server_scripts/cfa_quest_registry.js
