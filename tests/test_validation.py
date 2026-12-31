@@ -363,6 +363,27 @@ class ServerWorldChecks(unittest.TestCase):
                 configure_servercore(root)
                 self.assertEqual(core.read_text(), result)
 
+    def test_servercore_spawn_chunks_only_in_features(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "server.properties").write_text("simulation-distance=8\n")
+            core = write_servercore(root / "config")
+            template = core.read_text()
+            other = "other:\n  disable-spawn-chunks: false\n"
+            core.write_text(other + template)
+            configure_servercore(root)
+            self.assertTrue(core.read_text().startswith(other + "features:\n  disable-spawn-chunks: true\n"))
+
+            for invalid in (template.replace("features:", "other:"),
+                            template.replace("  disable-spawn-chunks: false\n", "") + other,
+                            template.replace("features:", "features:\n  disable-spawn-chunks: true")):
+                with self.subTest(config=invalid):
+                    core.write_text(invalid)
+                    with self.assertRaisesRegex(ValueError, "features"):
+                        configure_servercore(root)
+                    self.assertEqual(core.read_text(), invalid)
+
     def test_java_heap_options_ignore_quoted_property_values(self):
         jvm = '-Dtest="-Xmx2M"\n"-Xms4G"\n-Xmx10G # -Xmx1M\n'
         self.assertEqual(heap_options(jvm), {"s": ("-Xms4G", 4 << 30), "x": ("-Xmx10G", 10 << 30)})

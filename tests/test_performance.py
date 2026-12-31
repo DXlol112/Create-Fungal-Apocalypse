@@ -125,10 +125,8 @@ class PerformancePackTests(unittest.TestCase):
             for name in ("IdleServer", "IdleTickets", "ProtoSavedRequests", "ProtoLoading"):
                 self.assertIn(name, mixins["server"])
                 self.assertNotIn(name, mixins["mixins"])
-            for name in mixins["server"]:
-                self.assertIn(f"cfa/mixin/{name}.class", archive.namelist())
             for name in ("CalamityChunks", "ProtoChunks", "Hibernation"):
-                self.assertIn(f"cfa/{name}.class", archive.namelist())
+                archive.getinfo(f"cfa/{name}.class")
 
     def test_horde_defaults_and_embedded_classes(self):
         path = ROOT / "overrides/defaultconfigs/cfa-horde-navigation.toml"

@@ -19,7 +19,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Set;
+import java.util.UUID;
 
 @Mixin(value = Proto.class, remap = false)
 abstract class ProtoLoading {
@@ -66,13 +71,33 @@ abstract class ProtoSavedRequests {
     @Redirect(method = "onWorldLoad", at = @At(value = "INVOKE",
             target = "Lcom/Harbinger/Spore/ExtremelySusThings/SporeSavedData;getRequests()Ljava/util/Collection;"))
     private static Collection<ChunkLoadRequest> cfa$restoreLevelRequests(SporeSavedData data, LevelEvent.Load event) {
+        var level = (ServerLevel) event.getLevel();
+        var restore = new ArrayList<ChunkLoadRequest>();
+        var owners = new LinkedHashMap<ChunkPos, Set<UUID>>();
+        // Spore shares one static map across levels. Only restore tickets for this dimension.
         var requests = data.getRequests();
-        if (requests.removeIf(request -> request.getRequestID().startsWith("hivemind_")
-                || CalamityChunks.migrate((ServerLevel) event.getLevel(), request))) {
-            data.m_77762_();
+        var iterator = requests.iterator();
+        int before = requests.size();
+        while (iterator.hasNext()) {
+            var request = iterator.next();
+            if (request.getRequestID().startsWith("hivemind_")) {
+                iterator.remove();
+                continue;
+            }
+            if (request.getDimension() != level) continue;
+            if (!request.getRequestID().startsWith("calamity_")) {
+                restore.add(request);
+                continue;
+            }
+            iterator.remove();
+            var id = request.getOwnerUUID();
+            if (id == null) continue;
+            for (var chunk : request.getChunkPositionsToLoad()) {
+                owners.computeIfAbsent(chunk, key -> new HashSet<>()).add(id);
+            }
         }
-        // Spore shares one static map across levels. Its restore loop issues tickets
-        // in the event level, even for requests saved in another dimension.
-        return requests.stream().filter(request -> request.getDimension() == event.getLevel()).toList();
+        CalamityChunks.migrate(level, owners);
+        if (requests.size() != before) data.m_77762_();
+        return restore;
     }
 }

@@ -19,9 +19,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.function.BooleanSupplier;
 
 @Mixin(value = MinecraftServer.class, remap = false)
@@ -75,7 +74,7 @@ abstract class IdleTickets implements Hibernation.Tickets {
     @Shadow @Final private TickingTracker f_183901_;
     @Shadow abstract void m_140818_(long key, Ticket<?> ticket);
     @Shadow abstract void m_140784_(long key, Ticket<?> ticket);
-    @Unique private final Map<Long, List<Ticket<?>>> cfa$parked = new HashMap<>();
+    @Unique private final Long2ObjectOpenHashMap<Set<Ticket<?>>> cfa$parked = new Long2ObjectOpenHashMap<>();
 
     // A console command or a mod may revoke a parked ticket while the world sleeps.
     @Inject(method = "m_140818_", at = @At("HEAD"))
@@ -86,16 +85,22 @@ abstract class IdleTickets implements Hibernation.Tickets {
     }
 
     public void cfa$suspend() {
+        if (f_140761_.isEmpty()) return;
+        // Removing a ticket can also remove its chunk key. Reuse one buffer for all chunks.
+        var pending = new ArrayList<Ticket<?>>();
         for (long key : f_140761_.keySet().toLongArray()) {
-            for (var ticket : List.copyOf(f_140761_.get(key))) {
+            pending.clear();
+            for (var ticket : f_140761_.get(key)) {
                 var type = ticket.m_9428_();
                 // Let vanilla finish lighting and release its own view-distance tickets.
-                if (type == TicketType.f_9444_ || type == TicketType.f_9446_) continue;
+                if (type != TicketType.f_9444_ && type != TicketType.f_9446_) pending.add(ticket);
+            }
+            for (var ticket : pending) {
                 m_140818_(key, ticket);
-                if (type.m_9469_() == 0) {
+                if (ticket.m_9428_().m_9469_() == 0) {
                     // Suspend only the loading graph. Preserve the existing ticking policy
                     // and Forge forceTicks flag for persistent loaders when the server wakes.
-                    cfa$parked.computeIfAbsent(key, k -> new ArrayList<>()).add(ticket);
+                    cfa$parked.computeIfAbsent(key, k -> new HashSet<>()).add(ticket);
                 } else {
                     f_183901_.m_184165_(key, ticket);
                 }

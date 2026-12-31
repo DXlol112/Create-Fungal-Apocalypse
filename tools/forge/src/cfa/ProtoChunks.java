@@ -4,7 +4,9 @@ import com.Harbinger.Spore.ExtremelySusThings.SporeSavedData;
 import com.Harbinger.Spore.Sentities.Organoids.Proto;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.TickEvent;
 
@@ -23,16 +25,20 @@ public final class ProtoChunks {
         return server.m_6846_().m_184213_() * 16;
     }
 
-    public static boolean nearby(ServerLevel level, double x, double z) {
-        return nearby(level, x, z, radius(level.m_7654_()));
+    static boolean eligible(ServerPlayer player) {
+        return !player.m_5833_() && player.m_6084_() && !(player instanceof FakePlayer);
     }
 
-    static boolean nearby(ServerLevel level, double x, double z, int radius) {
+    static boolean inRange(Vec3 player, double x, double z, int radius) {
+        double dx = player.f_82479_ - x;
+        double dz = player.f_82481_ - z;
+        return dx * dx + dz * dz <= radius * radius;
+    }
+
+    public static boolean nearby(ServerLevel level, double x, double z) {
+        int radius = radius(level.m_7654_());
         for (var player : level.m_6907_()) {
-            if (player.m_5833_() || !player.m_6084_() || player instanceof FakePlayer) continue;
-            double dx = player.m_20185_() - x;
-            double dz = player.m_20189_() - z;
-            if (dx * dx + dz * dz <= radius * radius) return true;
+            if (eligible(player) && inRange(player.m_20182_(), x, z, radius)) return true;
         }
         return false;
     }

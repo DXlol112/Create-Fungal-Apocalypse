@@ -116,10 +116,10 @@ final class Pregeneration {
         var server = event.getServer();
         if (!started || event.phase != TickEvent.Phase.END || server.m_129921_() % 10 != 0) return;
         if (server.m_7416_() > 0) resumeAfter = System.nanoTime() + TimeUnit.SECONDS.toNanos(60);
-        maintain(false);
+        maintain();
     }
 
-    static void maintain(boolean sleeping) {
+    static void maintain() {
         if (!started) return;
         try {
             String request = Files.isRegularFile(HOLD) ? Files.readString(HOLD).strip() : "";
@@ -132,7 +132,7 @@ final class Pregeneration {
                 if (current != null && Files.exists(MANUAL)) manual(false);
                 pausedTask = null;
             }
-            if (sleeping || backup || now < resumeAfter) {
+            if (Hibernation.sleeping() || backup || now < resumeAfter) {
                 if (current != null) {
                     if (api.pauseTask(WORLD) && !Files.exists(MANUAL)) resume = true;
                 } else if (backup) {
