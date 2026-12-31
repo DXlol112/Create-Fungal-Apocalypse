@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1-alpha",
+  "version": "0.4.2-alpha",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "java": 17,
@@ -401,6 +401,11 @@
       "project_id": 1028108,
       "filename": "tacz-1.20.1-1.1.7-hotfix2.jar",
       "reason": "Обновление TaCZ для пары 1.1.8 + LRTactical 0.4.3."
+    },
+    {
+      "project_id": 1325673,
+      "filename": "taczxgunlightsaddon-1.20.1-1.0.7.jar",
+      "reason": "Обновление TaCZ x Guns Lights Addon до 2.9.0. Старый блок света препятствовал разрушению блоков при взрыве РПГ-7."
     },
     {
       "project_id": 585546,
@@ -1199,6 +1204,51 @@
         }
       ],
       "base_file": "tacz-1.20.1-1.1.7-hotfix2.jar",
+      "enabled": true,
+      "compatibility": "server-loaded-in-integration-test"
+    },
+    {
+      "group": "tactics",
+      "project": "TaCZ x Guns Lights Addon",
+      "platform": "curseforge",
+      "project_id": 1325673,
+      "file_id": 8895381,
+      "filename": "tacz_x_guns_lights_addon-2.9.0.jar",
+      "version": "2.9.0",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/tacz-x-gunslightsaddon-addon/files/8895381",
+      "url": "https://mediafilez.forgecdn.net/files/8895/381/tacz_x_guns_lights_addon-2.9.0.jar",
+      "downloads": 122021,
+      "project_downloads": 1972987,
+      "side": "both",
+      "target": "mods",
+      "virus_check_required": false,
+      "sha256": "5a098fbc68518b2faf030ef95864366ee04afe710237de16587cf7561703842e",
+      "license": "GNU LGPL 3.0",
+      "loader_range": "[47,)",
+      "mod_ids": [
+        "tacz_x_guns_lights_addon"
+      ],
+      "dependencies": [
+        {
+          "owner": "tacz_x_guns_lights_addon",
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "tacz_x_guns_lights_addon",
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "tacz_x_guns_lights_addon",
+          "id": "tacz",
+          "range": "[1.1.0,)",
+          "side": "BOTH"
+        }
+      ],
+      "base_file": "taczxgunlightsaddon-1.20.1-1.0.7.jar",
       "enabled": true,
       "compatibility": "server-loaded-in-integration-test"
     },

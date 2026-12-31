@@ -78,8 +78,10 @@ final class Pregeneration {
         var parse = event.getParseResults();
         if (!started || !parse.getContext().getSource().m_6761_(2)) return;
         String line = parse.getReader().getString().strip();
-        if (backup && line.matches("/?(?:chunky:)?chunky\\s+(?:start|continue|confirm)(?:\\s+.*)?")) {
-            parse.getContext().getSource().m_81352_(Component.m_237113_("Chunky paused for backup"));
+        if ((backup || Hibernation.sleeping())
+                && line.matches("/?(?:chunky:)?chunky\\s+(?:start|continue|confirm)(?:\\s+.*)?")) {
+            parse.getContext().getSource().m_81352_(Component.m_237113_(
+                    backup ? "Chunky paused for backup" : "Disable CFA hibernation before starting Chunky"));
             event.setCanceled(true);
             return;
         }
@@ -113,11 +115,16 @@ final class Pregeneration {
     private static void tick(TickEvent.ServerTickEvent event) {
         var server = event.getServer();
         if (!started || event.phase != TickEvent.Phase.END || server.m_129921_() % 10 != 0) return;
+        if (server.m_7416_() > 0) resumeAfter = System.nanoTime() + TimeUnit.SECONDS.toNanos(60);
+        maintain();
+    }
+
+    static void maintain() {
+        if (!started) return;
         try {
             String request = Files.isRegularFile(HOLD) ? Files.readString(HOLD).strip() : "";
             backup = hold(request);
             long now = System.nanoTime();
-            if (server.m_7416_() > 0) resumeAfter = now + TimeUnit.SECONDS.toNanos(60);
             var chunky = ChunkyProvider.get();
             var api = chunky.getApi();
             var current = chunky.getGenerationTasks().get(WORLD);
@@ -125,7 +132,7 @@ final class Pregeneration {
                 if (current != null && Files.exists(MANUAL)) manual(false);
                 pausedTask = null;
             }
-            if (backup || now < resumeAfter) {
+            if (Hibernation.sleeping() || backup || now < resumeAfter) {
                 if (current != null) {
                     if (api.pauseTask(WORLD) && !Files.exists(MANUAL)) resume = true;
                 } else if (backup) {
@@ -177,6 +184,8 @@ final class Pregeneration {
                     else if (saved.isPresent()) chunky.getTaskLoader().cancelTask(world);
                 }
                 case "start", "continue" -> {
+                    if (Hibernation.sleeping())
+                        return reply(source, request, false, "Disable CFA hibernation before starting Chunky");
                     if (running) return reply(source, request, false, "Task already running");
                     if (source.m_81377_().m_7416_() > 0 || backup || System.nanoTime() < resumeAfter)
                         return reply(source, request, false, "Waiting for empty server, cooldown or backup");
@@ -191,7 +200,7 @@ final class Pregeneration {
                     String state = running ? "running" : task == null ? "idle" :
                             Files.exists(MANUAL) ? "paused" : "waiting";
                     return reply(source, request, true, state + ", chunks=" + (task == null ? 0 : task.getCount())
-                            + ", backup=" + backup);
+                            + ", backup=" + backup + ", " + Hibernation.status());
                 }
             }
             return reply(source, request, true, action);

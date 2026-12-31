@@ -115,6 +115,19 @@ class PerformancePackTests(unittest.TestCase):
                 with self.subTest(path=path):
                     self.assertEqual(listed.count(path.relative_to(ROOT).as_posix()), 1)
 
+    def test_hibernation_defaults_and_dedicated_server_mixins(self):
+        path = ROOT / "overrides/defaultconfigs/cfa-hibernation.toml"
+        self.assertEqual(tomllib.loads(path.read_text(encoding="utf-8")), {
+            "enabled": True, "shutdownWhenEmpty": True, "shutdownSeconds": 3600,
+        })
+        with zipfile.ZipFile(ROOT / "overrides/mods/cfa-validator-1.0.0.jar") as archive:
+            mixins = json.loads(archive.read("cfa.spore.mixins.json"))
+            for name in ("IdleServer", "IdleTickets", "ProtoSavedRequests", "ProtoLoading"):
+                self.assertIn(name, mixins["server"])
+                self.assertNotIn(name, mixins["mixins"])
+            for name in ("CalamityChunks", "ProtoChunks", "Hibernation"):
+                archive.getinfo(f"cfa/{name}.class")
+
     def test_horde_defaults_and_embedded_classes(self):
         path = ROOT / "overrides/defaultconfigs/cfa-horde-navigation.toml"
         nav = tomllib.loads(path.read_text(encoding="utf-8"))["navigation"]

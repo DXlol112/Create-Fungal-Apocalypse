@@ -22,7 +22,7 @@ from tests.validation.validate_quests import check, read_book
 from tools.forge.build_guard import publish_files
 from tools.instance.client_options import read_options
 from tools.instance.publish_directory import publish
-from tools.instance.server_world import properties_lines, read_world_name
+from tools.instance.server_world import configure_servercore, properties_lines, read_world_name
 from tools.instance.update_instance import migrate_quest_data, upgrade
 from tools.release.build import assemble_client, verify_manifest, write_setup_zip
 from tools.release.pack_build import (
@@ -103,6 +103,16 @@ class ClientReleaseChecks(unittest.TestCase):
                 for entry in pool["entries"]:
                     if entry["type"] == "minecraft:item":
                         self.assertIn(entry["name"], items)
+
+    def test_m320_explosions_break_blocks(self):
+        gun = ROOT / "overrides/kubejs/data/tacz/data/guns/m320_data.json"
+        release_files = (ROOT / "pack/server-setup-files.txt").read_text(encoding="utf-8").splitlines()
+        self.assertIn(gun.relative_to(ROOT).as_posix(), release_files)
+        settings = tomllib.loads((ROOT / "overrides/config/tacz-common.toml").read_text(encoding="utf-8"))
+        self.assertIs(settings["ammo"]["ExplosiveAmmoDestroysBlock"], True)
+        explosion = json.loads(gun.read_text(encoding="utf-8"))["bullet"]["explosion"]
+        self.assertIs(explosion["explode"], True)
+        self.assertIs(explosion["destroy_block"], True)
 
     def test_manifest_stays_in_sync_without_original_archive(self):
         manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
@@ -296,7 +306,8 @@ class ModChecks(unittest.TestCase):
 def write_servercore(config):
     core = config / "servercore/config.yml"
     core.parent.mkdir()
-    core.write_text("dynamic:\n  enabled: false\n  target-mspt: 35\n  dynamic-settings:\n"
+    core.write_text("features:\n  disable-spawn-chunks: false\n  autosave-interval: 6000\n"
+                    "dynamic:\n  enabled: false\n  target-mspt: 35\n  dynamic-settings:\n"
                     "    - setting: 'CHUNK_TICK_DISTANCE'\n      max: 10\n      min: 2\n"
                     "    - setting: 'MOBCAP_PERCENTAGE'\n      max: 100\n      min: 30\n"
                     "    - setting: 'SIMULATION_DISTANCE'\n      max: 10\n      min: 2\n"
@@ -308,7 +319,7 @@ def write_servercore(config):
 class ServerWorldChecks(unittest.TestCase):
     def test_server_limits_and_first_start_task(self):
         properties = (ROOT / "server/server.properties").read_text(encoding="ascii")
-        for line in ("view-distance=6", "simulation-distance=4", "entity-broadcast-range-percentage=75",
+        for line in ("view-distance=8", "simulation-distance=8", "entity-broadcast-range-percentage=75",
                      "network-compression-threshold=512", "sync-chunk-writes=false"):
             self.assertIn(line, properties.splitlines())
         with tempfile.TemporaryDirectory() as tmp:
@@ -323,11 +334,12 @@ class ServerWorldChecks(unittest.TestCase):
             self.assertEqual((config / "fight_or_die_config.toml").read_text().strip(), "MobCap = 45")
             self.assertEqual((config / "dotf_config.toml").read_text(), "\tMobCap = 45\n\tMobCap = 35\n")
             result = core.read_text()
+            self.assertIn("features:\n  disable-spawn-chunks: true\n  autosave-interval: 6000", result)
             self.assertIn("dynamic:\n  enabled: true\n  target-mspt: 35", result)
             self.assertIn("breeding-cap:\n  enabled: false", result)
-            for key, high, low in (("CHUNK_TICK_DISTANCE", 10, 4), ("MOBCAP_PERCENTAGE", 100, 100),
-                                   ("SIMULATION_DISTANCE", 4, 4),
-                                   ("VIEW_DISTANCE", 6, 5)):
+            for key, high, low in (("CHUNK_TICK_DISTANCE", 10, 8), ("MOBCAP_PERCENTAGE", 100, 100),
+                                   ("SIMULATION_DISTANCE", 8, 8),
+                                   ("VIEW_DISTANCE", 8, 8)):
                 self.assertIn(f"setting: '{key}'\n      max: {high}\n      min: {low}", result)
             self.assertFalse(json.loads((config / "chunky/config.json").read_text())["continueOnRestart"])
             task = (config / "chunky/tasks/minecraft/overworld.properties").read_text()
@@ -335,6 +347,42 @@ class ServerWorldChecks(unittest.TestCase):
                 "world": "minecraft:overworld", "shape": "circle", "radius": "4000", "pattern": "region",
                 "center-x": "0", "center-z": "0", "cancelled": "false", "chunks": "0", "time": "0",
             })
+
+    def test_servercore_follows_custom_simulation_on_reconfiguration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            core = write_servercore(root / "config")
+            for simulation in (4, 8, 12):
+                (root / "server.properties").write_text(f"view-distance=12\nsimulation-distance={simulation}\n")
+                configure_servercore(root)
+                result = core.read_text()
+                self.assertEqual(result.count("disable-spawn-chunks: true"), 1)
+                self.assertIn(f"setting: 'SIMULATION_DISTANCE'\n      max: {simulation}\n      min: {simulation}", result)
+                self.assertIn(f"setting: 'CHUNK_TICK_DISTANCE'\n      max: {max(10, simulation)}\n      min: {simulation}", result)
+                configure_servercore(root)
+                self.assertEqual(core.read_text(), result)
+
+    def test_servercore_spawn_chunks_only_in_features(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "server.properties").write_text("simulation-distance=8\n")
+            core = write_servercore(root / "config")
+            template = core.read_text()
+            other = "other:\n  disable-spawn-chunks: false\n"
+            core.write_text(other + template)
+            configure_servercore(root)
+            self.assertTrue(core.read_text().startswith(other + "features:\n  disable-spawn-chunks: true\n"))
+
+            for invalid in (template.replace("features:", "other:"),
+                            template.replace("  disable-spawn-chunks: false\n", "") + other,
+                            template.replace("features:", "features:\n  disable-spawn-chunks: true")):
+                with self.subTest(config=invalid):
+                    core.write_text(invalid)
+                    with self.assertRaisesRegex(ValueError, "features"):
+                        configure_servercore(root)
+                    self.assertEqual(core.read_text(), invalid)
 
     def test_java_heap_options_ignore_quoted_property_values(self):
         jvm = '-Dtest="-Xmx2M"\n"-Xms4G"\n-Xmx10G # -Xmx1M\n'
@@ -440,7 +488,7 @@ class UpgradeChecks(unittest.TestCase):
             report = dict(check(prepared), localization_keys=1)
             (config / "quest-validation.json").write_text(json.dumps(report), encoding="utf-8")
             write_servercore(prepared / "config")
-            (prepared / "server.properties").write_text("view-distance=6\nsimulation-distance=4\n")
+            (prepared / "server.properties").write_text("view-distance=8\nsimulation-distance=8\n")
             tasks = Path("config/chunky/tasks")
             template = prepared / tasks / "minecraft/overworld.properties"
             template.parent.mkdir(parents=True)
@@ -459,6 +507,7 @@ class UpgradeChecks(unittest.TestCase):
                     output = root / case
                     upgrade(old, prepared, output, "server")
                     core = (output / "config/servercore/config.yml").read_text()
+                    self.assertIn("disable-spawn-chunks: true", core)
                     self.assertIn("setting: 'VIEW_DISTANCE'\n      max: 8", core)
                     self.assertIn("setting: 'SIMULATION_DISTANCE'\n      max: 5", core)
                     self.assertTrue((output / tasks).is_dir())
