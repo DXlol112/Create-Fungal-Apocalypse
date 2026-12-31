@@ -42,7 +42,8 @@
 
 | Компонент | Версия / расположение | Состояние |
 |---|---|---|
-| TaCZ | `1.1.8-hotfix2`, `mods/` | Заменяет `1.1.7-hotfix2` из 2.1.0. Базовые интеграции TaCZ Create, Suppressing, Ammo Query, Presence и X Guns Lights остаются в манифесте. |
+| TaCZ | `1.1.8-hotfix2`, `mods/` | Заменяет `1.1.7-hotfix2` из 2.1.0. Базовые интеграции TaCZ Create, Suppressing, Ammo Query и Presence остаются в манифесте. |
+| TaCZ x Guns Lights Addon | [2.9.0](https://www.curseforge.com/minecraft/mc-mods/tacz-x-gunslightsaddon-addon/files/8895381), клиент и сервер | Заменяет 1.0.7. Новый ID `tacz_x_guns_lights_addon`. При обновлении удалите старый JAR. Подсветка больше не блокирует взрывы РПГ-7. |
 | LRTactical | `0.4.3`, `mods/` | Точный вариант, с которым автор тестировал BgyAg. |
 | Fracture Point | `3.0.0-PT2`, `mods/` | Требует GeckoLib от `4.8`. Нужен `4.8.4`, оригинальный GeckoLib Oculus Compat снят после ошибки запуска. В базе уже есть провайдер `curios` от Curios Compat Layer for Accessories. |
 | BgyAg | `1.0.0`, `tacz/` | Пак найден TaCZ при запуске. Рецепты LRTactical меняются внутри локальной копии полного ZIP. |

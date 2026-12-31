@@ -1,7 +1,7 @@
 """Interactive setup using the exact templates shipped in the installer."""
 import re
 
-from tools.instance.server_world import properties_lines, validate_world_name
+from tools.instance.server_world import DEFAULT_DISTANCE, properties_lines, validate_world_name
 
 
 def ask(label, default, parse=str, *, display=None, preserve_spaces=False):
@@ -86,8 +86,8 @@ def configure(properties, jvm):
     seed = defaults.get("level-seed", "")
     values["level-seed"] = ask("Сид мира", seed, display=seed or "случайный", preserve_spaces=True)
     values["server-port"] = integer("Порт подключения", defaults.get("server-port", "25565"), 1, 65535)
-    values["view-distance"] = integer("Дистанция прорисовки в чанках", defaults.get("view-distance", "10"), 3, 32)
-    values["simulation-distance"] = integer("Дистанция симуляции в чанках", defaults.get("simulation-distance", "10"), 3, 32)
+    for key, label in (("view-distance", "прорисовки"), ("simulation-distance", "симуляции")):
+        values[key] = integer(f"Дистанция {label} в чанках", defaults.get(key, str(DEFAULT_DISTANCE)), 3, 32)
     heap = heap_options(jvm)
     max_mb = integer("Максимум оперативной памяти Java в МБ", str(heap["x"][1] // 2**20), 1)
     initial, initial_bytes = heap["s"]

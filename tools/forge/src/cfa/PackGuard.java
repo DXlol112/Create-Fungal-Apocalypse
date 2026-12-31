@@ -2,6 +2,7 @@ package cfa;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLPaths;
@@ -30,6 +31,11 @@ public final class PackGuard {
 
     public PackGuard(FMLJavaModLoadingContext context) throws Exception {
         if (FMLEnvironment.dist.isClient()) DarknessProfiles.register(context);
+        else {
+            MinecraftForge.EVENT_BUS.addListener(ProtoChunks::tick);
+            CalamityChunks.register();
+            Hibernation.register(context);
+        }
         SporeCombat.register(context);
         EntityCleanup.register(context);
         HordeNavigation.register(context);

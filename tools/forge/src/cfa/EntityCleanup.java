@@ -109,12 +109,16 @@ public final class EntityCleanup {
             var server = source.m_81377_();
             var requests = ChunkLoaderHelper.ACTIVE_REQUESTS.values();
             source.m_288197_(() -> Component.m_237113_("CFA MSPT=" + server.m_129903_() + ", "
-                    + status() + ", Spore requests=" + requests.size() + ", " + InfectionTable.status()
+                    + status() + ", Spore requests=" + requests.size()
+                    + (server.m_6982_() ? ", protoRadius=" + ProtoChunks.radius(server)
+                            + ", calamityRadius=" + CalamityChunks.RADIUS + ", " + Hibernation.status() : "")
+                    + ", " + InfectionTable.status()
                     + ", " + HordeNavigation.status()), false);
             for (var level : server.m_129785_()) {
                 var name = level.m_46472_().m_135782_();
                 source.m_288197_(() -> Component.m_237113_(name + " loaded=" + level.m_7726_().m_8482_()
-                        + ", vanilla forced=" + level.m_8902_().size()), false);
+                        + ", vanilla forced=" + level.m_8902_().size()
+                        + (server.m_6982_() ? CalamityChunks.status(level) : "")), false);
                 for (var request : requests) {
                     if (request.getDimension() != level) continue;
                     var id = request.getOwnerUUID();

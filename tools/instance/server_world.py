@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 import unicodedata
 
+DEFAULT_DISTANCE = 8
+
 
 def unescape(value):
     def decode(match):
@@ -69,10 +71,13 @@ def read_world_name(instance, *, override=None):
 
 def configure_servercore(instance):
     settings = read_server_properties(instance)
-    view = int(settings.get("view-distance", 10))
-    simulation = int(settings.get("simulation-distance", 10))
+    view = int(settings.get("view-distance", DEFAULT_DISTANCE))
+    simulation = int(settings.get("simulation-distance", DEFAULT_DISTANCE))
     path = instance / "config/servercore/config.yml"
     text = path.read_text(encoding="utf-8")
+    text, count = re.subn(r"(?m)^(  disable-spawn-chunks: )(?:true|false)$", r"\g<1>true", text)
+    if count != 1:
+        raise ValueError("В ServerCore ожидается один параметр features.disable-spawn-chunks")
     section = re.search(r"(?ms)^dynamic:\n.*?(?=^[^\s#]|\Z)", text)
     if not section:
         raise ValueError("В ServerCore отсутствует секция dynamic")
